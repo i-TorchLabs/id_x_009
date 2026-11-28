@@ -1,0 +1,730 @@
+[
+  {
+    "sample_id": "finqa-test-e1c9f7811452",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 94.0,
+    "official_answer": "94"
+  },
+  {
+    "sample_id": "finqa-test-acfe04c26624",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.14464285714285713,
+    "official_answer": "14%"
+  },
+  {
+    "sample_id": "finqa-test-de3dae22c687",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.09864188706218716,
+    "official_answer": "9.9%"
+  },
+  {
+    "sample_id": "finqa-test-6a0a9214b9b5",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.0289889679545346,
+    "official_answer": "2.9%"
+  },
+  {
+    "sample_id": "finqa-test-2abb235e9a89",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.0675709909951406,
+    "official_answer": "7%"
+  },
+  {
+    "sample_id": "finqa-test-763309de6a53",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.10039028620988726,
+    "official_answer": "10%"
+  },
+  {
+    "sample_id": "finqa-test-8bb4ab46ef91",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.11689320388349514,
+    "official_answer": "12%"
+  },
+  {
+    "sample_id": "finqa-test-05ac1aeac6a5",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": -35.0,
+    "official_answer": "-35"
+  },
+  {
+    "sample_id": "finqa-test-92c883982ac5",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": -0.04364596021112464,
+    "official_answer": "-4.4%"
+  },
+  {
+    "sample_id": "finqa-test-78819f2d153e",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.22429027440152938,
+    "official_answer": "22.4%"
+  },
+  {
+    "sample_id": "finqa-test-9e62bb7f5975",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.24566422313606295,
+    "official_answer": "24.6%"
+  },
+  {
+    "sample_id": "finqa-test-2b3fcab9cc38",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.017144688351225765,
+    "official_answer": "1.7%"
+  },
+  {
+    "sample_id": "finqa-test-4207556fb048",
+    "status": "REVIEW_REQUIRED",
+    "reasons": [
+      "table_program_needs_review"
+    ],
+    "program_value": null,
+    "official_answer": "3298"
+  },
+  {
+    "sample_id": "finqa-test-7b20681ede0b",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 65.0,
+    "official_answer": "65"
+  },
+  {
+    "sample_id": "finqa-test-c404cd450fbd",
+    "status": "REVIEW_REQUIRED",
+    "reasons": [
+      "program_answer_disagreement"
+    ],
+    "program_value": 705.25,
+    "official_answer": "704.25"
+  },
+  {
+    "sample_id": "finqa-test-7c4c812a0573",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.10963890819712073,
+    "official_answer": "11.0%"
+  },
+  {
+    "sample_id": "finqa-test-ead8f69d1c82",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 68.9,
+    "official_answer": "68.9"
+  },
+  {
+    "sample_id": "finqa-test-cc59c46e0f31",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": -0.08422301304863583,
+    "official_answer": "-8.4%"
+  },
+  {
+    "sample_id": "finqa-test-78c7526f2fbd",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 1.1362999999999999,
+    "official_answer": "113.63%"
+  },
+  {
+    "sample_id": "finqa-test-dc1e48e17e83",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.09301577084003865,
+    "official_answer": "9.3%"
+  },
+  {
+    "sample_id": "finqa-test-06b04720de63",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.017413688673531193,
+    "official_answer": "2%"
+  },
+  {
+    "sample_id": "finqa-test-645a44f8823b",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 1.5917159763313609,
+    "official_answer": "1.6"
+  },
+  {
+    "sample_id": "finqa-test-9178d6cac26f",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 2.63855421686747,
+    "official_answer": "2.64"
+  },
+  {
+    "sample_id": "finqa-test-e65143dc88a7",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.3480662983425414,
+    "official_answer": "34.8%"
+  },
+  {
+    "sample_id": "finqa-test-fefc26fe34ec",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": -0.308506104812495,
+    "official_answer": "-30.9%"
+  },
+  {
+    "sample_id": "finqa-test-fb17972e2db1",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 5.800000000000001,
+    "official_answer": "5.8"
+  },
+  {
+    "sample_id": "finqa-test-72fb73c21a23",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 1.1359948068808827,
+    "official_answer": "114%"
+  },
+  {
+    "sample_id": "finqa-test-bb4583a74e41",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.16416815660386008,
+    "official_answer": "16.4%"
+  },
+  {
+    "sample_id": "finqa-test-74d3d24f79e6",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.2823826032146234,
+    "official_answer": "28%"
+  },
+  {
+    "sample_id": "finqa-test-13d30a465763",
+    "status": "REVIEW_REQUIRED",
+    "reasons": [
+      "table_program_needs_review"
+    ],
+    "program_value": null,
+    "official_answer": "829"
+  },
+  {
+    "sample_id": "finqa-test-e5f2911c838c",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.05543484116580171,
+    "official_answer": "5.54%"
+  },
+  {
+    "sample_id": "finqa-test-0420ee2beae1",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 61545.0,
+    "official_answer": "61545"
+  },
+  {
+    "sample_id": "finqa-test-88e78f13e330",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 112.0,
+    "official_answer": "112"
+  },
+  {
+    "sample_id": "finqa-test-6120d0a76767",
+    "status": "REVIEW_REQUIRED",
+    "reasons": [
+      "program_answer_disagreement"
+    ],
+    "program_value": 0.6496062992125984,
+    "official_answer": "64.9%"
+  },
+  {
+    "sample_id": "finqa-test-1c76e90f3a69",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.7579908675799086,
+    "official_answer": "75.8%"
+  },
+  {
+    "sample_id": "finqa-test-d156c21f252d",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 12.1,
+    "official_answer": "12.1"
+  },
+  {
+    "sample_id": "finqa-test-df7b636cd0f3",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 3876875.0,
+    "official_answer": "3876875"
+  },
+  {
+    "sample_id": "finqa-test-957c5c8e56f1",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": -191.0,
+    "official_answer": "-191"
+  },
+  {
+    "sample_id": "finqa-test-4a9556837085",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.12160000000000015,
+    "official_answer": "12.16%"
+  },
+  {
+    "sample_id": "finqa-test-a125b488aa45",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 9294571.92,
+    "official_answer": "9294571.92"
+  },
+  {
+    "sample_id": "finqa-test-b3e3115f6a3e",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.4510342123321243,
+    "official_answer": "45.10%"
+  },
+  {
+    "sample_id": "finqa-test-924d4c5a575b",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 892.3000000000001,
+    "official_answer": "892.3"
+  },
+  {
+    "sample_id": "finqa-test-cee1ebebe32e",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 31.32382085,
+    "official_answer": "31.3"
+  },
+  {
+    "sample_id": "finqa-test-93370a0ff03a",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.42889221556886226,
+    "official_answer": "42.9%"
+  },
+  {
+    "sample_id": "finqa-test-329513c79ce9",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.07950687868500982,
+    "official_answer": "8.0%"
+  },
+  {
+    "sample_id": "finqa-test-6cfee9fec274",
+    "status": "REVIEW_REQUIRED",
+    "reasons": [
+      "program_answer_disagreement"
+    ],
+    "program_value": 16.938110749185668,
+    "official_answer": "16.93%"
+  },
+  {
+    "sample_id": "finqa-test-6b2817a835a9",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.3253968253968254,
+    "official_answer": "32.5%"
+  },
+  {
+    "sample_id": "finqa-test-eddc02a919f4",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": -0.029184549356223177,
+    "official_answer": "-3%"
+  },
+  {
+    "sample_id": "finqa-test-1f5040dda57e",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 4.6,
+    "official_answer": "4.6"
+  },
+  {
+    "sample_id": "finqa-test-80a7584f6642",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 299999990.4,
+    "official_answer": "299999990"
+  },
+  {
+    "sample_id": "finqa-test-9ac52a48f23d",
+    "status": "REVIEW_REQUIRED",
+    "reasons": [
+      "program_answer_disagreement"
+    ],
+    "program_value": 7.474549160109826e-06,
+    "official_answer": "7.47"
+  },
+  {
+    "sample_id": "finqa-test-5799c7d6df6e",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.12204103103629678,
+    "official_answer": "12.2%"
+  },
+  {
+    "sample_id": "finqa-test-7a9a375f1f2b",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.03825136612021858,
+    "official_answer": "3.8%"
+  },
+  {
+    "sample_id": "finqa-test-1014c132c234",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.10563012027191916,
+    "official_answer": "10.6%"
+  },
+  {
+    "sample_id": "finqa-test-3e954b01b9d2",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.09582963620230701,
+    "official_answer": "9.6%"
+  },
+  {
+    "sample_id": "finqa-test-e63d489d1a77",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.4193548387096772,
+    "official_answer": "42%"
+  },
+  {
+    "sample_id": "finqa-test-41eaa4a00505",
+    "status": "REVIEW_REQUIRED",
+    "reasons": [
+      "program_answer_disagreement"
+    ],
+    "program_value": 0.27272727272727254,
+    "official_answer": "29%"
+  },
+  {
+    "sample_id": "finqa-test-d2fc7e451eb0",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 9.8,
+    "official_answer": "9.8"
+  },
+  {
+    "sample_id": "finqa-test-0e9e4ced6510",
+    "status": "REVIEW_REQUIRED",
+    "reasons": [
+      "program_answer_disagreement"
+    ],
+    "program_value": 373153158.3,
+    "official_answer": "373153150"
+  },
+  {
+    "sample_id": "finqa-test-822ff594e758",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 18.0,
+    "official_answer": "18"
+  },
+  {
+    "sample_id": "finqa-test-96264a52376f",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 1.0157068062827226,
+    "official_answer": "102%"
+  },
+  {
+    "sample_id": "finqa-test-f30ad1512d0f",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.5370370370370371,
+    "official_answer": "54%"
+  },
+  {
+    "sample_id": "finqa-test-05c140cbf214",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.8268590826240364,
+    "official_answer": "83%"
+  },
+  {
+    "sample_id": "finqa-test-a0703a4a3bf2",
+    "status": "REVIEW_REQUIRED",
+    "reasons": [
+      "could not convert string to float: '8.75%'"
+    ],
+    "program_value": null,
+    "official_answer": "60375000"
+  },
+  {
+    "sample_id": "finqa-test-79e9ebcc4bed",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.28712534059945505,
+    "official_answer": "28.7%"
+  },
+  {
+    "sample_id": "finqa-test-6a15fb045ce0",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.0728777169324295,
+    "official_answer": "7.3%"
+  },
+  {
+    "sample_id": "finqa-test-14df78c829d1",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": -0.17587939698492464,
+    "official_answer": "-17.6%"
+  },
+  {
+    "sample_id": "finqa-test-fb29785cc832",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.9950884094514842,
+    "official_answer": "99.5%"
+  },
+  {
+    "sample_id": "finqa-test-7b9472dc9e05",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.608,
+    "official_answer": "60.8%"
+  },
+  {
+    "sample_id": "finqa-test-ee76ee81a35f",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 101.0,
+    "official_answer": "101"
+  },
+  {
+    "sample_id": "finqa-test-5a4e0a129983",
+    "status": "REVIEW_REQUIRED",
+    "reasons": [
+      "program_answer_disagreement"
+    ],
+    "program_value": 0.12159275474895842,
+    "official_answer": "15.8%"
+  },
+  {
+    "sample_id": "finqa-test-240da5c6d8b8",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 1026.0,
+    "official_answer": "1026"
+  },
+  {
+    "sample_id": "finqa-test-d897c136baef",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": -26.0,
+    "official_answer": "-26"
+  },
+  {
+    "sample_id": "finqa-test-33ed54b3f9fd",
+    "status": "REVIEW_REQUIRED",
+    "reasons": [
+      "program_answer_disagreement"
+    ],
+    "program_value": 160035.0,
+    "official_answer": "160032"
+  },
+  {
+    "sample_id": "finqa-test-7ca400a609bd",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 2.1375476165963145,
+    "official_answer": "213.8%"
+  },
+  {
+    "sample_id": "finqa-test-50004c21a67c",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 110.49000000000001,
+    "official_answer": "110.49"
+  },
+  {
+    "sample_id": "finqa-test-9ee2290467ba",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 26.42857142857143,
+    "official_answer": "26.4"
+  },
+  {
+    "sample_id": "finqa-test-5dbdd27d79cb",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 6.485117162761242,
+    "official_answer": "6.5"
+  },
+  {
+    "sample_id": "finqa-test-ad23cc74b897",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.41084461830015523,
+    "official_answer": "41.1%"
+  },
+  {
+    "sample_id": "finqa-test-3ea5115deadd",
+    "status": "REVIEW_REQUIRED",
+    "reasons": [
+      "program_answer_disagreement"
+    ],
+    "program_value": 2.027777777777778,
+    "official_answer": "2.7%"
+  },
+  {
+    "sample_id": "finqa-test-f3a48f78e5cb",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.45048543689320386,
+    "official_answer": "45%"
+  },
+  {
+    "sample_id": "finqa-test-ed4e0f3ff682",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.07755610972568577,
+    "official_answer": "7.8%"
+  },
+  {
+    "sample_id": "finqa-test-643580e4acb1",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 719.6833393306945,
+    "official_answer": "719.7"
+  },
+  {
+    "sample_id": "finqa-test-b30ef21ec4ed",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 300.0,
+    "official_answer": "300"
+  },
+  {
+    "sample_id": "finqa-test-f2b7abf841e8",
+    "status": "REVIEW_REQUIRED",
+    "reasons": [
+      "program_answer_disagreement"
+    ],
+    "program_value": -0.1182519280205656,
+    "official_answer": "11.9%"
+  },
+  {
+    "sample_id": "finqa-test-fdff106ed619",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.9357133476338484,
+    "official_answer": "93.6%"
+  },
+  {
+    "sample_id": "finqa-test-835dfcba9c18",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.07157287157287158,
+    "official_answer": "7%"
+  },
+  {
+    "sample_id": "finqa-test-74569e8d3c40",
+    "status": "REVIEW_REQUIRED",
+    "reasons": [
+      "table_program_needs_review"
+    ],
+    "program_value": null,
+    "official_answer": "822.06"
+  },
+  {
+    "sample_id": "finqa-test-b8c5b1a1e9b1",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 85929.0,
+    "official_answer": "85929"
+  },
+  {
+    "sample_id": "finqa-test-1586c0aa2fe4",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.37900000000000006,
+    "official_answer": "37.9%"
+  },
+  {
+    "sample_id": "finqa-test-a6ae67fbe774",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 364400.0,
+    "official_answer": "364400"
+  },
+  {
+    "sample_id": "finqa-test-031a46cf3632",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.21480000000000005,
+    "official_answer": "21.5%"
+  },
+  {
+    "sample_id": "finqa-test-0054d80bfa01",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 192.0,
+    "official_answer": "192"
+  },
+  {
+    "sample_id": "finqa-test-89d55fc3130c",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": -0.6254781518340397,
+    "official_answer": "-62.5%"
+  },
+  {
+    "sample_id": "finqa-test-51d85a4508a9",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.04161486908333471,
+    "official_answer": "4.16%"
+  },
+  {
+    "sample_id": "finqa-test-ed9ed5d62a1a",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 1.2465000000000002,
+    "official_answer": "124.65%"
+  },
+  {
+    "sample_id": "finqa-test-b7d119df8034",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.2965186074429772,
+    "official_answer": "30%"
+  },
+  {
+    "sample_id": "finqa-test-f8edeeb81dac",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.1936562981644949,
+    "official_answer": "19.4%"
+  },
+  {
+    "sample_id": "finqa-test-725bd60bf03d",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": -0.041482619550604956,
+    "official_answer": "-4.1%"
+  },
+  {
+    "sample_id": "finqa-test-00c887341e1f",
+    "status": "OFFLINE_CHECKED",
+    "reasons": [],
+    "program_value": 0.5504866180048662,
+    "official_answer": "55.0%"
+  }
+]

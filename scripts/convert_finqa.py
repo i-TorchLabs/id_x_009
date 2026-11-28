@@ -79,7 +79,7 @@ def _convert_record(record: Mapping[str, Any], split: str, source_revision: str)
         "task": {
             "business_module": "financial_numerical_reasoning",
             "metric_name": "execution_accuracy",
-            "calculation_rule": program,
+            "calculation_rule": "",
         },
         "model_input": {
             "evaluation_mode": "official_finqa_test",
@@ -89,7 +89,7 @@ def _convert_record(record: Mapping[str, Any], split: str, source_revision: str)
         },
         "gold_reference": {
             "official_answer": answer,
-            "independently_recalculated_answer": answer,
+            "independently_recalculated_answer": None,
             "gold_program": program,
             "absolute_tolerance": max(0.01, abs(float(answer.replace('%', '').replace(',', ''))) * 0.001)
             if _is_number(answer)

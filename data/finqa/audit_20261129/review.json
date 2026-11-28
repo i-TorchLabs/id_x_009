@@ -1,0 +1,2304 @@
+[
+  {
+    "schema_version": "finance-standard-finqa/1.0",
+    "sample_id": "finqa-test-4207556fb048",
+    "sample_status": "REVIEW_REQUIRED",
+    "source_dataset": {
+      "name": "FinQA",
+      "split": "test",
+      "repository": "https://github.com/czyssrs/FinQA",
+      "revision": "0f16e2867befa6840783e58be38c9efb9229d742",
+      "license": "MIT",
+      "original_id": "MRO/2011/page_108.pdf-1"
+    },
+    "task": {
+      "business_module": "financial_numerical_reasoning",
+      "metric_name": "execution_accuracy",
+      "calculation_rule": ""
+    },
+    "model_input": {
+      "evaluation_mode": "official_finqa_test",
+      "prompt": "Answer the financial question using the supplied report context and table. Return the final answer clearly and briefly.\n\nQuestion: what was the average net annual change in discounted future net cash flows ( in millions ) for the years 2011 , 2010 , and 2009?",
+      "context": [
+        {
+          "evidence_id": "PRE-01",
+          "text": "supplementary information on oil and gas producing activities ( unaudited ) changes in the standardized measure of discounted future net cash flows ( in millions ) 2011 2010 2009 ."
+        },
+        {
+          "evidence_id": "TABLE",
+          "text": "( in millions ) | 2011 | 2010 | 2009\nsales and transfers of oil and gas produced net of production and administrative costs | $ -7922 ( 7922 ) | $ -6330 ( 6330 ) | $ -4876 ( 4876 )\nnet changes in prices and production and administrative costs related to future production | 12313 | 9843 | 4840\nextensions discoveries and improved recovery less related costs | 1454 | 1268 | 1399\ndevelopment costs incurred during the period | 1899 | 2546 | 2786\nchanges in estimated future development costs | -1349 ( 1349 ) | -2153 ( 2153 ) | -3773 ( 3773 )\nrevisions of previous quantity estimates | 2526 | 1117 | 5110\nnet changes in purchases and sales of minerals in place | 233 | -20 ( 20 ) | -159 ( 159 )\naccretion of discount | 2040 | 1335 | 787\nnet change in income taxes | -6676 ( 6676 ) | -4231 ( 4231 ) | -4345 ( 4345 )\ntiming and other | 130 | 250 | -149 ( 149 )\nnet change for the year | 4648 | 3625 | 1620\nbeginning of the year | 9280 | 5655 | 4035\nend of year | $ 13928 | $ 9280 | $ 5655",
+          "table": [
+            [
+              "( in millions )",
+              "2011",
+              "2010",
+              "2009"
+            ],
+            [
+              "sales and transfers of oil and gas produced net of production and administrative costs",
+              "$ -7922 ( 7922 )",
+              "$ -6330 ( 6330 )",
+              "$ -4876 ( 4876 )"
+            ],
+            [
+              "net changes in prices and production and administrative costs related to future production",
+              "12313",
+              "9843",
+              "4840"
+            ],
+            [
+              "extensions discoveries and improved recovery less related costs",
+              "1454",
+              "1268",
+              "1399"
+            ],
+            [
+              "development costs incurred during the period",
+              "1899",
+              "2546",
+              "2786"
+            ],
+            [
+              "changes in estimated future development costs",
+              "-1349 ( 1349 )",
+              "-2153 ( 2153 )",
+              "-3773 ( 3773 )"
+            ],
+            [
+              "revisions of previous quantity estimates",
+              "2526",
+              "1117",
+              "5110"
+            ],
+            [
+              "net changes in purchases and sales of minerals in place",
+              "233",
+              "-20 ( 20 )",
+              "-159 ( 159 )"
+            ],
+            [
+              "accretion of discount",
+              "2040",
+              "1335",
+              "787"
+            ],
+            [
+              "net change in income taxes",
+              "-6676 ( 6676 )",
+              "-4231 ( 4231 )",
+              "-4345 ( 4345 )"
+            ],
+            [
+              "timing and other",
+              "130",
+              "250",
+              "-149 ( 149 )"
+            ],
+            [
+              "net change for the year",
+              "4648",
+              "3625",
+              "1620"
+            ],
+            [
+              "beginning of the year",
+              "9280",
+              "5655",
+              "4035"
+            ],
+            [
+              "end of year",
+              "$ 13928",
+              "$ 9280",
+              "$ 5655"
+            ]
+          ]
+        },
+        {
+          "evidence_id": "POST-03",
+          "text": "."
+        }
+      ],
+      "answer_key_excluded": true
+    },
+    "gold_reference": {
+      "official_answer": "3298",
+      "independently_recalculated_answer": "3298",
+      "gold_program": "table_average(net change for the year, none)",
+      "absolute_tolerance": 3.298,
+      "unit_note": "dataset_answer"
+    },
+    "platform_ingestion": {
+      "eligible_for_external_eval": false
+    }
+  },
+  {
+    "schema_version": "finance-standard-finqa/1.0",
+    "sample_id": "finqa-test-c404cd450fbd",
+    "sample_status": "REVIEW_REQUIRED",
+    "source_dataset": {
+      "name": "FinQA",
+      "split": "test",
+      "repository": "https://github.com/czyssrs/FinQA",
+      "revision": "0f16e2867befa6840783e58be38c9efb9229d742",
+      "license": "MIT",
+      "original_id": "ETR/2017/page_372.pdf-1"
+    },
+    "task": {
+      "business_module": "financial_numerical_reasoning",
+      "metric_name": "execution_accuracy",
+      "calculation_rule": ""
+    },
+    "model_input": {
+      "evaluation_mode": "official_finqa_test",
+      "prompt": "Answer the financial question using the supplied report context and table. Return the final answer clearly and briefly.\n\nQuestion: what was the average net revenue between 2016 and 2017 in millions",
+      "context": [
+        {
+          "evidence_id": "PRE-01",
+          "text": "entergy mississippi , inc ."
+        },
+        {
+          "evidence_id": "PRE-02",
+          "text": "management 2019s financial discussion and analysis results of operations net income 2017 compared to 2016 net income increased $ 0.8 million primarily due to higher other income , lower other operation and maintenance expenses , and lower interest expense , substantially offset by higher depreciation and amortization expenses and a higher effective income tax rate ."
+        },
+        {
+          "evidence_id": "PRE-03",
+          "text": "2016 compared to 2015 net income increased $ 16.5 million primarily due to lower other operation and maintenance expenses , higher net revenues , and a lower effective income tax rate , partially offset by higher depreciation and amortization expenses ."
+        },
+        {
+          "evidence_id": "PRE-04",
+          "text": "net revenue 2017 compared to 2016 net revenue consists of operating revenues net of : 1 ) fuel , fuel-related expenses , and gas purchased for resale , 2 ) purchased power expenses , and 3 ) other regulatory credits ."
+        },
+        {
+          "evidence_id": "PRE-05",
+          "text": "following is an analysis of the change in net revenue comparing 2017 to 2016 ."
+        },
+        {
+          "evidence_id": "PRE-06",
+          "text": "amount ( in millions ) ."
+        },
+        {
+          "evidence_id": "TABLE",
+          "text": " | amount ( in millions )\n2016 net revenue | $ 705.4\nvolume/weather | -18.2 ( 18.2 )\nretail electric price | 13.5\nother | 2.4\n2017 net revenue | $ 703.1",
+          "table": [
+            [
+              "",
+              "amount ( in millions )"
+            ],
+            [
+              "2016 net revenue",
+              "$ 705.4"
+            ],
+            [
+              "volume/weather",
+              "-18.2 ( 18.2 )"
+            ],
+            [
+              "retail electric price",
+              "13.5"
+            ],
+            [
+              "other",
+              "2.4"
+            ],
+            [
+              "2017 net revenue",
+              "$ 703.1"
+            ]
+          ]
+        },
+        {
+          "evidence_id": "POST-08",
+          "text": "the volume/weather variance is primarily due to the effect of less favorable weather on residential and commercial sales ."
+        },
+        {
+          "evidence_id": "POST-09",
+          "text": "the retail electric price variance is primarily due to a $ 19.4 million net annual increase in rates , effective with the first billing cycle of july 2016 , and an increase in the energy efficiency rider , effective with the first billing cycle of february 2017 , each as approved by the mpsc ."
+        },
+        {
+          "evidence_id": "POST-10",
+          "text": "the increase was partially offset by decreased storm damage rider revenues due to resetting the storm damage provision to zero beginning with the november 2016 billing cycle ."
+        },
+        {
+          "evidence_id": "POST-11",
+          "text": "entergy mississippi resumed billing the storm damage rider effective with the september 2017 billing cycle ."
+        },
+        {
+          "evidence_id": "POST-12",
+          "text": "see note 2 to the financial statements for more discussion of the formula rate plan and the storm damage rider. ."
+        }
+      ],
+      "answer_key_excluded": true
+    },
+    "gold_reference": {
+      "official_answer": "704.25",
+      "independently_recalculated_answer": "704.25",
+      "gold_program": "add(703.1, 705.4), add(#0, const_2), divide(#1, const_2)",
+      "absolute_tolerance": 0.70425,
+      "unit_note": "dataset_answer"
+    },
+    "platform_ingestion": {
+      "eligible_for_external_eval": false
+    }
+  },
+  {
+    "schema_version": "finance-standard-finqa/1.0",
+    "sample_id": "finqa-test-13d30a465763",
+    "sample_status": "REVIEW_REQUIRED",
+    "source_dataset": {
+      "name": "FinQA",
+      "split": "test",
+      "repository": "https://github.com/czyssrs/FinQA",
+      "revision": "0f16e2867befa6840783e58be38c9efb9229d742",
+      "license": "MIT",
+      "original_id": "AAPL/2006/page_100.pdf-3"
+    },
+    "task": {
+      "business_module": "financial_numerical_reasoning",
+      "metric_name": "execution_accuracy",
+      "calculation_rule": ""
+    },
+    "model_input": {
+      "evaluation_mode": "official_finqa_test",
+      "prompt": "Answer the financial question using the supplied report context and table. Return the final answer clearly and briefly.\n\nQuestion: what was the greatest provision for income taxes , in millions?",
+      "context": [
+        {
+          "evidence_id": "PRE-01",
+          "text": "notes to consolidated financial statements ( continued ) note 7 2014income taxes ( continued ) as of september 30 , 2006 , the company has state and foreign tax loss and state credit carryforwards , the tax effect of which is $ 55 million ."
+        },
+        {
+          "evidence_id": "PRE-02",
+          "text": "certain of those carryforwards , the tax effect of which is $ 12 million , expire between 2016 and 2019 ."
+        },
+        {
+          "evidence_id": "PRE-03",
+          "text": "a portion of these carryforwards was acquired from the company 2019s previous acquisitions , the utilization of which is subject to certain limitations imposed by the internal revenue code ."
+        },
+        {
+          "evidence_id": "PRE-04",
+          "text": "the remaining benefits from tax losses and credits do not expire ."
+        },
+        {
+          "evidence_id": "PRE-05",
+          "text": "as of september 30 , 2006 and september 24 , 2005 , a valuation allowance of $ 5 million was recorded against the deferred tax asset for the benefits of state operating losses that may not be realized ."
+        },
+        {
+          "evidence_id": "PRE-06",
+          "text": "management believes it is more likely than not that forecasted income , including income that may be generated as a result of certain tax planning strategies , together with the tax effects of the deferred tax liabilities , will be sufficient to fully recover the remaining deferred tax assets ."
+        },
+        {
+          "evidence_id": "PRE-07",
+          "text": "a reconciliation of the provision for income taxes , with the amount computed by applying the statutory federal income tax rate ( 35% ( 35 % ) in 2006 , 2005 , and 2004 ) to income before provision for income taxes , is as follows ( in millions ) : 2006 2005 2004 as restated ( 1 ) as restated ( 1 ) ."
+        },
+        {
+          "evidence_id": "TABLE",
+          "text": " | 2006 | 2005 as restated ( 1 ) | 2004 as restated ( 1 )\ncomputed expected tax | $ 987 | $ 633 | $ 129\nstate taxes net of federal effect | 86 | -19 ( 19 ) | -5 ( 5 )\nindefinitely invested earnings of foreign subsidiaries | -224 ( 224 ) | -98 ( 98 ) | -31 ( 31 )\nnondeductible executive compensation | 11 | 14 | 12\nresearch and development credit net | -12 ( 12 ) | -26 ( 26 ) | -5 ( 5 )\nother items | -19 ( 19 ) | -24 ( 24 ) | 4\nprovision for income taxes | $ 829 | $ 480 | $ 104\neffective tax rate | 29% ( 29 % ) | 27% ( 27 % ) | 28% ( 28 % )",
+          "table": [
+            [
+              "",
+              "2006",
+              "2005 as restated ( 1 )",
+              "2004 as restated ( 1 )"
+            ],
+            [
+              "computed expected tax",
+              "$ 987",
+              "$ 633",
+              "$ 129"
+            ],
+            [
+              "state taxes net of federal effect",
+              "86",
+              "-19 ( 19 )",
+              "-5 ( 5 )"
+            ],
+            [
+              "indefinitely invested earnings of foreign subsidiaries",
+              "-224 ( 224 )",
+              "-98 ( 98 )",
+              "-31 ( 31 )"
+            ],
+            [
+              "nondeductible executive compensation",
+              "11",
+              "14",
+              "12"
+            ],
+            [
+              "research and development credit net",
+              "-12 ( 12 )",
+              "-26 ( 26 )",
+              "-5 ( 5 )"
+            ],
+            [
+              "other items",
+              "-19 ( 19 )",
+              "-24 ( 24 )",
+              "4"
+            ],
+            [
+              "provision for income taxes",
+              "$ 829",
+              "$ 480",
+              "$ 104"
+            ],
+            [
+              "effective tax rate",
+              "29% ( 29 % )",
+              "27% ( 27 % )",
+              "28% ( 28 % )"
+            ]
+          ]
+        },
+        {
+          "evidence_id": "POST-09",
+          "text": "( 1 ) see note 2 , 201crestatement of consolidated financial statements . 201d the company 2019s income taxes payable has been reduced by the tax benefits from employee stock options ."
+        },
+        {
+          "evidence_id": "POST-10",
+          "text": "the company receives an income tax benefit calculated as the difference between the fair market value of the stock issued at the time of the exercise and the option price , tax effected ."
+        },
+        {
+          "evidence_id": "POST-11",
+          "text": "the net tax benefits from employee stock option transactions were $ 419 million , $ 428 million ( as restated ( 1 ) ) , and $ 83 million ( as restated ( 1 ) ) in 2006 , 2005 , and 2004 , respectively , and were reflected as an increase to common stock in the consolidated statements of shareholders 2019 equity. ."
+        }
+      ],
+      "answer_key_excluded": true
+    },
+    "gold_reference": {
+      "official_answer": "829",
+      "independently_recalculated_answer": "829",
+      "gold_program": "table_max(provision for income taxes, none)",
+      "absolute_tolerance": 0.8290000000000001,
+      "unit_note": "dataset_answer"
+    },
+    "platform_ingestion": {
+      "eligible_for_external_eval": false
+    }
+  },
+  {
+    "schema_version": "finance-standard-finqa/1.0",
+    "sample_id": "finqa-test-6120d0a76767",
+    "sample_status": "REVIEW_REQUIRED",
+    "source_dataset": {
+      "name": "FinQA",
+      "split": "test",
+      "repository": "https://github.com/czyssrs/FinQA",
+      "revision": "0f16e2867befa6840783e58be38c9efb9229d742",
+      "license": "MIT",
+      "original_id": "ETFC/2012/page_24.pdf-1"
+    },
+    "task": {
+      "business_module": "financial_numerical_reasoning",
+      "metric_name": "execution_accuracy",
+      "calculation_rule": ""
+    },
+    "model_input": {
+      "evaluation_mode": "official_finqa_test",
+      "prompt": "Answer the financial question using the supplied report context and table. Return the final answer clearly and briefly.\n\nQuestion: as of december 2012 what is the percent of the square footage not leased to the total square footage in alpharetta , georgia",
+      "context": [
+        {
+          "evidence_id": "PRE-01",
+          "text": "we may not be able to generate sufficient cash to service all of our indebtedness and may be forced to take other actions to satisfy our obligations under our indebtedness , which may not be successful ."
+        },
+        {
+          "evidence_id": "PRE-02",
+          "text": "our ability to make scheduled payments on or to refinance our debt obligations depends on our financial condition , operating performance and our ability to receive dividend payments from our subsidiaries , which is subject to prevailing economic and competitive conditions , regulatory approval and certain financial , business and other factors beyond our control ."
+        },
+        {
+          "evidence_id": "PRE-03",
+          "text": "we may not be able to maintain a level of cash flows from operating activities sufficient to permit us to pay the principal and interest on our indebtedness ."
+        },
+        {
+          "evidence_id": "PRE-04",
+          "text": "if our cash flows and capital resources are insufficient to fund our debt service obligations , we may be forced to reduce or delay investments and capital expenditures , or to sell assets , seek additional capital or restructure or refinance our indebtedness ."
+        },
+        {
+          "evidence_id": "PRE-05",
+          "text": "these alternative measures may not be successful and may not permit us to meet our scheduled debt service obligations ."
+        },
+        {
+          "evidence_id": "PRE-06",
+          "text": "in addition , the terms of existing or future debt instruments may restrict us from adopting some of these alternatives ."
+        },
+        {
+          "evidence_id": "PRE-07",
+          "text": "our ability to restructure or refinance our debt will depend on the condition of the capital markets and our financial condition at such time ."
+        },
+        {
+          "evidence_id": "PRE-08",
+          "text": "any refinancing of our debt could be at higher interest rates and may require us to comply with more onerous covenants , which could further restrict our business operations ."
+        },
+        {
+          "evidence_id": "PRE-09",
+          "text": "in addition , any failure to make payments of interest and principal on our outstanding indebtedness on a timely basis would likely result in a reduction of our credit rating , which could harm our ability to incur additional indebtedness ."
+        },
+        {
+          "evidence_id": "PRE-10",
+          "text": "if our cash flows and available cash are insufficient to meet our debt service obligations , we could face substantial liquidity problems and might be required to dispose of material assets or operations to meet our debt service and other obligations ."
+        },
+        {
+          "evidence_id": "PRE-11",
+          "text": "we may not be able to consummate those dispositions or to obtain the proceeds that we could realize from them , and these proceeds may not be adequate to meet any debt service obligations then due ."
+        },
+        {
+          "evidence_id": "PRE-12",
+          "text": "item 1b ."
+        },
+        {
+          "evidence_id": "PRE-13",
+          "text": "unresolved staff comments item 2 ."
+        },
+        {
+          "evidence_id": "PRE-14",
+          "text": "properties a summary of our significant locations at december 31 , 2012 is shown in the following table ."
+        },
+        {
+          "evidence_id": "PRE-15",
+          "text": "all facilities are leased , except for 165000 square feet of our office in alpharetta , georgia ."
+        },
+        {
+          "evidence_id": "PRE-16",
+          "text": "square footage amounts are net of space that has been sublet or part of a facility restructuring. ."
+        },
+        {
+          "evidence_id": "TABLE",
+          "text": "location | approximate square footage\nalpharetta georgia | 254000\njersey city new jersey | 107000\narlington virginia | 102000\nmenlo park california | 91000\nsandy utah | 66000\nnew york new york | 39000\nchicago illinois | 25000",
+          "table": [
+            [
+              "location",
+              "approximate square footage"
+            ],
+            [
+              "alpharetta georgia",
+              "254000"
+            ],
+            [
+              "jersey city new jersey",
+              "107000"
+            ],
+            [
+              "arlington virginia",
+              "102000"
+            ],
+            [
+              "menlo park california",
+              "91000"
+            ],
+            [
+              "sandy utah",
+              "66000"
+            ],
+            [
+              "new york new york",
+              "39000"
+            ],
+            [
+              "chicago illinois",
+              "25000"
+            ]
+          ]
+        },
+        {
+          "evidence_id": "POST-18",
+          "text": "all of our facilities are used by either our trading and investing or balance sheet management segments , in addition to the corporate/other category ."
+        },
+        {
+          "evidence_id": "POST-19",
+          "text": "all other leased facilities with space of less than 25000 square feet are not listed by location ."
+        },
+        {
+          "evidence_id": "POST-20",
+          "text": "in addition to the significant facilities above , we also lease all 30 e*trade branches , ranging in space from approximately 2500 to 8000 square feet ."
+        },
+        {
+          "evidence_id": "POST-21",
+          "text": "we believe our facilities space is adequate to meet our needs in 2013. ."
+        }
+      ],
+      "answer_key_excluded": true
+    },
+    "gold_reference": {
+      "official_answer": "64.9%",
+      "independently_recalculated_answer": "64.9%",
+      "gold_program": "divide(165000, 254000)",
+      "absolute_tolerance": 0.06490000000000001,
+      "unit_note": "percent"
+    },
+    "platform_ingestion": {
+      "eligible_for_external_eval": false
+    }
+  },
+  {
+    "schema_version": "finance-standard-finqa/1.0",
+    "sample_id": "finqa-test-6cfee9fec274",
+    "sample_status": "REVIEW_REQUIRED",
+    "source_dataset": {
+      "name": "FinQA",
+      "split": "test",
+      "repository": "https://github.com/czyssrs/FinQA",
+      "revision": "0f16e2867befa6840783e58be38c9efb9229d742",
+      "license": "MIT",
+      "original_id": "PNC/2012/page_65.pdf-1"
+    },
+    "task": {
+      "business_module": "financial_numerical_reasoning",
+      "metric_name": "execution_accuracy",
+      "calculation_rule": ""
+    },
+    "model_input": {
+      "evaluation_mode": "official_finqa_test",
+      "prompt": "Answer the financial question using the supplied report context and table. Return the final answer clearly and briefly.\n\nQuestion: what percentage of the total carrying amount of investment securities is the securities held to maturity?",
+      "context": [
+        {
+          "evidence_id": "PRE-01",
+          "text": "investment securities table 11 : details of investment securities ."
+        },
+        {
+          "evidence_id": "TABLE",
+          "text": "in millions | december 31 2012 amortized cost | december 31 2012 fair value | december 31 2012 amortized cost | fair value\ntotal securities available for sale ( a ) | $ 49447 | $ 51052 | $ 48609 | $ 48568\ntotal securities held to maturity | 10354 | 10860 | 12066 | 12450\ntotal securities | $ 59801 | $ 61912 | $ 60675 | $ 61018",
+          "table": [
+            [
+              "in millions",
+              "december 31 2012 amortized cost",
+              "december 31 2012 fair value",
+              "december 31 2012 amortized cost",
+              "fair value"
+            ],
+            [
+              "total securities available for sale ( a )",
+              "$ 49447",
+              "$ 51052",
+              "$ 48609",
+              "$ 48568"
+            ],
+            [
+              "total securities held to maturity",
+              "10354",
+              "10860",
+              "12066",
+              "12450"
+            ],
+            [
+              "total securities",
+              "$ 59801",
+              "$ 61912",
+              "$ 60675",
+              "$ 61018"
+            ]
+          ]
+        },
+        {
+          "evidence_id": "POST-03",
+          "text": "( a ) includes $ 367 million of both amortized cost and fair value of securities classified as corporate stocks and other at december 31 , 2012 ."
+        },
+        {
+          "evidence_id": "POST-04",
+          "text": "comparably , at december 31 , 2011 , the amortized cost and fair value of corporate stocks and other was $ 368 million ."
+        },
+        {
+          "evidence_id": "POST-05",
+          "text": "the remainder of securities available for sale were debt securities ."
+        },
+        {
+          "evidence_id": "POST-06",
+          "text": "the carrying amount of investment securities totaled $ 61.4 billion at december 31 , 2012 , which was made up of $ 51.0 billion of securities available for sale carried at fair value and $ 10.4 billion of securities held to maturity carried at amortized cost ."
+        },
+        {
+          "evidence_id": "POST-07",
+          "text": "comparably , at december 31 , 2011 , the carrying value of investment securities totaled $ 60.6 billion of which $ 48.6 billion represented securities available for sale carried at fair value and $ 12.0 billion of securities held to maturity carried at amortized cost ."
+        },
+        {
+          "evidence_id": "POST-08",
+          "text": "the increase in carrying amount between the periods primarily reflected an increase of $ 2.0 billion in available for sale asset-backed securities , which was primarily due to net purchase activity , and an increase of $ .6 billion in available for sale non-agency residential mortgage-backed securities due to increases in fair value at december 31 , 2012 ."
+        },
+        {
+          "evidence_id": "POST-09",
+          "text": "these increases were partially offset by a $ 1.7 billion decrease in held to maturity debt securities due to principal payments ."
+        },
+        {
+          "evidence_id": "POST-10",
+          "text": "investment securities represented 20% ( 20 % ) of total assets at december 31 , 2012 and 22% ( 22 % ) at december 31 , 2011 ."
+        },
+        {
+          "evidence_id": "POST-11",
+          "text": "we evaluate our portfolio of investment securities in light of changing market conditions and other factors and , where appropriate , take steps intended to improve our overall positioning ."
+        },
+        {
+          "evidence_id": "POST-12",
+          "text": "we consider the portfolio to be well-diversified and of high quality ."
+        },
+        {
+          "evidence_id": "POST-13",
+          "text": "u.s ."
+        },
+        {
+          "evidence_id": "POST-14",
+          "text": "treasury and government agencies , agency residential mortgage-backed and agency commercial mortgage-backed securities collectively represented 59% ( 59 % ) of the investment securities portfolio at december 31 , 2012 ."
+        },
+        {
+          "evidence_id": "POST-15",
+          "text": "at december 31 , 2012 , the securities available for sale portfolio included a net unrealized gain of $ 1.6 billion , which represented the difference between fair value and amortized cost ."
+        },
+        {
+          "evidence_id": "POST-16",
+          "text": "the comparable amount at december 31 , 2011 was a net unrealized loss of $ 41 million ."
+        },
+        {
+          "evidence_id": "POST-17",
+          "text": "the fair value of investment securities is impacted by interest rates , credit spreads , market volatility and liquidity conditions ."
+        },
+        {
+          "evidence_id": "POST-18",
+          "text": "the fair value of investment securities generally decreases when interest rates increase and vice versa ."
+        },
+        {
+          "evidence_id": "POST-19",
+          "text": "in addition , the fair value generally decreases when credit spreads widen and vice versa ."
+        },
+        {
+          "evidence_id": "POST-20",
+          "text": "the improvement in the net unrealized gain as compared with a loss at december 31 , 2011 was primarily due to improvement in the value of non-agency residential mortgage- backed securities , which had a decrease in net unrealized losses of $ 1.1 billion , and lower market interest rates ."
+        },
+        {
+          "evidence_id": "POST-21",
+          "text": "net unrealized gains and losses in the securities available for sale portfolio are included in shareholders 2019 equity as accumulated other comprehensive income or loss from continuing operations , net of tax , on our consolidated balance sheet ."
+        },
+        {
+          "evidence_id": "POST-22",
+          "text": "additional information regarding our investment securities is included in note 8 investment securities and note 9 fair value in our notes to consolidated financial statements included in item 8 of this report ."
+        },
+        {
+          "evidence_id": "POST-23",
+          "text": "unrealized gains and losses on available for sale securities do not impact liquidity or risk-based capital under currently effective capital rules ."
+        },
+        {
+          "evidence_id": "POST-24",
+          "text": "however , reductions in the credit ratings of these securities could have an impact on the liquidity of the securities or the determination of risk- weighted assets which could reduce our regulatory capital ratios under currently effective capital rules ."
+        },
+        {
+          "evidence_id": "POST-25",
+          "text": "in addition , the amount representing the credit-related portion of otti on available for sale securities would reduce our earnings and regulatory capital ratios ."
+        },
+        {
+          "evidence_id": "POST-26",
+          "text": "the expected weighted-average life of investment securities ( excluding corporate stocks and other ) was 4.0 years at december 31 , 2012 and 3.7 years at december 31 , 2011 ."
+        },
+        {
+          "evidence_id": "POST-27",
+          "text": "we estimate that , at december 31 , 2012 , the effective duration of investment securities was 2.3 years for an immediate 50 basis points parallel increase in interest rates and 2.2 years for an immediate 50 basis points parallel decrease in interest rates ."
+        },
+        {
+          "evidence_id": "POST-28",
+          "text": "comparable amounts at december 31 , 2011 were 2.6 years and 2.4 years , respectively ."
+        },
+        {
+          "evidence_id": "POST-29",
+          "text": "the following table provides detail regarding the vintage , current credit rating , and fico score of the underlying collateral at origination , where available , for residential mortgage-backed , commercial mortgage-backed and other asset-backed securities held in the available for sale and held to maturity portfolios : 46 the pnc financial services group , inc ."
+        },
+        {
+          "evidence_id": "POST-30",
+          "text": "2013 form 10-k ."
+        }
+      ],
+      "answer_key_excluded": true
+    },
+    "gold_reference": {
+      "official_answer": "16.93%",
+      "independently_recalculated_answer": "16.93%",
+      "gold_program": "divide(10.4, 61.4), multiply(#0, const_100)",
+      "absolute_tolerance": 0.01693,
+      "unit_note": "percent"
+    },
+    "platform_ingestion": {
+      "eligible_for_external_eval": false
+    }
+  },
+  {
+    "schema_version": "finance-standard-finqa/1.0",
+    "sample_id": "finqa-test-9ac52a48f23d",
+    "sample_status": "REVIEW_REQUIRED",
+    "source_dataset": {
+      "name": "FinQA",
+      "split": "test",
+      "repository": "https://github.com/czyssrs/FinQA",
+      "revision": "0f16e2867befa6840783e58be38c9efb9229d742",
+      "license": "MIT",
+      "original_id": "ILMN/2008/page_82.pdf-1"
+    },
+    "task": {
+      "business_module": "financial_numerical_reasoning",
+      "metric_name": "execution_accuracy",
+      "calculation_rule": ""
+    },
+    "model_input": {
+      "evaluation_mode": "official_finqa_test",
+      "prompt": "Answer the financial question using the supplied report context and table. Return the final answer clearly and briefly.\n\nQuestion: during 2008 what was the share price of the warrants exercised\\\\n",
+      "context": [
+        {
+          "evidence_id": "PRE-01",
+          "text": "warrants in conjunction with its acquisition of solexa , inc ."
+        },
+        {
+          "evidence_id": "PRE-02",
+          "text": "on january 26 , 2007 , the company assumed 4489686 warrants issued by solexa prior to the acquisition ."
+        },
+        {
+          "evidence_id": "PRE-03",
+          "text": "during the year ended december 28 , 2008 , there were 401362 warrants exercised , resulting in cash proceeds to the company of $ 3.0 million ."
+        },
+        {
+          "evidence_id": "PRE-04",
+          "text": "as of december 28 , 2008 , 252164 of the assumed warrants had expired ."
+        },
+        {
+          "evidence_id": "PRE-05",
+          "text": "a summary of all warrants outstanding as of december 28 , 2008 is as follows: ."
+        },
+        {
+          "evidence_id": "TABLE",
+          "text": "number of shares | exercise price | expiration date\n238510 | $ 7.27 | 4/25/2010\n864040 | $ 7.27 | 7/12/2010\n809246 | $ 10.91 | 11/23/2010\n1125734 | $ 10.91 | 1/19/2011\n18322320 ( 1 ) | $ 31.44 | 2/15/2014\n21359850 |  | ",
+          "table": [
+            [
+              "number of shares",
+              "exercise price",
+              "expiration date"
+            ],
+            [
+              "238510",
+              "$ 7.27",
+              "4/25/2010"
+            ],
+            [
+              "864040",
+              "$ 7.27",
+              "7/12/2010"
+            ],
+            [
+              "809246",
+              "$ 10.91",
+              "11/23/2010"
+            ],
+            [
+              "1125734",
+              "$ 10.91",
+              "1/19/2011"
+            ],
+            [
+              "18322320 ( 1 )",
+              "$ 31.44",
+              "2/15/2014"
+            ],
+            [
+              "21359850",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "evidence_id": "POST-07",
+          "text": "( 1 ) represents warrants sold in connection with the offering of the company 2019s convertible senior notes ( see note 8 ) ."
+        },
+        {
+          "evidence_id": "POST-08",
+          "text": "treasury stock in connection with its issuance of $ 400.0 million principal amount of 0.625% ( 0.625 % ) convertible senior notes due 2014 on february 16 , 2007 , the company repurchased 11.6 million shares of its outstanding common stock for $ 201.6 million in privately negotiated transactions concurrently with the offering ."
+        },
+        {
+          "evidence_id": "POST-09",
+          "text": "on february 20 , 2007 , the company executed a rule 10b5-1 trading plan to repurchase up to $ 75.0 million of its outstanding common stock over a period of six months ."
+        },
+        {
+          "evidence_id": "POST-10",
+          "text": "the company repurchased 3.2 million shares of its common stock under this plan for $ 50.0 million ."
+        },
+        {
+          "evidence_id": "POST-11",
+          "text": "as of december 30 , 2007 , this plan had expired ."
+        },
+        {
+          "evidence_id": "POST-12",
+          "text": "on october 23 , 2008 , the board of directors authorized a $ 120.0 million stock repurchase program ."
+        },
+        {
+          "evidence_id": "POST-13",
+          "text": "as of december 28 , 2008 the company had repurchased 3.1 million shares for $ 70.8 million under the plan in open-market transactions or through privately negotiated transactions in compliance with rule 10b-18 under the securities exchange act of 1934 ."
+        },
+        {
+          "evidence_id": "POST-14",
+          "text": "as of december 28 , 2008 , $ 49.2 million remains authorized for future repurchases under the program ."
+        },
+        {
+          "evidence_id": "POST-15",
+          "text": "stockholder rights plan on may 3 , 2001 , the board of directors of the company declared a dividend of one preferred share purchase right ( a right ) for each outstanding share of common stock of the company ."
+        },
+        {
+          "evidence_id": "POST-16",
+          "text": "the dividend was payable on may 14 , 2001 ( the record date ) to the stockholders of record on that date ."
+        },
+        {
+          "evidence_id": "POST-17",
+          "text": "each right entitles the registered holder to purchase from the company one unit consisting of one-thousandth of a share of its series a junior participating preferred stock at a price of $ 100 per unit ."
+        },
+        {
+          "evidence_id": "POST-18",
+          "text": "the rights will be exercisable if a person or group hereafter acquires beneficial ownership of 15% ( 15 % ) or more of the outstanding common stock of the company or announces an offer for 15% ( 15 % ) or more of the outstanding common stock ."
+        },
+        {
+          "evidence_id": "POST-19",
+          "text": "if a person or group acquires 15% ( 15 % ) or more of the outstanding common stock of the company , each right will entitle its holder to purchase , at the exercise price of the right , a number of shares of common stock having a market value of two times the exercise price of the right ."
+        },
+        {
+          "evidence_id": "POST-20",
+          "text": "if the company is acquired in a merger or other business combination transaction after a person acquires 15% ( 15 % ) or more of the company 2019s common stock , each right will entitle its holder to purchase , at the right 2019s then-current exercise price , a number of common shares of the acquiring illumina , inc ."
+        },
+        {
+          "evidence_id": "POST-21",
+          "text": "notes to consolidated financial statements 2014 ( continued ) ."
+        }
+      ],
+      "answer_key_excluded": true
+    },
+    "gold_reference": {
+      "official_answer": "7.47",
+      "independently_recalculated_answer": "7.47",
+      "gold_program": "divide(const_3, 401362)",
+      "absolute_tolerance": 0.01,
+      "unit_note": "dataset_answer"
+    },
+    "platform_ingestion": {
+      "eligible_for_external_eval": false
+    }
+  },
+  {
+    "schema_version": "finance-standard-finqa/1.0",
+    "sample_id": "finqa-test-41eaa4a00505",
+    "sample_status": "REVIEW_REQUIRED",
+    "source_dataset": {
+      "name": "FinQA",
+      "split": "test",
+      "repository": "https://github.com/czyssrs/FinQA",
+      "revision": "0f16e2867befa6840783e58be38c9efb9229d742",
+      "license": "MIT",
+      "original_id": "CME/2010/page_91.pdf-1"
+    },
+    "task": {
+      "business_module": "financial_numerical_reasoning",
+      "metric_name": "execution_accuracy",
+      "calculation_rule": ""
+    },
+    "model_input": {
+      "evaluation_mode": "official_finqa_test",
+      "prompt": "Answer the financial question using the supplied report context and table. Return the final answer clearly and briefly.\n\nQuestion: what was the percentage change in receivables from brokers with in other current assets from 2009 to 2010?",
+      "context": [
+        {
+          "evidence_id": "PRE-01",
+          "text": "5 ."
+        },
+        {
+          "evidence_id": "PRE-02",
+          "text": "other current assets other current assets consisted of the following at december 31: ."
+        },
+        {
+          "evidence_id": "TABLE",
+          "text": "( in millions ) | 2010 | 2009\nrefundable income tax | $ 61.0 | $ 24.1\nnet deferred income taxes ( note 14 ) | 18.3 | 23.8\nprepaid technology license and maintenance contracts | 18.0 | 17.0\nforward contract receivable ( note 20 ) | 11.8 | 27.3\nreceivables from brokers | 11.2 | 8.8\nother prepaid expenses | 9.6 | 13.5\nprepaid insurance | 6.3 | 7.0\ncboe exercise rights privilege | 2014 | 39.8\nother | 9.9 | 4.3\ntotal | $ 146.1 | $ 165.6",
+          "table": [
+            [
+              "( in millions )",
+              "2010",
+              "2009"
+            ],
+            [
+              "refundable income tax",
+              "$ 61.0",
+              "$ 24.1"
+            ],
+            [
+              "net deferred income taxes ( note 14 )",
+              "18.3",
+              "23.8"
+            ],
+            [
+              "prepaid technology license and maintenance contracts",
+              "18.0",
+              "17.0"
+            ],
+            [
+              "forward contract receivable ( note 20 )",
+              "11.8",
+              "27.3"
+            ],
+            [
+              "receivables from brokers",
+              "11.2",
+              "8.8"
+            ],
+            [
+              "other prepaid expenses",
+              "9.6",
+              "13.5"
+            ],
+            [
+              "prepaid insurance",
+              "6.3",
+              "7.0"
+            ],
+            [
+              "cboe exercise rights privilege",
+              "2014",
+              "39.8"
+            ],
+            [
+              "other",
+              "9.9",
+              "4.3"
+            ],
+            [
+              "total",
+              "$ 146.1",
+              "$ 165.6"
+            ]
+          ]
+        },
+        {
+          "evidence_id": "POST-04",
+          "text": "6 ."
+        },
+        {
+          "evidence_id": "POST-05",
+          "text": "performance bonds and guaranty fund contributions cme clears and guarantees the settlement of cme , cbot and nymex contracts traded in their respective markets ."
+        },
+        {
+          "evidence_id": "POST-06",
+          "text": "in its guarantor role , cme has precisely equal and offsetting claims to and from clearing firms on opposite sides of each contract , standing as an intermediary on every contract cleared ."
+        },
+        {
+          "evidence_id": "POST-07",
+          "text": "clearing firm positions are combined to create a single portfolio for each clearing firm 2019s regulated and non-regulated accounts with cme for which performance bond and guaranty fund requirements are calculated ."
+        },
+        {
+          "evidence_id": "POST-08",
+          "text": "to the extent that funds are not otherwise available to satisfy an obligation under the applicable contract , cme bears counterparty credit risk in the event that future market movements create conditions that could lead to clearing firms failing to meet their obligations to cme ."
+        },
+        {
+          "evidence_id": "POST-09",
+          "text": "cme reduces its exposure through a risk management program that includes initial and ongoing financial standards for designation as a clearing firm , performance bond requirements and mandatory guaranty fund contributions ."
+        },
+        {
+          "evidence_id": "POST-10",
+          "text": "each clearing firm is required to deposit and maintain balances in the form of cash , u.s ."
+        },
+        {
+          "evidence_id": "POST-11",
+          "text": "government securities , bank letters of credit or other approved investments to satisfy performance bond and guaranty fund requirements ."
+        },
+        {
+          "evidence_id": "POST-12",
+          "text": "all obligations and non-cash deposits are marked to market on a daily basis ."
+        },
+        {
+          "evidence_id": "POST-13",
+          "text": "in addition , the rules and regulations of cbot require certain minimum financial requirements for delivery of physical commodities , maintenance of capital requirements and deposits on pending arbitration matters ."
+        },
+        {
+          "evidence_id": "POST-14",
+          "text": "to satisfy these requirements , cbot clearing firms have deposited cash , u.s ."
+        },
+        {
+          "evidence_id": "POST-15",
+          "text": "treasury securities and letters of credit ."
+        },
+        {
+          "evidence_id": "POST-16",
+          "text": "cme marks-to-market open positions at least twice a day , and requires payment from clearing firms whose positions have lost value and makes payments to clearing firms whose positions have gained value ."
+        },
+        {
+          "evidence_id": "POST-17",
+          "text": "for select product offerings within newer markets , positions are marked-to-market once daily , with the capability to mark-to-market more frequently as market conditions warrant ."
+        },
+        {
+          "evidence_id": "POST-18",
+          "text": "under the extremely unlikely scenario of simultaneous default by every clearing firm who has open positions with unrealized losses , the maximum exposure related to cme 2019s guarantee would be one half day of changes in fair value of all open positions , before considering cme 2019s ability to access defaulting clearing firms 2019 performance bond and guaranty fund balances as well as other available resources ."
+        },
+        {
+          "evidence_id": "POST-19",
+          "text": "during 2010 , cme transferred an average of approximately $ 2.4 billion a day through its clearing system for settlement from clearing firms whose positions had lost value to clearing firms whose positions had gained value ."
+        },
+        {
+          "evidence_id": "POST-20",
+          "text": "cme reduces its guarantee exposure through initial and maintenance performance bond requirements and mandatory guaranty fund contributions ."
+        },
+        {
+          "evidence_id": "POST-21",
+          "text": "the company believes that the guarantee liability is immaterial and therefore has not recorded any liability at december 31 , 2010. ."
+        }
+      ],
+      "answer_key_excluded": true
+    },
+    "gold_reference": {
+      "official_answer": "29%",
+      "independently_recalculated_answer": "29%",
+      "gold_program": "subtract(11.2, 8.8), divide(#0, 8.8)",
+      "absolute_tolerance": 0.029,
+      "unit_note": "percent"
+    },
+    "platform_ingestion": {
+      "eligible_for_external_eval": false
+    }
+  },
+  {
+    "schema_version": "finance-standard-finqa/1.0",
+    "sample_id": "finqa-test-0e9e4ced6510",
+    "sample_status": "REVIEW_REQUIRED",
+    "source_dataset": {
+      "name": "FinQA",
+      "split": "test",
+      "repository": "https://github.com/czyssrs/FinQA",
+      "revision": "0f16e2867befa6840783e58be38c9efb9229d742",
+      "license": "MIT",
+      "original_id": "CME/2010/page_123.pdf-2"
+    },
+    "task": {
+      "business_module": "financial_numerical_reasoning",
+      "metric_name": "execution_accuracy",
+      "calculation_rule": ""
+    },
+    "model_input": {
+      "evaluation_mode": "official_finqa_test",
+      "prompt": "Answer the financial question using the supplied report context and table. Return the final answer clearly and briefly.\n\nQuestion: assuming all options in the compensation plans approved by security holders were exercised , what would be the deemed proceeds to the company?",
+      "context": [
+        {
+          "evidence_id": "PRE-01",
+          "text": "compensation plan approved by security holders ."
+        },
+        {
+          "evidence_id": "PRE-02",
+          "text": "the employee stock purchase plan and the 2005 director stock plan were approved by shareholders at our 2005 annual meeting of shareholders ."
+        },
+        {
+          "evidence_id": "PRE-03",
+          "text": "in connection with our mergers with cbot holdings and nymex holdings , we assumed their existing equity plans ."
+        },
+        {
+          "evidence_id": "PRE-04",
+          "text": "the shares relating to the cbot holdings and nymex holdings plans are listed in the table below as being made under an equity compensation plan approved by security holders based upon the fact that shareholders of the company approved the related merger transactions ."
+        },
+        {
+          "evidence_id": "PRE-05",
+          "text": "plan category number of securities to be issued upon exercise of outstanding options ( a ) weighted-average exercise price of outstanding options ( b ) number of securities remaining available for future issuance under equity compensation plans ( excluding securities reflected in column ( a ) ) ( c ) equity compensation plans approved by security holders ."
+        },
+        {
+          "evidence_id": "PRE-06",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-07",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-08",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-09",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-10",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-11",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-12",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-13",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-14",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-15",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-16",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-17",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-18",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-19",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-20",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-21",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-22",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-23",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-24",
+          "text": "1211143 $ 308.10 5156223 equity compensation plans not approved by security holders ."
+        },
+        {
+          "evidence_id": "PRE-25",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-26",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-27",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-28",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-29",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-30",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-31",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-32",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-33",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-34",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-35",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-36",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-37",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-38",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-39",
+          "text": "."
+        },
+        {
+          "evidence_id": "PRE-40",
+          "text": "5978 22.00 2014 ."
+        },
+        {
+          "evidence_id": "TABLE",
+          "text": "plan category | number of securities to be issued upon exercise of outstanding options ( a ) | weighted-average exercise price of outstanding options ( b ) | number of securities remaining available for future issuance underequity compensation plans ( excluding securities reflected in column ( a ) ) ( c )\nequity compensation plans approved by security holders | 1211143 | $ 308.10 | 5156223\nequity compensation plans not approved by security holders | 5978 | 22.00 | 2014\ntotal | 1217121 |  | 5156223",
+          "table": [
+            [
+              "plan category",
+              "number of securities to be issued upon exercise of outstanding options ( a )",
+              "weighted-average exercise price of outstanding options ( b )",
+              "number of securities remaining available for future issuance underequity compensation plans ( excluding securities reflected in column ( a ) ) ( c )"
+            ],
+            [
+              "equity compensation plans approved by security holders",
+              "1211143",
+              "$ 308.10",
+              "5156223"
+            ],
+            [
+              "equity compensation plans not approved by security holders",
+              "5978",
+              "22.00",
+              "2014"
+            ],
+            [
+              "total",
+              "1217121",
+              "",
+              "5156223"
+            ]
+          ]
+        },
+        {
+          "evidence_id": "POST-42",
+          "text": "item 13 ."
+        },
+        {
+          "evidence_id": "POST-43",
+          "text": "certain relationships , related transactions and director independence the information required by this item is included in cme group 2019s proxy statement under the heading 201ccertain business relationships with related parties 201d and 201ccorporate governance 2014director independence 201d and is incorporated herein by reference , pursuant to general instruction g ( 3 ) ."
+        },
+        {
+          "evidence_id": "POST-44",
+          "text": "item 14 ."
+        },
+        {
+          "evidence_id": "POST-45",
+          "text": "principal accountant fees and services the information required by this item is included in cme group 2019s proxy statement under the heading 201caudit committee disclosures 2014principal accountant fees and services 201d and 201caudit committee disclosures 2014audit committee policy for approval of audit and permitted non-audit services 201d and is incorporated herein by reference , pursuant to general instruction g ( 3 ) . ."
+        }
+      ],
+      "answer_key_excluded": true
+    },
+    "gold_reference": {
+      "official_answer": "373153150",
+      "independently_recalculated_answer": "373153150",
+      "gold_program": "multiply(1211143, 308.10)",
+      "absolute_tolerance": 373153.15,
+      "unit_note": "dataset_answer"
+    },
+    "platform_ingestion": {
+      "eligible_for_external_eval": false
+    }
+  },
+  {
+    "schema_version": "finance-standard-finqa/1.0",
+    "sample_id": "finqa-test-a0703a4a3bf2",
+    "sample_status": "REVIEW_REQUIRED",
+    "source_dataset": {
+      "name": "FinQA",
+      "split": "test",
+      "repository": "https://github.com/czyssrs/FinQA",
+      "revision": "0f16e2867befa6840783e58be38c9efb9229d742",
+      "license": "MIT",
+      "original_id": "AES/2010/page_227.pdf-4"
+    },
+    "task": {
+      "business_module": "financial_numerical_reasoning",
+      "metric_name": "execution_accuracy",
+      "calculation_rule": ""
+    },
+    "model_input": {
+      "evaluation_mode": "official_finqa_test",
+      "prompt": "Answer the financial question using the supplied report context and table. Return the final answer clearly and briefly.\n\nQuestion: what is the annual interest cost savings by the company redeeming the 8.75% ( 8.75 % ) second priority senior secured notes?",
+      "context": [
+        {
+          "evidence_id": "PRE-01",
+          "text": "the aes corporation notes to consolidated financial statements 2014 ( continued ) december 31 , 2010 , 2009 , and 2008 recourse debt as of december 31 , 2010 is scheduled to reach maturity as set forth in the table below : december 31 , annual maturities ( in millions ) ."
+        },
+        {
+          "evidence_id": "TABLE",
+          "text": "december 31, | annual maturities ( in millions )\n2011 | $ 463\n2012 | 2014\n2013 | 2014\n2014 | 497\n2015 | 500\nthereafter | 3152\ntotal recourse debt | $ 4612",
+          "table": [
+            [
+              "december 31,",
+              "annual maturities ( in millions )"
+            ],
+            [
+              "2011",
+              "$ 463"
+            ],
+            [
+              "2012",
+              "2014"
+            ],
+            [
+              "2013",
+              "2014"
+            ],
+            [
+              "2014",
+              "497"
+            ],
+            [
+              "2015",
+              "500"
+            ],
+            [
+              "thereafter",
+              "3152"
+            ],
+            [
+              "total recourse debt",
+              "$ 4612"
+            ]
+          ]
+        },
+        {
+          "evidence_id": "POST-03",
+          "text": "recourse debt transactions during 2010 , the company redeemed $ 690 million aggregate principal of its 8.75% ( 8.75 % ) second priority senior secured notes due 2013 ( 201cthe 2013 notes 201d ) ."
+        },
+        {
+          "evidence_id": "POST-04",
+          "text": "the 2013 notes were redeemed at a redemption price equal to 101.458% ( 101.458 % ) of the principal amount redeemed ."
+        },
+        {
+          "evidence_id": "POST-05",
+          "text": "the company recognized a pre-tax loss on the redemption of the 2013 notes of $ 15 million for the year ended december 31 , 2010 , which is included in 201cother expense 201d in the accompanying consolidated statement of operations ."
+        },
+        {
+          "evidence_id": "POST-06",
+          "text": "on july 29 , 2010 , the company entered into a second amendment ( 201camendment no ."
+        },
+        {
+          "evidence_id": "POST-07",
+          "text": "2 201d ) to the fourth amended and restated credit and reimbursement agreement , dated as of july 29 , 2008 , among the company , various subsidiary guarantors and various lending institutions ( the 201cexisting credit agreement 201d ) that amends and restates the existing credit agreement ( as so amended and restated by amendment no ."
+        },
+        {
+          "evidence_id": "POST-08",
+          "text": "2 , the 201cfifth amended and restated credit agreement 201d ) ."
+        },
+        {
+          "evidence_id": "POST-09",
+          "text": "the fifth amended and restated credit agreement adjusted the terms and conditions of the existing credit agreement , including the following changes : 2022 the aggregate commitment for the revolving credit loan facility was increased to $ 800 million ; 2022 the final maturity date of the revolving credit loan facility was extended to january 29 , 2015 ; 2022 changes to the facility fee applicable to the revolving credit loan facility ; 2022 the interest rate margin applicable to the revolving credit loan facility is now based on the credit rating assigned to the loans under the credit agreement , with pricing currently at libor + 3.00% ( 3.00 % ) ; 2022 there is an undrawn fee of 0.625% ( 0.625 % ) per annum ; 2022 the company may incur a combination of additional term loan and revolver commitments so long as total term loan and revolver commitments ( including those currently outstanding ) do not exceed $ 1.4 billion ; and 2022 the negative pledge ( i.e. , a cap on first lien debt ) of $ 3.0 billion ."
+        },
+        {
+          "evidence_id": "POST-10",
+          "text": "recourse debt covenants and guarantees certain of the company 2019s obligations under the senior secured credit facility are guaranteed by its direct subsidiaries through which the company owns its interests in the aes shady point , aes hawaii , aes warrior run and aes eastern energy businesses ."
+        },
+        {
+          "evidence_id": "POST-11",
+          "text": "the company 2019s obligations under the senior secured credit facility are , subject to certain exceptions , secured by : ( i ) all of the capital stock of domestic subsidiaries owned directly by the company and 65% ( 65 % ) of the capital stock of certain foreign subsidiaries owned directly or indirectly by the company ; and ."
+        }
+      ],
+      "answer_key_excluded": true
+    },
+    "gold_reference": {
+      "official_answer": "60375000",
+      "independently_recalculated_answer": "60375000",
+      "gold_program": "multiply(690, const_1000000), multiply(#0, 8.75%)",
+      "absolute_tolerance": 60375.0,
+      "unit_note": "dataset_answer"
+    },
+    "platform_ingestion": {
+      "eligible_for_external_eval": false
+    }
+  },
+  {
+    "schema_version": "finance-standard-finqa/1.0",
+    "sample_id": "finqa-test-5a4e0a129983",
+    "sample_status": "REVIEW_REQUIRED",
+    "source_dataset": {
+      "name": "FinQA",
+      "split": "test",
+      "repository": "https://github.com/czyssrs/FinQA",
+      "revision": "0f16e2867befa6840783e58be38c9efb9229d742",
+      "license": "MIT",
+      "original_id": "MSI/2014/page_76.pdf-3"
+    },
+    "task": {
+      "business_module": "financial_numerical_reasoning",
+      "metric_name": "execution_accuracy",
+      "calculation_rule": ""
+    },
+    "model_input": {
+      "evaluation_mode": "official_finqa_test",
+      "prompt": "Answer the financial question using the supplied report context and table. Return the final answer clearly and briefly.\n\nQuestion: what was the percentage change in the weighted-average estimated fair value of employee stock options granted during from 2013 to 2014",
+      "context": [
+        {
+          "evidence_id": "PRE-01",
+          "text": "upon the death of the employee , the employee 2019s beneficiary typically receives the designated portion of the death benefits directly from the insurance company and the company receives the remainder of the death benefits ."
+        },
+        {
+          "evidence_id": "PRE-02",
+          "text": "it is currently expected that minimal cash payments will be required to fund these policies ."
+        },
+        {
+          "evidence_id": "PRE-03",
+          "text": "the net periodic pension cost for these split-dollar life insurance arrangements was $ 5 million for the years ended december 31 , 2014 , 2013 and 2012 ."
+        },
+        {
+          "evidence_id": "PRE-04",
+          "text": "the company has recorded a liability representing the actuarial present value of the future death benefits as of the employees 2019 expected retirement date of $ 66 million and $ 51 million as of december 31 , 2014 and december 31 , 2013 , respectively ."
+        },
+        {
+          "evidence_id": "PRE-05",
+          "text": "deferred compensation plan the company amended and reinstated its deferred compensation plan ( 201cthe plan 201d ) effective june 1 , 2013 to reopen the plan to certain participants ."
+        },
+        {
+          "evidence_id": "PRE-06",
+          "text": "under the plan , participants may elect to defer base salary and cash incentive compensation in excess of 401 ( k ) plan limitations ."
+        },
+        {
+          "evidence_id": "PRE-07",
+          "text": "participants under the plan may choose to invest their deferred amounts in the same investment alternatives available under the company's 401 ( k ) plan ."
+        },
+        {
+          "evidence_id": "PRE-08",
+          "text": "the plan also allows for company matching contributions for the following : ( i ) the first 4% ( 4 % ) of compensation deferred under the plan , subject to a maximum of $ 50000 for board officers , ( ii ) lost matching amounts that would have been made under the 401 ( k ) plan if participants had not participated in the plan , and ( iii ) discretionary amounts as approved by the compensation and leadership committee of the board of directors ."
+        },
+        {
+          "evidence_id": "PRE-09",
+          "text": "defined contribution plan the company and certain subsidiaries have various defined contribution plans , in which all eligible employees may participate ."
+        },
+        {
+          "evidence_id": "PRE-10",
+          "text": "in the u.s. , the 401 ( k ) plan is a contributory plan ."
+        },
+        {
+          "evidence_id": "PRE-11",
+          "text": "matching contributions are based upon the amount of the employees 2019 contributions ."
+        },
+        {
+          "evidence_id": "PRE-12",
+          "text": "the company 2019s expenses for material defined contribution plans for the years ended december 31 , 2014 , 2013 and 2012 were $ 31 million , $ 32 million and $ 30 million , respectively ."
+        },
+        {
+          "evidence_id": "PRE-13",
+          "text": "beginning january 1 , 2012 , the company may make an additional discretionary 401 ( k ) plan matching contribution to eligible employees ."
+        },
+        {
+          "evidence_id": "PRE-14",
+          "text": "for the years ended december 31 , 2014 , 2013 , and 2012 the company made no discretionary matching contributions ."
+        },
+        {
+          "evidence_id": "PRE-15",
+          "text": "8 ."
+        },
+        {
+          "evidence_id": "PRE-16",
+          "text": "share-based compensation plans and other incentive plans stock options , stock appreciation rights and employee stock purchase plan the company grants options to acquire shares of common stock to certain employees and to existing option holders of acquired companies in connection with the merging of option plans following an acquisition ."
+        },
+        {
+          "evidence_id": "PRE-17",
+          "text": "each option granted and stock appreciation right has an exercise price of no less than 100% ( 100 % ) of the fair market value of the common stock on the date of the grant ."
+        },
+        {
+          "evidence_id": "PRE-18",
+          "text": "the awards have a contractual life of five to fifteen years and vest over two to four years ."
+        },
+        {
+          "evidence_id": "PRE-19",
+          "text": "stock options and stock appreciation rights assumed or replaced with comparable stock options or stock appreciation rights in conjunction with a change in control of the company only become exercisable if the holder is also involuntarily terminated ( for a reason other than cause ) or quits for good reason within 24 months of a change in control ."
+        },
+        {
+          "evidence_id": "PRE-20",
+          "text": "the employee stock purchase plan allows eligible participants to purchase shares of the company 2019s common stock through payroll deductions of up to 20% ( 20 % ) of eligible compensation on an after-tax basis ."
+        },
+        {
+          "evidence_id": "PRE-21",
+          "text": "plan participants cannot purchase more than $ 25000 of stock in any calendar year ."
+        },
+        {
+          "evidence_id": "PRE-22",
+          "text": "the price an employee pays per share is 85% ( 85 % ) of the lower of the fair market value of the company 2019s stock on the close of the first trading day or last trading day of the purchase period ."
+        },
+        {
+          "evidence_id": "PRE-23",
+          "text": "the plan has two purchase periods , the first from october 1 through march 31 and the second from april 1 through september 30 ."
+        },
+        {
+          "evidence_id": "PRE-24",
+          "text": "for the years ended december 31 , 2014 , 2013 and 2012 , employees purchased 1.4 million , 1.5 million and 1.4 million shares , respectively , at purchase prices of $ 51.76 and $ 53.79 , $ 43.02 and $ 50.47 , and $ 34.52 and $ 42.96 , respectively ."
+        },
+        {
+          "evidence_id": "PRE-25",
+          "text": "the company calculates the value of each employee stock option , estimated on the date of grant , using the black-scholes option pricing model ."
+        },
+        {
+          "evidence_id": "PRE-26",
+          "text": "the weighted-average estimated fair value of employee stock options granted during 2014 , 2013 and 2012 was $ 11.02 , $ 9.52 and $ 9.60 , respectively , using the following weighted-average assumptions: ."
+        },
+        {
+          "evidence_id": "TABLE",
+          "text": " | 2014 | 2013 | 2012\nexpected volatility | 21.7% ( 21.7 % ) | 22.1% ( 22.1 % ) | 24.0% ( 24.0 % )\nrisk-free interest rate | 1.6% ( 1.6 % ) | 0.9% ( 0.9 % ) | 0.8% ( 0.8 % )\ndividend yield | 2.5% ( 2.5 % ) | 2.4% ( 2.4 % ) | 2.2% ( 2.2 % )\nexpected life ( years ) | 5.2 | 5.9 | 6.1",
+          "table": [
+            [
+              "",
+              "2014",
+              "2013",
+              "2012"
+            ],
+            [
+              "expected volatility",
+              "21.7% ( 21.7 % )",
+              "22.1% ( 22.1 % )",
+              "24.0% ( 24.0 % )"
+            ],
+            [
+              "risk-free interest rate",
+              "1.6% ( 1.6 % )",
+              "0.9% ( 0.9 % )",
+              "0.8% ( 0.8 % )"
+            ],
+            [
+              "dividend yield",
+              "2.5% ( 2.5 % )",
+              "2.4% ( 2.4 % )",
+              "2.2% ( 2.2 % )"
+            ],
+            [
+              "expected life ( years )",
+              "5.2",
+              "5.9",
+              "6.1"
+            ]
+          ]
+        },
+        {
+          "evidence_id": "POST-28",
+          "text": "the company uses the implied volatility for traded options on the company 2019s stock as the expected volatility assumption required in the black-scholes model ."
+        },
+        {
+          "evidence_id": "POST-29",
+          "text": "the selection of the implied volatility approach was based upon the availability of actively traded options on the company 2019s stock and the company 2019s assessment that implied volatility is more representative of future stock price trends than historical volatility ."
+        },
+        {
+          "evidence_id": "POST-30",
+          "text": "the risk-free interest rate assumption is based upon the average daily closing rates during the year for u.s ."
+        },
+        {
+          "evidence_id": "POST-31",
+          "text": "treasury notes that have a life which approximates the expected life of the option ."
+        },
+        {
+          "evidence_id": "POST-32",
+          "text": "the dividend yield assumption is based on the company 2019s future expectation of dividend payouts ."
+        },
+        {
+          "evidence_id": "POST-33",
+          "text": "the expected life of employee stock options represents the average of the contractual term of the options and the weighted-average vesting period for all option tranches. ."
+        }
+      ],
+      "answer_key_excluded": true
+    },
+    "gold_reference": {
+      "official_answer": "15.8%",
+      "independently_recalculated_answer": "15.8%",
+      "gold_program": "divide(11.02, 9.52), divide(#0, 9.52)",
+      "absolute_tolerance": 0.0158,
+      "unit_note": "percent"
+    },
+    "platform_ingestion": {
+      "eligible_for_external_eval": false
+    }
+  },
+  {
+    "schema_version": "finance-standard-finqa/1.0",
+    "sample_id": "finqa-test-33ed54b3f9fd",
+    "sample_status": "REVIEW_REQUIRED",
+    "source_dataset": {
+      "name": "FinQA",
+      "split": "test",
+      "repository": "https://github.com/czyssrs/FinQA",
+      "revision": "0f16e2867befa6840783e58be38c9efb9229d742",
+      "license": "MIT",
+      "original_id": "GS/2017/page_86.pdf-2"
+    },
+    "task": {
+      "business_module": "financial_numerical_reasoning",
+      "metric_name": "execution_accuracy",
+      "calculation_rule": ""
+    },
+    "model_input": {
+      "evaluation_mode": "official_finqa_test",
+      "prompt": "Answer the financial question using the supplied report context and table. Return the final answer clearly and briefly.\n\nQuestion: in millions for the fourth quarters of 2017 and 2016 , what was the total tier 1 capital?",
+      "context": [
+        {
+          "evidence_id": "PRE-01",
+          "text": "the goldman sachs group , inc ."
+        },
+        {
+          "evidence_id": "PRE-02",
+          "text": "and subsidiaries management 2019s discussion and analysis in the table above : 2030 deduction for goodwill and identifiable intangible assets , net of deferred tax liabilities , included goodwill of $ 3.67 billion as of both december 2017 and december 2016 , and identifiable intangible assets of $ 373 million and $ 429 million as of december 2017 and december 2016 , respectively , net of associated deferred tax liabilities of $ 704 million and $ 1.08 billion as of december 2017 and december 2016 , respectively ."
+        },
+        {
+          "evidence_id": "PRE-03",
+          "text": "2030 deduction for investments in nonconsolidated financial institutions represents the amount by which our investments in the capital of nonconsolidated financial institutions exceed certain prescribed thresholds ."
+        },
+        {
+          "evidence_id": "PRE-04",
+          "text": "the decrease from december 2016 to december 2017 primarily reflects reductions in our fund investments ."
+        },
+        {
+          "evidence_id": "PRE-05",
+          "text": "2030 deduction for investments in covered funds represents our aggregate investments in applicable covered funds , excluding investments that are subject to an extended conformance period ."
+        },
+        {
+          "evidence_id": "PRE-06",
+          "text": "this deduction was not subject to a transition period ."
+        },
+        {
+          "evidence_id": "PRE-07",
+          "text": "see 201cbusiness 2014 regulation 201d in part i , item 1 of this form 10-k for further information about the volcker rule ."
+        },
+        {
+          "evidence_id": "PRE-08",
+          "text": "2030 other adjustments within cet1 primarily include the overfunded portion of our defined benefit pension plan obligation net of associated deferred tax liabilities , disallowed deferred tax assets , credit valuation adjustments on derivative liabilities , debt valuation adjustments and other required credit risk-based deductions ."
+        },
+        {
+          "evidence_id": "PRE-09",
+          "text": "2030 qualifying subordinated debt is subordinated debt issued by group inc ."
+        },
+        {
+          "evidence_id": "PRE-10",
+          "text": "with an original maturity of five years or greater ."
+        },
+        {
+          "evidence_id": "PRE-11",
+          "text": "the outstanding amount of subordinated debt qualifying for tier 2 capital is reduced upon reaching a remaining maturity of five years ."
+        },
+        {
+          "evidence_id": "PRE-12",
+          "text": "see note 16 to the consolidated financial statements for further information about our subordinated debt ."
+        },
+        {
+          "evidence_id": "PRE-13",
+          "text": "see note 20 to the consolidated financial statements for information about our transitional capital ratios , which represent the ratios that are applicable to us as of both december 2017 and december 2016 ."
+        },
+        {
+          "evidence_id": "PRE-14",
+          "text": "supplementary leverage ratio the capital framework includes a supplementary leverage ratio requirement for advanced approach banking organizations ."
+        },
+        {
+          "evidence_id": "PRE-15",
+          "text": "under amendments to the capital framework , the u.s ."
+        },
+        {
+          "evidence_id": "PRE-16",
+          "text": "federal bank regulatory agencies approved a final rule that implements the supplementary leverage ratio aligned with the definition of leverage established by the basel committee ."
+        },
+        {
+          "evidence_id": "PRE-17",
+          "text": "the supplementary leverage ratio compares tier 1 capital to a measure of leverage exposure , which consists of daily average total assets for the quarter and certain off-balance-sheet exposures , less certain balance sheet deductions ."
+        },
+        {
+          "evidence_id": "PRE-18",
+          "text": "the capital framework requires a minimum supplementary leverage ratio of 5.0% ( 5.0 % ) ( consisting of the minimum requirement of 3.0% ( 3.0 % ) and a 2.0% ( 2.0 % ) buffer ) for u.s ."
+        },
+        {
+          "evidence_id": "PRE-19",
+          "text": "bhcs deemed to be g-sibs , effective on january 1 , 2018 ."
+        },
+        {
+          "evidence_id": "PRE-20",
+          "text": "the table below presents our supplementary leverage ratio , calculated on a fully phased-in basis ."
+        },
+        {
+          "evidence_id": "PRE-21",
+          "text": "for the three months ended or as of december $ in millions 2017 2016 ."
+        },
+        {
+          "evidence_id": "TABLE",
+          "text": "$ in millions | for the three months ended or as of december 2017 | for the three months ended or as of december 2016\ntier 1 capital | $ 78227 | $ 81808\naverage total assets | $ 937424 | $ 883515\ndeductions from tier 1 capital | -4572 ( 4572 ) | -4897 ( 4897 )\naverage adjusted total assets | 932852 | 878618\noff-balance-sheetexposures | 408164 | 391555\ntotal supplementary leverage exposure | $ 1341016 | $ 1270173\nsupplementary leverage ratio | 5.8% ( 5.8 % ) | 6.4% ( 6.4 % )",
+          "table": [
+            [
+              "$ in millions",
+              "for the three months ended or as of december 2017",
+              "for the three months ended or as of december 2016"
+            ],
+            [
+              "tier 1 capital",
+              "$ 78227",
+              "$ 81808"
+            ],
+            [
+              "average total assets",
+              "$ 937424",
+              "$ 883515"
+            ],
+            [
+              "deductions from tier 1 capital",
+              "-4572 ( 4572 )",
+              "-4897 ( 4897 )"
+            ],
+            [
+              "average adjusted total assets",
+              "932852",
+              "878618"
+            ],
+            [
+              "off-balance-sheetexposures",
+              "408164",
+              "391555"
+            ],
+            [
+              "total supplementary leverage exposure",
+              "$ 1341016",
+              "$ 1270173"
+            ],
+            [
+              "supplementary leverage ratio",
+              "5.8% ( 5.8 % )",
+              "6.4% ( 6.4 % )"
+            ]
+          ]
+        },
+        {
+          "evidence_id": "POST-23",
+          "text": "in the table above , the off-balance-sheet exposures consists of derivatives , securities financing transactions , commitments and guarantees ."
+        },
+        {
+          "evidence_id": "POST-24",
+          "text": "subsidiary capital requirements many of our subsidiaries , including gs bank usa and our broker-dealer subsidiaries , are subject to separate regulation and capital requirements of the jurisdictions in which they operate ."
+        },
+        {
+          "evidence_id": "POST-25",
+          "text": "gs bank usa ."
+        },
+        {
+          "evidence_id": "POST-26",
+          "text": "gs bank usa is subject to regulatory capital requirements that are calculated in substantially the same manner as those applicable to bhcs and calculates its capital ratios in accordance with the risk-based capital and leverage requirements applicable to state member banks , which are based on the capital framework ."
+        },
+        {
+          "evidence_id": "POST-27",
+          "text": "see note 20 to the consolidated financial statements for further information about the capital framework as it relates to gs bank usa , including gs bank usa 2019s capital ratios and required minimum ratios ."
+        },
+        {
+          "evidence_id": "POST-28",
+          "text": "goldman sachs 2017 form 10-k 73 ."
+        }
+      ],
+      "answer_key_excluded": true
+    },
+    "gold_reference": {
+      "official_answer": "160032",
+      "independently_recalculated_answer": "160032",
+      "gold_program": "add(78227, 81808)",
+      "absolute_tolerance": 160.032,
+      "unit_note": "dataset_answer"
+    },
+    "platform_ingestion": {
+      "eligible_for_external_eval": false
+    }
+  },
+  {
+    "schema_version": "finance-standard-finqa/1.0",
+    "sample_id": "finqa-test-3ea5115deadd",
+    "sample_status": "REVIEW_REQUIRED",
+    "source_dataset": {
+      "name": "FinQA",
+      "split": "test",
+      "repository": "https://github.com/czyssrs/FinQA",
+      "revision": "0f16e2867befa6840783e58be38c9efb9229d742",
+      "license": "MIT",
+      "original_id": "SNA/2007/page_49.pdf-4"
+    },
+    "task": {
+      "business_module": "financial_numerical_reasoning",
+      "metric_name": "execution_accuracy",
+      "calculation_rule": ""
+    },
+    "model_input": {
+      "evaluation_mode": "official_finqa_test",
+      "prompt": "Answer the financial question using the supplied report context and table. Return the final answer clearly and briefly.\n\nQuestion: what was the percentage change in the cash dividends paid per common share from 2006 to 2007",
+      "context": [
+        {
+          "evidence_id": "PRE-01",
+          "text": "2007 annual report 41 snap-on 2019s long-term financing strategy is to maintain continuous access to the debt markets to accommodate its liquidity needs ."
+        },
+        {
+          "evidence_id": "PRE-02",
+          "text": "see note 9 to the consolidated financial statements for further information on snap-on 2019s debt and credit facilities ."
+        },
+        {
+          "evidence_id": "PRE-03",
+          "text": "the following discussion focuses on information included in the accompanying consolidated statements of cash flow ."
+        },
+        {
+          "evidence_id": "PRE-04",
+          "text": "cash flow provided from operating activities was $ 231.1 million in 2007 , $ 203.4 million in 2006 , and $ 221.1 million in 2005 ."
+        },
+        {
+          "evidence_id": "PRE-05",
+          "text": "depreciation expense was $ 53.5 million in 2007 , $ 48.5 million in 2006 and $ 49.5 million in 2005 ."
+        },
+        {
+          "evidence_id": "PRE-06",
+          "text": "the increase in depreciation from 2006 levels primarily reflects the impact of higher levels of capital spending in 2006 and 2007 ."
+        },
+        {
+          "evidence_id": "PRE-07",
+          "text": "capital expenditures were $ 61.9 million in 2007 , $ 50.5 million in 2006 and $ 40.1 million in 2005 ."
+        },
+        {
+          "evidence_id": "PRE-08",
+          "text": "capital expenditures in all three years mainly reflect efficiency and cost-reduction capital investments , including the installation of new production equipment and machine tooling to enhance manufacturing and distribution operations , as well as ongoing replacements of manufacturing and distribution equipment ."
+        },
+        {
+          "evidence_id": "PRE-09",
+          "text": "capital spending in 2006 and 2007 also included higher levels of spending to support the company 2019s strategic supply chain and other growth initiatives , including the expansion of the company 2019s manufacturing capabilities in lower-cost regions and emerging markets , and for the replacement and enhancement of its existing global enterprise resource planning ( erp ) management information system , which will continue over a period of several years ."
+        },
+        {
+          "evidence_id": "PRE-10",
+          "text": "snap-on believes that its cash generated from operations , as well as the funds available from its credit facilities , will be sufficient to fund the company 2019s capital expenditure requirements in 2008 ."
+        },
+        {
+          "evidence_id": "PRE-11",
+          "text": "amortization expense was $ 22.2 million in 2007 , $ 3.4 million in 2006 and $ 2.7 million in 2005 ."
+        },
+        {
+          "evidence_id": "PRE-12",
+          "text": "the increase in 2007 amortization expense is primarily due to the amortization of intangibles from the november 2006 acquisition of business solutions ."
+        },
+        {
+          "evidence_id": "PRE-13",
+          "text": "see note 6 to the consolidated financial statements for information on acquired intangible assets ."
+        },
+        {
+          "evidence_id": "PRE-14",
+          "text": "snap-on has undertaken stock repurchases from time to time to offset dilution created by shares issued for employee and dealer stock purchase plans , stock options , and other corporate purposes , as well as to repurchase shares when the company believes market conditions are favorable ."
+        },
+        {
+          "evidence_id": "PRE-15",
+          "text": "in 2007 , snap-on repurchased 1860000 shares of common stock for $ 94.4 million under its previously announced share repurchase programs ."
+        },
+        {
+          "evidence_id": "PRE-16",
+          "text": "the cash used to repurchase shares of common stock was partially offset by $ 39.2 million of proceeds from stock purchase and option plan exercises and $ 6.0 million of related excess tax benefits ."
+        },
+        {
+          "evidence_id": "PRE-17",
+          "text": "as of december 29 , 2007 , snap-on had remaining availability to repurchase up to an additional $ 116.8 million in common stock pursuant to the board of directors 2019 ( 201cboard 201d ) authorizations ."
+        },
+        {
+          "evidence_id": "PRE-18",
+          "text": "the purchase of snap-on common stock is at the company 2019s discretion , subject to prevailing financial and market conditions ."
+        },
+        {
+          "evidence_id": "PRE-19",
+          "text": "snap-on repurchased 2616618 shares of common stock for $ 109.8 million in 2006 and 912100 shares of common stock for $ 32.1 million in 2005 ."
+        },
+        {
+          "evidence_id": "PRE-20",
+          "text": "snap-on believes that its cash generated from operations , as well as the funds available from its credit facilities , will be sufficient to fund the company 2019s share repurchases in 2008 ."
+        },
+        {
+          "evidence_id": "PRE-21",
+          "text": "on october 3 , 2005 , snap-on repaid its $ 100 million , 10-year , 6.625% ( 6.625 % ) unsecured notes upon their maturity ."
+        },
+        {
+          "evidence_id": "PRE-22",
+          "text": "the $ 100 million debt repayment was made with available cash on hand ."
+        },
+        {
+          "evidence_id": "PRE-23",
+          "text": "snap-on has paid consecutive quarterly cash dividends , without interruption or reduction , since 1939 ."
+        },
+        {
+          "evidence_id": "PRE-24",
+          "text": "cash dividends paid in 2007 , 2006 and 2005 totaled $ 64.8 million , $ 63.6 million and $ 57.8 million , respectively ."
+        },
+        {
+          "evidence_id": "PRE-25",
+          "text": "on november 1 , 2007 , the company announced that its board increased the quarterly cash dividend by 11.1% ( 11.1 % ) to $ 0.30 per share ( $ 1.20 per share per year ) ."
+        },
+        {
+          "evidence_id": "PRE-26",
+          "text": "at the beginning of fiscal 2006 , the company 2019s board increased the quarterly cash dividend by 8% ( 8 % ) to $ 0.27 per share ( $ 1.08 per share per year ) . ."
+        },
+        {
+          "evidence_id": "TABLE",
+          "text": " | 2007 | 2006 | 2005\ncash dividends paid per common share | $ 1.11 | $ 1.08 | $ 1.00\ncash dividends paid as a percent of prior-year retained earnings | 5.5% ( 5.5 % ) | 5.6% ( 5.6 % ) | 5.2% ( 5.2 % )",
+          "table": [
+            [
+              "",
+              "2007",
+              "2006",
+              "2005"
+            ],
+            [
+              "cash dividends paid per common share",
+              "$ 1.11",
+              "$ 1.08",
+              "$ 1.00"
+            ],
+            [
+              "cash dividends paid as a percent of prior-year retained earnings",
+              "5.5% ( 5.5 % )",
+              "5.6% ( 5.6 % )",
+              "5.2% ( 5.2 % )"
+            ]
+          ]
+        },
+        {
+          "evidence_id": "POST-28",
+          "text": "cash dividends paid as a percent of prior-year retained earnings 5.5% ( 5.5 % ) 5.6% ( 5.6 % ) 5.2% ( 5.2 % ) snap-on believes that its cash generated from operations , as well as the funds available from its credit facilities , will be sufficient to pay dividends in 2008 ."
+        },
+        {
+          "evidence_id": "POST-29",
+          "text": "off-balance sheet arrangements except as set forth below in the section labeled 201ccontractual obligations and commitments , 201d the company had no off- balance sheet arrangements as of december 29 , 2007. ."
+        }
+      ],
+      "answer_key_excluded": true
+    },
+    "gold_reference": {
+      "official_answer": "2.7%",
+      "independently_recalculated_answer": "2.7%",
+      "gold_program": "add(1.11, 1.08), divide(#0, 1.08)",
+      "absolute_tolerance": 0.01,
+      "unit_note": "percent"
+    },
+    "platform_ingestion": {
+      "eligible_for_external_eval": false
+    }
+  },
+  {
+    "schema_version": "finance-standard-finqa/1.0",
+    "sample_id": "finqa-test-f2b7abf841e8",
+    "sample_status": "REVIEW_REQUIRED",
+    "source_dataset": {
+      "name": "FinQA",
+      "split": "test",
+      "repository": "https://github.com/czyssrs/FinQA",
+      "revision": "0f16e2867befa6840783e58be38c9efb9229d742",
+      "license": "MIT",
+      "original_id": "RSG/2018/page_94.pdf-1"
+    },
+    "task": {
+      "business_module": "financial_numerical_reasoning",
+      "metric_name": "execution_accuracy",
+      "calculation_rule": ""
+    },
+    "model_input": {
+      "evaluation_mode": "official_finqa_test",
+      "prompt": "Answer the financial question using the supplied report context and table. Return the final answer clearly and briefly.\n\nQuestion: as of december 31 , 2018 what was the percentage decline in the allowance for doubtful accounts",
+      "context": [
+        {
+          "evidence_id": "PRE-01",
+          "text": "republic services , inc ."
+        },
+        {
+          "evidence_id": "PRE-02",
+          "text": "notes to consolidated financial statements 2014 ( continued ) high quality financial institutions ."
+        },
+        {
+          "evidence_id": "PRE-03",
+          "text": "such balances may be in excess of fdic insured limits ."
+        },
+        {
+          "evidence_id": "PRE-04",
+          "text": "to manage the related credit exposure , we continually monitor the credit worthiness of the financial institutions where we have deposits ."
+        },
+        {
+          "evidence_id": "PRE-05",
+          "text": "concentrations of credit risk with respect to trade accounts receivable are limited due to the wide variety of customers and markets in which we provide services , as well as the dispersion of our operations across many geographic areas ."
+        },
+        {
+          "evidence_id": "PRE-06",
+          "text": "we provide services to small-container , large-container , municipal and residential , and energy services customers in the united states and puerto rico ."
+        },
+        {
+          "evidence_id": "PRE-07",
+          "text": "we perform ongoing credit evaluations of our customers , but generally do not require collateral to support customer receivables ."
+        },
+        {
+          "evidence_id": "PRE-08",
+          "text": "we establish an allowance for doubtful accounts based on various factors including the credit risk of specific customers , age of receivables outstanding , historical trends , economic conditions and other information ."
+        },
+        {
+          "evidence_id": "PRE-09",
+          "text": "accounts receivable , net accounts receivable represent receivables from customers for collection , transfer , recycling , disposal , energy services and other services ."
+        },
+        {
+          "evidence_id": "PRE-10",
+          "text": "our receivables are recorded when billed or when the related revenue is earned and represent claims against third parties that will be settled in cash ."
+        },
+        {
+          "evidence_id": "PRE-11",
+          "text": "the carrying value of our receivables , net of the allowance for doubtful accounts and customer credits , represents their estimated net realizable value ."
+        },
+        {
+          "evidence_id": "PRE-12",
+          "text": "provisions for doubtful accounts are evaluated on a monthly basis and are recorded based on our historical collection experience , the age of the receivables , specific customer information and economic conditions ."
+        },
+        {
+          "evidence_id": "PRE-13",
+          "text": "we also review outstanding balances on an account-specific basis ."
+        },
+        {
+          "evidence_id": "PRE-14",
+          "text": "in general , reserves are provided for accounts receivable in excess of 90 days outstanding ."
+        },
+        {
+          "evidence_id": "PRE-15",
+          "text": "past due receivable balances are written-off when our collection efforts have been unsuccessful in collecting amounts due ."
+        },
+        {
+          "evidence_id": "PRE-16",
+          "text": "the following table reflects the activity in our allowance for doubtful accounts for the years ended december 31: ."
+        },
+        {
+          "evidence_id": "TABLE",
+          "text": " | 2018 | 2017 | 2016\nbalance at beginning of year | $ 38.9 | $ 44.0 | $ 46.7\nadditions charged to expense | 34.8 | 30.6 | 20.4\naccounts written-off | ( 39.4 ) | ( 35.7 ) | ( 23.1 )\nbalance at end of year | $ 34.3 | $ 38.9 | $ 44.0",
+          "table": [
+            [
+              "",
+              "2018",
+              "2017",
+              "2016"
+            ],
+            [
+              "balance at beginning of year",
+              "$ 38.9",
+              "$ 44.0",
+              "$ 46.7"
+            ],
+            [
+              "additions charged to expense",
+              "34.8",
+              "30.6",
+              "20.4"
+            ],
+            [
+              "accounts written-off",
+              "( 39.4 )",
+              "( 35.7 )",
+              "( 23.1 )"
+            ],
+            [
+              "balance at end of year",
+              "$ 34.3",
+              "$ 38.9",
+              "$ 44.0"
+            ]
+          ]
+        },
+        {
+          "evidence_id": "POST-18",
+          "text": "restricted cash and marketable securities as of december 31 , 2018 , we had $ 108.1 million of restricted cash and marketable securities of which $ 78.6 million supports our insurance programs for workers 2019 compensation , commercial general liability , and commercial auto liability ."
+        },
+        {
+          "evidence_id": "POST-19",
+          "text": "additionally , we obtain funds through the issuance of tax-exempt bonds for the purpose of financing qualifying expenditures at our landfills , transfer stations , collection and recycling processing centers ."
+        },
+        {
+          "evidence_id": "POST-20",
+          "text": "the funds are deposited directly into trust accounts by the bonding authorities at the time of issuance ."
+        },
+        {
+          "evidence_id": "POST-21",
+          "text": "as the use of these funds is contractually restricted , and we do not have the ability to use these funds for general operating purposes , they are classified as restricted cash and marketable securities in our consolidated balance sheets ."
+        },
+        {
+          "evidence_id": "POST-22",
+          "text": "in the normal course of business , we may be required to provide financial assurance to governmental agencies and a variety of other entities in connection with municipal residential collection contracts , closure or post- closure of landfills , environmental remediation , environmental permits , and business licenses and permits as a financial guarantee of our performance ."
+        },
+        {
+          "evidence_id": "POST-23",
+          "text": "at several of our landfills , we satisfy financial assurance requirements by depositing cash into restricted trust funds or escrow accounts. ."
+        }
+      ],
+      "answer_key_excluded": true
+    },
+    "gold_reference": {
+      "official_answer": "11.9%",
+      "independently_recalculated_answer": "11.9%",
+      "gold_program": "subtract(34.3, 38.9), divide(#0, 38.9)",
+      "absolute_tolerance": 0.0119,
+      "unit_note": "percent"
+    },
+    "platform_ingestion": {
+      "eligible_for_external_eval": false
+    }
+  },
+  {
+    "schema_version": "finance-standard-finqa/1.0",
+    "sample_id": "finqa-test-74569e8d3c40",
+    "sample_status": "REVIEW_REQUIRED",
+    "source_dataset": {
+      "name": "FinQA",
+      "split": "test",
+      "repository": "https://github.com/czyssrs/FinQA",
+      "revision": "0f16e2867befa6840783e58be38c9efb9229d742",
+      "license": "MIT",
+      "original_id": "APD/2016/page_40.pdf-2"
+    },
+    "task": {
+      "business_module": "financial_numerical_reasoning",
+      "metric_name": "execution_accuracy",
+      "calculation_rule": ""
+    },
+    "model_input": {
+      "evaluation_mode": "official_finqa_test",
+      "prompt": "Answer the financial question using the supplied report context and table. Return the final answer clearly and briefly.\n\nQuestion: considering the years 2014-2016 , what is the average operating income?",
+      "context": [
+        {
+          "evidence_id": "PRE-01",
+          "text": "2015 vs ."
+        },
+        {
+          "evidence_id": "PRE-02",
+          "text": "2014 on a gaap basis , the effective tax rate was 24.0% ( 24.0 % ) and 27.1% ( 27.1 % ) in 2015 and 2014 , respectively ."
+        },
+        {
+          "evidence_id": "PRE-03",
+          "text": "the effective tax rate was higher in fiscal year 2014 primarily due to the goodwill impairment charge of $ 305.2 , which was not deductible for tax purposes , and the chilean tax reform enacted in september 2014 which increased income tax expense by $ 20.6 ."
+        },
+        {
+          "evidence_id": "PRE-04",
+          "text": "these impacts were partially offset by an income tax benefit of $ 51.6 associated with losses from transactions and a tax election in a non-u.s ."
+        },
+        {
+          "evidence_id": "PRE-05",
+          "text": "subsidiary ."
+        },
+        {
+          "evidence_id": "PRE-06",
+          "text": "refer to note 10 , goodwill , and note 23 , income taxes , to the consolidated financial statements for additional information ."
+        },
+        {
+          "evidence_id": "PRE-07",
+          "text": "on a non-gaap basis , the effective tax rate was 24.2% ( 24.2 % ) and 24.1% ( 24.1 % ) in 2015 and 2014 , respectively ."
+        },
+        {
+          "evidence_id": "PRE-08",
+          "text": "discontinued operations on 29 march 2016 , the board of directors approved the company 2019s exit of its energy-from-waste ( efw ) business ."
+        },
+        {
+          "evidence_id": "PRE-09",
+          "text": "as a result , efforts to start up and operate its two efw projects located in tees valley , united kingdom , have been discontinued ."
+        },
+        {
+          "evidence_id": "PRE-10",
+          "text": "the decision to exit the business and stop development of the projects was based on continued difficulties encountered and the company 2019s conclusion , based on testing and analysis completed during the second quarter of fiscal year 2016 , that significant additional time and resources would be required to make the projects operational ."
+        },
+        {
+          "evidence_id": "PRE-11",
+          "text": "in addition , the decision allows the company to execute its strategy of focusing resources on its core industrial gases business ."
+        },
+        {
+          "evidence_id": "PRE-12",
+          "text": "the efw segment has been presented as a discontinued operation ."
+        },
+        {
+          "evidence_id": "PRE-13",
+          "text": "prior year efw business segment information has been reclassified to conform to current year presentation ."
+        },
+        {
+          "evidence_id": "PRE-14",
+          "text": "in fiscal 2016 , our loss from discontinued operations , net of tax , of $ 884.2 primarily resulted from the write down of assets to their estimated net realizable value and to record a liability for plant disposition and other costs ."
+        },
+        {
+          "evidence_id": "PRE-15",
+          "text": "income tax benefits related only to one of the projects , as the other did not qualify for a local tax deduction ."
+        },
+        {
+          "evidence_id": "PRE-16",
+          "text": "the loss from discontinued operations also includes land lease costs , commercial and administrative costs , and costs incurred for ongoing project exit activities ."
+        },
+        {
+          "evidence_id": "PRE-17",
+          "text": "we expect additional exit costs of $ 50 to $ 100 to be recorded in future periods ."
+        },
+        {
+          "evidence_id": "PRE-18",
+          "text": "in fiscal 2015 , our loss from discontinued operations , net of tax , related to efw was $ 6.8 ."
+        },
+        {
+          "evidence_id": "PRE-19",
+          "text": "this resulted from costs for land leases and commercial and administrative expenses ."
+        },
+        {
+          "evidence_id": "PRE-20",
+          "text": "in fiscal 2014 , our loss from discontinued operations , net of tax , was $ 2.9 ."
+        },
+        {
+          "evidence_id": "PRE-21",
+          "text": "this included a loss , net of tax , of $ 7.5 for the cost of efw land leases and commercial and administrative expenses ."
+        },
+        {
+          "evidence_id": "PRE-22",
+          "text": "this loss was partially offset by a gain of $ 3.9 for the sale of the remaining homecare business and settlement of contingencies related to a sale of a separate portion of the business to the linde group in 2012 ."
+        },
+        {
+          "evidence_id": "PRE-23",
+          "text": "refer to note 4 , discontinued operations , for additional details ."
+        },
+        {
+          "evidence_id": "PRE-24",
+          "text": "segment analysis industrial gases 2013 americas ."
+        },
+        {
+          "evidence_id": "TABLE",
+          "text": " | 2016 | 2015 | 2014\nsales | $ 3343.6 | $ 3693.9 | $ 4078.5\noperating income | 895.2 | 808.4 | 762.6\noperating margin | 26.8% ( 26.8 % ) | 21.9% ( 21.9 % ) | 18.7% ( 18.7 % )\nequity affiliates 2019 income | 52.7 | 64.6 | 60.9\nadjusted ebitda | 1390.4 | 1289.9 | 1237.9\nadjusted ebitda margin | 41.6% ( 41.6 % ) | 34.9% ( 34.9 % ) | 30.4% ( 30.4 % )",
+          "table": [
+            [
+              "",
+              "2016",
+              "2015",
+              "2014"
+            ],
+            [
+              "sales",
+              "$ 3343.6",
+              "$ 3693.9",
+              "$ 4078.5"
+            ],
+            [
+              "operating income",
+              "895.2",
+              "808.4",
+              "762.6"
+            ],
+            [
+              "operating margin",
+              "26.8% ( 26.8 % )",
+              "21.9% ( 21.9 % )",
+              "18.7% ( 18.7 % )"
+            ],
+            [
+              "equity affiliates 2019 income",
+              "52.7",
+              "64.6",
+              "60.9"
+            ],
+            [
+              "adjusted ebitda",
+              "1390.4",
+              "1289.9",
+              "1237.9"
+            ],
+            [
+              "adjusted ebitda margin",
+              "41.6% ( 41.6 % )",
+              "34.9% ( 34.9 % )",
+              "30.4% ( 30.4 % )"
+            ]
+          ]
+        },
+        {
+          "evidence_id": "POST-26",
+          "text": "."
+        }
+      ],
+      "answer_key_excluded": true
+    },
+    "gold_reference": {
+      "official_answer": "822.06",
+      "independently_recalculated_answer": "822.06",
+      "gold_program": "table_average(operating income, none)",
+      "absolute_tolerance": 0.82206,
+      "unit_note": "dataset_answer"
+    },
+    "platform_ingestion": {
+      "eligible_for_external_eval": false
+    }
+  }
+]

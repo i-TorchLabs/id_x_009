@@ -121,7 +121,7 @@ def _parse_record(record: Mapping[str, Any]) -> FinanceBenchSample:
         raise ValueError("FinanceBench 样本缺少 task")
     prompt = str(model_input.get("prompt", "")).strip()
     sample_id = str(record.get("sample_id", "")).strip()
-    answer = str(gold.get("independently_recalculated_answer", "")).strip()
+    answer = str(gold.get("independently_recalculated_answer") or gold.get("official_answer", "")).strip()
     if not sample_id or not prompt or not answer:
         raise ValueError("FinanceBench 样本必须包含 sample_id、model_input.prompt 和复算答案")
     context = model_input.get("context", [])
@@ -136,7 +136,8 @@ def _parse_record(record: Mapping[str, Any]) -> FinanceBenchSample:
         absolute_tolerance=_as_float(gold.get("absolute_tolerance"), "absolute_tolerance"),
         unit=str(gold.get("unit_note", "")).strip() or "unspecified",
         business_module=str(task.get("business_module", "")).strip(),
-        calculation_rule=str(task.get("calculation_rule", "")).strip(),
+        calculation_rule=("" if record.get("source_dataset", {}).get("name") == "FinQA"
+                          else str(task.get("calculation_rule", "")).strip()),
     )
 
 
