@@ -26,7 +26,15 @@ if ! command -v podman >/dev/null 2>&1; then
 fi
 
 if [ ! -f .env ]; then
-  cp .env.example .env
+  template=".env.example"
+  if [ ! -f "${template}" ] && [ -f .env.template ]; then
+    template=".env.template"
+  fi
+  if [ ! -f "${template}" ]; then
+    echo "[up] 错误: 未找到 .env.example 或 .env.template" >&2
+    exit 1
+  fi
+  cp "${template}" .env
   echo "[up] 已从 .env.example 生成 .env，请设置 POSTGRES_PASSWORD 等后重新运行"
   exit 1
 fi
