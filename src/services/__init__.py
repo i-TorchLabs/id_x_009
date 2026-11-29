@@ -8,6 +8,7 @@ from .financebench import (
     score_financebench_numeric,
 )
 from .qualitative import score_fact_match
+from .economics import load_economics_samples, score_economics_choice
 
 __all__ = [
     "FinanceBenchSample",
@@ -17,4 +18,6 @@ __all__ = [
     "load_financebench_prompts",
     "score_financebench_numeric",
     "score_fact_match",
+    "load_economics_samples",
+    "score_economics_choice",
 ]

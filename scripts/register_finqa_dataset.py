@@ -48,9 +48,10 @@ def database_url() -> URL:
 
 def sample_count(path: Path) -> int:
     payload = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(payload, list) or not payload:
-        raise ValueError("FinQA snapshot must be a non-empty JSON array")
-    return len(payload)
+    rows = payload.get("samples") if isinstance(payload, dict) else payload
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("snapshot must be a non-empty array or object with samples")
+    return len(rows)
 
 
 async def register(args: argparse.Namespace) -> None:
@@ -69,14 +70,15 @@ async def register(args: argparse.Namespace) -> None:
             ).scalar_one_or_none()
             if row is None:
                 row = Dataset(name=args.name, version=args.version, snapshot=args.snapshot_id,
-                              domain="financial_numerical_reasoning", sample_count=count,
-                              description="Official FinQA public test snapshot; samples stay on local disk.")
+                              domain=args.domain, sample_count=count,
+                              description=args.description)
                 session.add(row)
             else:
                 row.version = args.version
                 row.snapshot = args.snapshot_id
                 row.sample_count = count
-                row.description = "Official FinQA public test snapshot; samples stay on local disk."
+                row.domain = args.domain
+                row.description = args.description
             await session.commit()
             print(f"dataset_id={row.id}")
             print(f"sample_count={row.sample_count}")
@@ -93,6 +95,8 @@ def main() -> int:
         "--snapshot-id",
         default="finqa@test:0f16e2867befa6840783e58be38c9efb9229d742-100",
     )
+    parser.add_argument("--domain", default="financial_numerical_reasoning")
+    parser.add_argument("--description", default="Public evaluation snapshot")
     args = parser.parse_args()
     asyncio.run(register(args))
     return 0
