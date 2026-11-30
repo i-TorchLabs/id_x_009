@@ -2,11 +2,14 @@ FROM node:24-alpine AS build
 
 WORKDIR /app
 
+# 阿里云 npm 镜像（npmmirror）
+ENV npm_config_registry=https://registry.npmmirror.com
+
 ARG NEXT_PUBLIC_BASE_URL
 ARG NEXT_PUBLIC_SUB_VERSION
 
 COPY package.json package-lock.json ./
-RUN npm ci --registry=https://registry.npmmirror.com
+RUN npm ci
 
 COPY . .
 
@@ -24,7 +27,9 @@ ENV NODE_ENV=production \
     HOSTNAME=0.0.0.0 \
     TZ=Asia/Hong_Kong
 
-RUN apk add --no-cache tzdata \
+# 阿里云 Alpine 源 + 时区包
+RUN sed -i 's|dl-cdn.alpinelinux.org|mirrors.aliyun.com|g' /etc/apk/repositories \
+    && apk add --no-cache tzdata \
     && ln -snf /usr/share/zoneinfo/Asia/Hong_Kong /etc/localtime \
     && echo Asia/Hong_Kong > /etc/timezone \
     && addgroup -S app && adduser -S -G app app
