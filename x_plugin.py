@@ -216,6 +216,7 @@ class _Idx009Plugin:
                             SELECT 1 FROM models_info AS existing
                             WHERE existing.name = m.name
                         )
+                        ON CONFLICT (name) DO NOTHING
                         """
                     )
                 )
