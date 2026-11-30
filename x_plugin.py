@@ -354,10 +354,23 @@ class _Idx009Plugin:
                 )
             )
 
-        # 3) 外键切到 models_info（若仍指向 models）
+        # 3) 历史评测表仍保存旧 models.id。先按模型名称映射到
+        # models_info.id，再切换外键，避免旧任务因新表 ID 不连续而失败。
+        if has_models:
+            for table in ("eval_tasks", "eval_results", "eval_sample_results"):
+                if await self._table_exists(conn, table):
+                    await conn.execute(text(f"""
+                        UPDATE {table} AS target
+                        SET model_id = info.id
+                        FROM models AS legacy
+                        JOIN models_info AS info ON info.name = legacy.name
+                        WHERE target.model_id = legacy.id
+                    """))
+
+        # 4) 外键切到 models_info（若仍指向 models）
         await self._repoint_model_foreign_keys(conn)
 
-        # 4) 删除旧表（models 不用 CASCADE，避免误删仍挂旧外键的评测表）
+        # 5) 删除旧表（models 不用 CASCADE，避免误删仍挂旧外键的评测表）
         if has_model_info:
             await conn.execute(text("DROP TABLE IF EXISTS model_price CASCADE"))
             await conn.execute(text("DROP TABLE IF EXISTS model_info CASCADE"))
