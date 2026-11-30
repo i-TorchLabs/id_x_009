@@ -168,6 +168,19 @@ class _Idx009Plugin:
             # create_all 应已建表；兜底再确认
             await conn.run_sync(self.base.metadata.create_all)
 
+        # Older local databases have a legacy ``models`` table without the
+        # provider connection fields introduced by models_info. Add nullable
+        # compatibility columns before the copy query below.
+        if has_models:
+            await conn.execute(text("""
+                ALTER TABLE models
+                  ADD COLUMN IF NOT EXISTS base_url VARCHAR(512),
+                  ADD COLUMN IF NOT EXISTS api_key TEXT,
+                  ADD COLUMN IF NOT EXISTS model_name VARCHAR(256),
+                  ADD COLUMN IF NOT EXISTS input_price_per_1m DOUBLE PRECISION,
+                  ADD COLUMN IF NOT EXISTS output_price_per_1m DOUBLE PRECISION
+            """))
+
         # 1) 从旧 models 迁入（优先保留 id，便于外键无缝切换）
         if has_models:
             info_count = (
