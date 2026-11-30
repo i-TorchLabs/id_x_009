@@ -212,6 +212,10 @@ class _Idx009Plugin:
                             COALESCE(m.output_price_per_1m, 0),
                             m.created_at
                         FROM models AS m
+                        WHERE NOT EXISTS (
+                            SELECT 1 FROM models_info AS existing
+                            WHERE existing.name = m.name
+                        )
                         """
                     )
                 )
