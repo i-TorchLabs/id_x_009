@@ -138,7 +138,7 @@ class LLMConfig:
     @classmethod
     def from_env(cls) -> "LLMConfig":
         base_url = os.getenv(
-            "ID009_LLM_BASE_URL", "https://apihk.chinarouter.net/v1"
+            "ID009_LLM_BASE_URL", "https://api.chinarouter.net/v1"
         ).strip().rstrip("/")
         api_key = os.getenv("ID009_LLM_API_KEY", "").strip()
         try:

@@ -14,7 +14,7 @@ FinanceBench（默认回退格式）使用 `data/finqa/finqa_test_100.json`，�
 ## 推荐环境变量
 
 ```dotenv
-ID009_LLM_BASE_URL=https://apihk.chinarouter.net/v1
+ID009_LLM_BASE_URL=https://api.chinarouter.net/v1
 ID009_LLM_API_KEY=<set outside source control>
 ID009_LLM_TIMEOUT_SECONDS=300
 ID009_LLM_MAX_RETRIES=0
@@ -52,7 +52,7 @@ python x_models/id_x_009/scripts/validate_finqa_snapshot.py
 
 ## Endpoint contract
 
-- Base URL: `https://apihk.chinarouter.net/v1`
+- Base URL: `https://api.chinarouter.net/v1`
 - Model discovery: `GET /v1/models`
 - Text inference: `POST /v1/chat/completions`
 - Authentication: `Authorization: Bearer <API_KEY>`

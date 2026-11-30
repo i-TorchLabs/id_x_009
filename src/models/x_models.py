@@ -159,7 +159,7 @@ class ModelsInfo(Base):
     base_url: Mapped[str] = mapped_column(
         String(512),
         nullable=False,
-        default="https://apihk.chinarouter.net/v1",
+        default="https://api.chinarouter.net/v1",
         comment="OpenAI 兼容网关 Base URL",
     )
     api_key: Mapped[str] = mapped_column(

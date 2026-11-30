@@ -377,7 +377,7 @@ def _model_to_type(m: Model) -> ModelType:
         name=m.name,
         vendor=m.vendor,
         series=m.series,
-        base_url=(m.base_url or "").strip() or "https://apihk.chinarouter.net/v1",
+        base_url=(m.base_url or "").strip() or "https://api.chinarouter.net/v1",
         api_key_masked=_mask_api_key(m.api_key),
         model_name=_api_model_name(m),
         access_type=m.access_type,

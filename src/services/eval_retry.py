@@ -78,7 +78,7 @@ def is_transient_llm_error(exc: BaseException) -> bool:
 
 def classify_sample_error_status(exc: BaseException) -> str:
     message = str(exc).lower()
-    if "timeout" in message or "timed out" in message or "apitimeouterror" in type(exc).__name().lower():
+    if "timeout" in message or "timed out" in message or "apitimeouterror" in type(exc).__name__.lower():
         return "timeout"
     if "429" in message or "rate limit" in message:
         return "rate_limited"

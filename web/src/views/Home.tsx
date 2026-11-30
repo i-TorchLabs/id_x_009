@@ -1148,7 +1148,7 @@ export default function Home() {
   const [rmName, setRmName] = useState("");
   const [rmVendor, setRmVendor] = useState("");
   const [rmSeries, setRmSeries] = useState("");
-  const [rmBaseUrl, setRmBaseUrl] = useState("https://apihk.chinarouter.net/v1");
+  const [rmBaseUrl, setRmBaseUrl] = useState("https://api.chinarouter.net/v1");
   const [rmApiKey, setRmApiKey] = useState("");
   const [rmApiKeyHint, setRmApiKeyHint] = useState("");
   const [rmModelName, setRmModelName] = useState("");
@@ -1163,7 +1163,7 @@ export default function Home() {
     setRmName("");
     setRmVendor("");
     setRmSeries("");
-    setRmBaseUrl("https://apihk.chinarouter.net/v1");
+    setRmBaseUrl("https://api.chinarouter.net/v1");
     setRmApiKey("");
     setRmApiKeyHint("");
     setRmModelName("");
@@ -1183,7 +1183,7 @@ export default function Home() {
     setRmName(m.name || "");
     setRmVendor(m.vendor || "");
     setRmSeries(m.series || "");
-    setRmBaseUrl(m.baseUrl || "https://apihk.chinarouter.net/v1");
+    setRmBaseUrl(m.baseUrl || "https://api.chinarouter.net/v1");
     setRmApiKey("");
     setRmApiKeyHint(m.apiKeyMasked || "");
     setRmModelName(m.modelName || m.name || "");
@@ -3366,7 +3366,7 @@ export default function Home() {
                       type="url"
                       value={rmBaseUrl}
                       onChange={(e) => setRmBaseUrl(e.target.value)}
-                      placeholder="https://apihk.chinarouter.net/v1"
+                      placeholder="https://api.chinarouter.net/v1"
                       style={inputBaseStyle(fg, inputBg, inputBorder)}
                     />
                   </div>

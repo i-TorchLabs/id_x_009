@@ -98,7 +98,7 @@ def main() -> int:
     parser.add_argument("--api", default=os.getenv("ID009_GRAPHQL_API", "http://127.0.0.1:7001/b/id_x_009/graphql"))
     parser.add_argument("--token-env", default="TOKEN")
     parser.add_argument("--llm-key-env", default="ID009_LLM_API_KEY")
-    parser.add_argument("--llm-base-url", default=os.getenv("ID009_LLM_BASE_URL", "https://apihk.chinarouter.net/v1"))
+    parser.add_argument("--llm-base-url", default=os.getenv("ID009_LLM_BASE_URL", "https://api.chinarouter.net/v1"))
     parser.add_argument("--catalog", default=str(Path(__file__).parents[1] / "model_catalog.json"))
     args = parser.parse_args()
     token = os.getenv(args.token_env, "").strip()

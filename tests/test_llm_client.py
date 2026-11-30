@@ -46,7 +46,7 @@ class FakeClient:
 class LLMAdapterTests(unittest.TestCase):
     def setUp(self):
         self.config = LLMConfig(
-            base_url="https://apihk.chinarouter.net/v1",
+            base_url="https://api.chinarouter.net/v1",
             api_key="unit-test-key-not-real",
         )
         self.fake = FakeClient()

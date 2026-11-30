@@ -51,7 +51,7 @@ CREATE TABLE IF NOT EXISTS models_info (
     name VARCHAR(128) NOT NULL,
     vendor VARCHAR(64) NOT NULL,
     series VARCHAR(128) NOT NULL,
-    base_url VARCHAR(512) NOT NULL DEFAULT 'https://apihk.chinarouter.net/v1',
+    base_url VARCHAR(512) NOT NULL DEFAULT 'https://api.chinarouter.net/v1',
     api_key VARCHAR(512) NOT NULL DEFAULT '',
     model_name VARCHAR(128) NOT NULL DEFAULT '',
     access_type VARCHAR(32) NOT NULL DEFAULT 'api',
