@@ -32,17 +32,32 @@ const DIMS: RankChartDim[] = [
 
 const TOP_N = 12;
 const CHART_H = 200;
-/** 柱间距 / 最小柱宽：给斜向标签留出可读间距 */
-const BAR_GAP = 14;
-const BAR_MIN_W = 56;
-/** 柱下方：厂商 Logo 行 */
-const ICON_ROW_H = 28;
-/** 斜向标签区高度（对齐 OpenCompass -40° 展示全名） */
-const LABEL_AREA_H = 108;
-const LABEL_ANGLE = -40;
+/** 柱间距 / 最小柱宽（对齐 OpenCompass minmax(45px, 1fr)） */
+const BAR_GAP = 10;
+const BAR_MIN_W = 48;
+/**
+ * 斜向模型名：对齐 OpenCompass
+ * `transform: rotate(-60deg); transform-origin: right top; right: 50%; text-align: right`
+ */
+const LABEL_ANGLE = -60;
+const LABEL_FONT_PX = 12;
+const LABEL_LINE_H = 18;
+/** Logo 下方到斜向文字顶部的偏移（OpenCompass top: 36px） */
+const LABEL_TOP = 36;
+const MODEL_SLOT_PAD_TOP = 8;
+const MODEL_AREA_MIN_H = 131;
 const FLAG_W = 20;
 const FLAG_H = 14;
-const LOGO_SIZE = 22;
+const LOGO_SIZE = 20;
+
+/** 估算斜向标签区高度：top 偏移 + 最长名在 -60° 下的垂直投影 */
+function estimateModelAreaHeight(names: string[]): number {
+  const longest = names.reduce((m, n) => Math.max(m, n.length), 0);
+  // 12px 无衬线约 0.62em/字符；sin(60°) ≈ 0.866
+  const textW = Math.max(longest * LABEL_FONT_PX * 0.62, 48);
+  const projected = Math.ceil(textW * Math.sin((Math.abs(LABEL_ANGLE) * Math.PI) / 180));
+  return Math.max(MODEL_AREA_MIN_H, LABEL_TOP + projected + 12);
+}
 
 function formatTokens(n: number): string {
   if (n >= 1000) return `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}K`;
@@ -141,6 +156,11 @@ function VerticalBarChart({
   const nestBg = isDark ? surface3 : inputBg;
   const rows = useMemo(() => buildRows(points, dim, t), [points, dim, t]);
   const maxVal = rows.reduce((m, r) => Math.max(m, r.value), 0) || 1;
+  const modelAreaH = useMemo(
+    () => estimateModelAreaHeight(rows.map((r) => r.name)),
+    [rows],
+  );
+  const labelColor = isDark ? "rgba(255,255,255,0.78)" : "rgba(18,19,22,0.8)";
 
   return (
     <div
@@ -196,15 +216,15 @@ function VerticalBarChart({
             overflowX: "auto",
             overflowY: "hidden",
             minWidth: 0,
-            /* 为末尾斜向标签预留水平/垂直空间，避免被滚动容器裁切 */
+            /* 为末尾斜向标签预留空间，避免被滚动容器裁切 */
             paddingBottom: 8,
-            paddingRight: 24,
+            paddingRight: 48,
           }}
         >
           <div
             style={{
-              minWidth: Math.max(rows.length * (BAR_MIN_W + BAR_GAP) + 48, 360),
-              padding: "0 28px 0 4px",
+              minWidth: Math.max(rows.length * (BAR_MIN_W + BAR_GAP) + 64, 360),
+              padding: "0 36px 0 4px",
             }}
           >
             <div
@@ -279,24 +299,29 @@ function VerticalBarChart({
               })}
             </div>
 
-            {/* 柱底：厂商 Logo 图标 */}
+            {/* 柱底：厂商 Logo + 斜向全名（对齐 OpenCompass modelSlot） */}
             <div
               style={{
                 display: "flex",
                 gap: BAR_GAP,
-                height: ICON_ROW_H,
-                alignItems: "center",
-                paddingTop: 8,
+                height: modelAreaH,
+                alignItems: "stretch",
               }}
             >
-              {rows.map((row) => (
+              {rows.map((row, idx) => (
                 <div
-                  key={`logo-${row.id}`}
+                  key={`model-${row.id}`}
                   style={{
                     flex: "1 1 0",
                     minWidth: BAR_MIN_W,
+                    position: "relative",
                     display: "flex",
-                    justifyContent: "center",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    height: modelAreaH,
+                    paddingTop: MODEL_SLOT_PAD_TOP,
+                    boxSizing: "border-box",
+                    overflow: "visible",
                   }}
                 >
                   <img
@@ -315,64 +340,32 @@ function VerticalBarChart({
                         ? "0 0 0 1px rgba(255,255,255,0.14)"
                         : "0 0 0 1px rgba(0,0,0,0.08)",
                       display: "block",
+                      flexShrink: 0,
                     }}
                   />
-                </div>
-              ))}
-            </div>
-
-            {/* 斜向模型名（对齐 OpenCompass 柱状图） */}
-            <div
-              style={{
-                display: "flex",
-                gap: BAR_GAP,
-                height: LABEL_AREA_H,
-                paddingTop: 6,
-                alignItems: "flex-start",
-              }}
-            >
-              {rows.map((row, idx) => (
-                <div
-                  key={row.id}
-                  style={{
-                    flex: "1 1 0",
-                    minWidth: BAR_MIN_W,
-                    position: "relative",
-                    height: "100%",
-                    overflow: "visible",
-                  }}
-                >
-                  <div
+                  <span
+                    title={`${idx + 1}. ${row.name}`}
                     style={{
                       position: "absolute",
-                      left: "50%",
-                      top: 0,
-                      transform: `translateX(-50%) rotate(${LABEL_ANGLE}deg)`,
-                      transformOrigin: "top center",
-                      whiteSpace: "nowrap",
+                      top: LABEL_TOP,
+                      right: "50%",
+                      width: "max-content",
+                      maxWidth: "none",
+                      overflow: "visible",
                       fontFamily: SF_TEXT,
-                      fontSize: 11,
-                      fontWeight: 600,
-                      color: fg,
-                      letterSpacing: "-0.12px",
-                      lineHeight: 1.2,
+                      fontSize: LABEL_FONT_PX,
+                      fontWeight: 400,
+                      lineHeight: `${LABEL_LINE_H}px`,
+                      color: labelColor,
+                      textAlign: "right",
+                      whiteSpace: "nowrap",
+                      transform: `rotate(${LABEL_ANGLE}deg)`,
+                      transformOrigin: "right top",
                       pointerEvents: "none",
                     }}
-                    title={`${idx + 1}. ${row.name}`}
                   >
-                    <span
-                      style={{
-                        fontFamily: SF_MONO,
-                        fontSize: 10,
-                        fontWeight: 600,
-                        color: fg3,
-                        marginRight: 4,
-                      }}
-                    >
-                      #{idx + 1}
-                    </span>
                     {row.name}
-                  </div>
+                  </span>
                 </div>
               ))}
             </div>
