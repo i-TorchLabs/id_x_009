@@ -1,0 +1,38 @@
+import unittest
+
+from x_models.id_x_009.src.services.dataset_taxonomy import (
+    matches_tag_filter,
+    normalize_domain_key,
+    resolve_tags,
+    tags_from_json,
+    tags_to_json,
+)
+
+
+class DatasetTaxonomyTests(unittest.TestCase):
+    def test_normalize_domain_key_from_label(self):
+        self.assertEqual(normalize_domain_key(domain="客观知识与推理"), "reasoning")
+        self.assertEqual(normalize_domain_key(domain_key="multimodal"), "multimodal")
+
+    def test_resolve_tags_for_business(self):
+        tags = resolve_tags(domain="业务专项", domain_key="business", name="finqa-test-100")
+        self.assertIn("llm", tags["target"])
+        self.assertIn("opensource", tags["source"])
+        self.assertIn("science_reason", tags["core"])
+
+    def test_matches_tag_filter_and_or(self):
+        tags = resolve_tags(domain_key="multimodal")
+        self.assertTrue(matches_tag_filter(tags, target=["multimodal"]))
+        self.assertFalse(matches_tag_filter(tags, target=["llm"]))
+        self.assertTrue(matches_tag_filter(tags, subject=["info"], source=["opensource"]))
+        self.assertFalse(matches_tag_filter(tags, subject=["math"], source=["opensource"]))
+
+    def test_tags_json_roundtrip(self):
+        tags = resolve_tags(domain_key="alignment")
+        raw = tags_to_json(tags)
+        back = tags_from_json(raw)
+        self.assertEqual(back["core"], ["safety"])
+
+
+if __name__ == "__main__":
+    unittest.main()

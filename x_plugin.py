@@ -52,11 +52,100 @@ class _Idx009Plugin:
             text("ALTER TABLE eval_tasks ADD COLUMN IF NOT EXISTS error_type VARCHAR(32)")
         )
         await self._ensure_users_is_active(conn)
+        await self._ensure_dataset_taxonomy_columns(conn)
         # 先去掉 version，再跑旧表迁移（ON CONFLICT 依赖 name 唯一）
         await self._drop_models_info_version(conn)
         await self._migrate_to_models_info(conn)
         await self._scrub_and_inject_api_keys(conn)
         await self._ensure_demo_user(conn)
+
+    async def _ensure_dataset_taxonomy_columns(self, conn: AsyncConnection) -> None:
+        """为 datasets 补齐 domain_key / tags_json，并按能力域回填存量行。"""
+        if not await self._table_exists(conn, "datasets"):
+            return
+        await conn.execute(
+            text(
+                "ALTER TABLE datasets ADD COLUMN IF NOT EXISTS domain_key VARCHAR(64)"
+            )
+        )
+        await conn.execute(
+            text("ALTER TABLE datasets ADD COLUMN IF NOT EXISTS tags_json TEXT")
+        )
+        await conn.execute(
+            text(
+                "CREATE INDEX IF NOT EXISTS ix_datasets_domain_key ON datasets(domain_key)"
+            )
+        )
+        await conn.execute(
+            text(
+                "ALTER TABLE datasets ADD COLUMN IF NOT EXISTS view_count INTEGER DEFAULT 0"
+            )
+        )
+        await conn.execute(
+            text(
+                "ALTER TABLE datasets ADD COLUMN IF NOT EXISTS updated_at "
+                "TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP"
+            )
+        )
+        await conn.execute(
+            text(
+                "UPDATE datasets SET view_count = 0 WHERE view_count IS NULL"
+            )
+        )
+        await conn.execute(
+            text(
+                "UPDATE datasets SET updated_at = COALESCE(updated_at, created_at, CURRENT_TIMESTAMP) "
+                "WHERE updated_at IS NULL"
+            )
+        )
+        # 延迟导入，避免插件加载期循环依赖
+        from x_models.id_x_009.src.services.dataset_taxonomy import (
+            DOMAIN_LABEL_TO_KEY,
+            normalize_domain_key,
+            resolve_tags,
+            tags_to_json,
+        )
+
+        rows = (
+            await conn.execute(
+                text(
+                    "SELECT id, name, domain, domain_key, tags_json, view_count "
+                    "FROM datasets"
+                )
+            )
+        ).mappings().all()
+        # 种子浏览量：仅在仍为 0 时回填一组演示值
+        seed_views = {1: 1280, 2: 956, 3: 742, 4: 611, 5: 438, 6: 1520}
+        for row in rows:
+            key = row["domain_key"] or normalize_domain_key(
+                domain=row["domain"], name=row["name"]
+            )
+            if not key and row["domain"] in DOMAIN_LABEL_TO_KEY:
+                key = DOMAIN_LABEL_TO_KEY[row["domain"]]
+            # 已有非空 tags_json 时保留；否则写入推导结果
+            tags_json = row["tags_json"]
+            if not tags_json:
+                tags = resolve_tags(
+                    domain=row["domain"],
+                    domain_key=key,
+                    name=row["name"],
+                )
+                tags_json = tags_to_json(tags)
+            view_count = int(row["view_count"] or 0)
+            if view_count <= 0 and row["id"] in seed_views:
+                view_count = seed_views[row["id"]]
+            await conn.execute(
+                text(
+                    "UPDATE datasets SET domain_key = :domain_key, tags_json = :tags_json, "
+                    "view_count = :view_count WHERE id = :id"
+                ),
+                {
+                    "domain_key": key,
+                    "tags_json": tags_json,
+                    "view_count": view_count,
+                    "id": row["id"],
+                },
+            )
 
     async def _ensure_users_is_active(self, conn: AsyncConnection) -> None:
         """确保 users.is_active 存在，默认 false；不改写已有 TRUE/FALSE 值。"""

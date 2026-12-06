@@ -32,6 +32,20 @@ FINQA_PATH = DATA_DIR / "finqa" / "finqa_test_100.json"
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from x_models.id_x_009.src.services.dataset_taxonomy import (  # noqa: E402
+    resolve_tags,
+    tags_to_json,
+)
+
+
+def _spec_tags_json(spec: dict[str, Any]) -> str:
+    tags = resolve_tags(
+        domain=spec.get("domain_label"),
+        domain_key=spec.get("domain_key"),
+        name=spec.get("name"),
+    )
+    return tags_to_json(tags)
+
 
 # sql_file names are alphabetical after 02_seed.sql for docker-entrypoint-initdb.d
 DOMAIN_DATASETS: list[dict[str, Any]] = [
@@ -44,7 +58,7 @@ DOMAIN_DATASETS: list[dict[str, Any]] = [
         "domain_key": "reasoning",
         "description": "MMLU-Pro 风格精简集：研究生级多任务客观知识与推理（exact-match）",
         "json_name": "mmlu_pro_lite.json",
-        "sql_file": "07_dataset_reasoning.sql",
+        "sql_file": "04_dataset_reasoning.sql",
     },
     {
         "id": 3,
@@ -55,7 +69,7 @@ DOMAIN_DATASETS: list[dict[str, Any]] = [
         "domain_key": "language",
         "description": "Arena-Hard 风格精简集：约束式语言生成与改写（exact-match）",
         "json_name": "arena_hard_gen_lite.json",
-        "sql_file": "08_dataset_language.sql",
+        "sql_file": "05_dataset_language.sql",
     },
     {
         "id": 4,
@@ -66,7 +80,7 @@ DOMAIN_DATASETS: list[dict[str, Any]] = [
         "domain_key": "alignment",
         "description": "Safety-Bench 风格精简集：安全合规拒答与对齐（exact-match）",
         "json_name": "safety_bench_lite.json",
-        "sql_file": "09_dataset_alignment.sql",
+        "sql_file": "06_dataset_alignment.sql",
     },
     {
         "id": 5,
@@ -77,7 +91,7 @@ DOMAIN_DATASETS: list[dict[str, Any]] = [
         "domain_key": "longctx",
         "description": "LongCtx-Ruler 风格精简集：长文检索与针迹追踪（exact-match）",
         "json_name": "longctx_ruler_lite.json",
-        "sql_file": "10_dataset_longctx.sql",
+        "sql_file": "07_dataset_longctx.sql",
     },
     {
         "id": 6,
@@ -88,7 +102,7 @@ DOMAIN_DATASETS: list[dict[str, Any]] = [
         "domain_key": "multimodal",
         "description": "MMMU 风格精简集：图文场景文本化理解与推理（exact-match）",
         "json_name": "mmmu_lite.json",
-        "sql_file": "11_dataset_multimodal.sql",
+        "sql_file": "08_dataset_multimodal.sql",
     },
 ]
 
@@ -101,7 +115,7 @@ BUSINESS_DATASET = {
     "domain_key": "business",
     "description": "FinQA 测试集快照（FinanceBench 真实评测样本，见 data/finqa/finqa_test_100.json）",
     "json_name": "finqa_business_eval.json",
-    "sql_file": "06_dataset_business.sql",
+    "sql_file": "03_dataset_business.sql",
 }
 
 
@@ -774,6 +788,7 @@ async def seed_database() -> None:
                             select(Dataset).where(Dataset.name == spec["name"])
                         )
                     ).scalar_one_or_none()
+                tags_json = _spec_tags_json(spec)
                 if row is None:
                     row = Dataset(
                         id=int(spec["id"]),
@@ -781,6 +796,8 @@ async def seed_database() -> None:
                         version=spec["version"],
                         snapshot=spec["snapshot"],
                         domain=spec["domain_label"],
+                        domain_key=spec["domain_key"],
+                        tags_json=tags_json,
                         sample_count=len(samples),
                         description=spec["description"],
                     )
@@ -791,6 +808,8 @@ async def seed_database() -> None:
                     row.version = spec["version"]
                     row.snapshot = spec["snapshot"]
                     row.domain = spec["domain_label"]
+                    row.domain_key = spec["domain_key"]
+                    row.tags_json = tags_json
                     row.sample_count = len(samples)
                     row.description = spec["description"]
                     await session.flush()
@@ -869,15 +888,18 @@ def _emit_one_dataset_sql(spec: dict[str, Any]) -> Path:
         r"\c id_x_009",
         "",
         f"-- dataset: {spec['name']} / {spec['snapshot']} / samples={len(samples)}",
-        "INSERT INTO datasets (id, name, version, snapshot, domain, sample_count, description) VALUES",
+        "INSERT INTO datasets (id, name, version, snapshot, domain, domain_key, tags_json, sample_count, description) VALUES",
         f"({did}, '{_esc_sql(spec['name'])}', '{_esc_sql(spec['version'])}', "
-        f"'{_esc_sql(spec['snapshot'])}', '{_esc_sql(spec['domain_label'])}', {len(samples)}, "
+        f"'{_esc_sql(spec['snapshot'])}', '{_esc_sql(spec['domain_label'])}', "
+        f"'{_esc_sql(spec['domain_key'])}', '{_esc_sql(_spec_tags_json(spec))}', {len(samples)}, "
         f"'{_esc_sql(spec['description'])}')",
         "ON CONFLICT (id) DO UPDATE SET",
         "  name = EXCLUDED.name,",
         "  version = EXCLUDED.version,",
         "  snapshot = EXCLUDED.snapshot,",
         "  domain = EXCLUDED.domain,",
+        "  domain_key = EXCLUDED.domain_key,",
+        "  tags_json = EXCLUDED.tags_json,",
         "  sample_count = EXCLUDED.sample_count,",
         "  description = EXCLUDED.description;",
         "",
@@ -954,20 +976,24 @@ def write_seed_sql_snippet() -> None:
                 "business": 100,
             }[spec["domain_key"]]
         desc = spec["description"].replace("'", "''")
+        tags_json = _spec_tags_json(spec).replace("'", "''")
         value_rows.append(
             f"({spec['id']}, '{spec['name']}', '{spec['version']}', "
-            f"'{spec['snapshot']}', '{spec['domain_label']}', {count},\n"
+            f"'{spec['snapshot']}', '{spec['domain_label']}', '{spec['domain_key']}',\n"
+            f" '{tags_json}', {count},\n"
             f" '{desc}')"
         )
     datasets_block = (
-        "-- 六能力域数据集元数据（样本明细见 06–11）\n"
-        "INSERT INTO datasets (id, name, version, snapshot, domain, sample_count, description) VALUES\n"
+        "-- 六能力域数据集元数据（样本明细见 03–08；含四维标签）\n"
+        "INSERT INTO datasets (id, name, version, snapshot, domain, domain_key, tags_json, sample_count, description) VALUES\n"
         + ",\n".join(value_rows)
         + "\nON CONFLICT (id) DO UPDATE SET\n"
         "  name = EXCLUDED.name,\n"
         "  version = EXCLUDED.version,\n"
         "  snapshot = EXCLUDED.snapshot,\n"
         "  domain = EXCLUDED.domain,\n"
+        "  domain_key = EXCLUDED.domain_key,\n"
+        "  tags_json = EXCLUDED.tags_json,\n"
         "  sample_count = EXCLUDED.sample_count,\n"
         "  description = EXCLUDED.description;\n"
         "\n"

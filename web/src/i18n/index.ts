@@ -4,8 +4,8 @@ import en from "@/i18n/locales/en";
 
 export type { Locale, TranslateFn };
 
-export const LOCALES: Locale[] = ["zh", "en"];
-export const DEFAULT_LOCALE: Locale = "zh";
+export const LOCALES: Locale[] = ["en", "zh"];
+export const DEFAULT_LOCALE: Locale = "en";
 export const LOCALE_STORAGE_KEY = "id009_locale";
 
 const dictionaries: Record<Locale, MessageTree> = { zh, en };

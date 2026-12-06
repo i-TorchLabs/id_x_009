@@ -9,6 +9,11 @@ export const SF_MONO = '"SF Mono", Menlo, monospace';
 export interface DesignTokens {
     bg: string;
     card: string;
+    /** Dark 表面阶梯 L1–L4；Light 等同 card，嵌套块仍可用浅填充 */
+    surface1: string;
+    surface2: string;
+    surface3: string;
+    surface4: string;
     fg: string;
     fg2: string;
     fg3: string;
@@ -26,6 +31,9 @@ export interface DesignTokens {
     completedStepBg: string;
     errorBg: string;
     errorBorder: string;
+    hoverIcon: string;
+    /** 图谱 Pareto 线/标注：主题对照，避免暗色下黑线不可见 */
+    pareto: string;
     isDark: boolean;
 }
 
@@ -34,6 +42,10 @@ export function getTokens(isDark: boolean): DesignTokens {
         ? {
               bg: "#000000",
               card: "#1c1c1e",
+              surface1: "#272729",
+              surface2: "#262628",
+              surface3: "#28282a",
+              surface4: "#2a2a2d",
               fg: "#ffffff",
               fg2: "rgba(255,255,255,0.8)",
               fg3: "rgba(255,255,255,0.48)",
@@ -51,11 +63,17 @@ export function getTokens(isDark: boolean): DesignTokens {
               completedStepBg: "rgba(255,255,255,0.12)",
               errorBg: "rgba(255,59,48,0.10)",
               errorBorder: "rgba(255,59,48,0.20)",
+              hoverIcon: "rgba(255,255,255,0.08)",
+              pareto: "#f5f5f7",
               isDark: true,
           }
         : {
               bg: "#f5f5f7",
               card: "#ffffff",
+              surface1: "#ffffff",
+              surface2: "#ffffff",
+              surface3: "#fbfbfd",
+              surface4: "#f7f7f9",
               fg: "#1d1d1f",
               fg2: "rgba(0,0,0,0.8)",
               fg3: "rgba(0,0,0,0.48)",
@@ -73,6 +91,8 @@ export function getTokens(isDark: boolean): DesignTokens {
               completedStepBg: "rgba(0,0,0,0.08)",
               errorBg: "rgba(255,59,48,0.05)",
               errorBorder: "rgba(255,59,48,0.15)",
+              hoverIcon: "rgba(0,0,0,0.05)",
+              pareto: "#1a1208",
               isDark: false,
           };
 }

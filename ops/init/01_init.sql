@@ -82,14 +82,23 @@ CREATE TABLE IF NOT EXISTS datasets (
     version VARCHAR(64) NOT NULL,
     snapshot VARCHAR(128) NOT NULL,
     domain VARCHAR(64) NOT NULL,
+    domain_key VARCHAR(64),
+    tags_json TEXT,
     sample_count INTEGER,
     description TEXT,
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+    view_count INTEGER NOT NULL DEFAULT 0,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE INDEX IF NOT EXISTS ix_datasets_domain ON datasets(domain);
+CREATE INDEX IF NOT EXISTS ix_datasets_domain_key ON datasets(domain_key);
 
-COMMENT ON TABLE datasets IS '评测数据集仓（版本化快照与能力域）';
+COMMENT ON TABLE datasets IS '评测数据集仓（版本化快照、能力域与四维标签）';
+COMMENT ON COLUMN datasets.domain_key IS '能力域键：reasoning/language/alignment/longctx/multimodal/business';
+COMMENT ON COLUMN datasets.tags_json IS '四维标签 JSON：target/subject/core/source';
+COMMENT ON COLUMN datasets.view_count IS '浏览次数';
+COMMENT ON COLUMN datasets.updated_at IS '更新时间（当日更新展示 New）';
 
 -- 评测样本明细（六能力域测算数据；答案存库供真实评测加载）
 CREATE TABLE IF NOT EXISTS dataset_samples (

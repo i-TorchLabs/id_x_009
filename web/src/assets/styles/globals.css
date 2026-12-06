@@ -16,6 +16,10 @@
     --input-bg: rgba(0, 0, 0, 0.03);
     --input-border: rgba(0, 0, 0, 0.1);
     --surface-1: #ffffff;
+    --surface-2: #ffffff;
+    --surface-3: #fbfbfd;
+    --surface-4: #f7f7f9;
+    --nested-tile: rgba(0, 0, 0, 0.03);
 
     --fg: #1d1d1f;
     --fg-2: rgba(0, 0, 0, 0.8);
@@ -33,6 +37,9 @@
     --success: #000000;
 
     --shadow-card: rgba(0, 0, 0, 0.22) 3px 5px 30px 0px;
+    --hover-icon: rgba(0, 0, 0, 0.05);
+    --badge-bg: rgba(0, 0, 0, 0.06);
+    --pareto: #1a1208;
 
     --r-sm: 5px;
     --r-md: 8px;
@@ -72,6 +79,10 @@
     --input-bg: rgba(255, 255, 255, 0.05);
     --input-border: rgba(255, 255, 255, 0.12);
     --surface-1: #272729;
+    --surface-2: #262628;
+    --surface-3: #28282a;
+    --surface-4: #2a2a2d;
+    --nested-tile: #28282a;
 
     --fg: #ffffff;
     --fg-2: rgba(255, 255, 255, 0.8);
@@ -89,6 +100,9 @@
     --success: #ffffff;
 
     --shadow-card: rgba(0, 0, 0, 0.22) 3px 5px 30px 0px;
+    --hover-icon: rgba(255, 255, 255, 0.08);
+    --badge-bg: rgba(255, 255, 255, 0.1);
+    --pareto: #f5f5f7;
 
     --nav-bg: rgba(0, 0, 0, 0.72);
     --nav-fg: #ffffff;
@@ -170,6 +184,12 @@ body {
     -webkit-backdrop-filter: saturate(180%) blur(20px);
     backdrop-filter: saturate(180%) blur(20px);
     color: var(--nav-fg);
+    border-bottom: 0.5px solid var(--divider);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="dark"] .nav-glass {
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
 }
 
 .card {
@@ -180,6 +200,39 @@ body {
 
 .card--lift {
     box-shadow: var(--shadow-card);
+}
+
+/* STANDARD-UI §6 L1：工作台主面板抬升 */
+.workspace-panel {
+    background: var(--card);
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow-card);
+}
+
+[data-theme="dark"] .workspace-panel {
+    background: var(--surface-1);
+}
+
+.workspace-nested-tile {
+    background: var(--nested-tile);
+    border-radius: 12px;
+}
+
+/* 评测榜单顶部 4 统计卡：宽屏等列横排，窄屏 2×2，保持数值/标签行对齐 */
+.leaderboard-stat-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 960px) {
+    .leaderboard-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .leaderboard-stat-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 .btn-primary {
@@ -276,6 +329,30 @@ code {
     overflow: auto;
 }
 
+/* /home 各子页外层：统一页边距（8px 网格 · STANDARD-UI §4） */
+.workspace-page {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px 20px 28px;
+}
+
+@media (max-width: 900px) {
+    .workspace-page {
+        padding: 16px 16px 24px;
+    }
+}
+
+.workspace-panel-header {
+    margin-bottom: 16px;
+}
+
+.workspace-panel-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 0;
+}
+
 .workspace-column {
     max-width: 980px;
     margin: 0 auto;
@@ -296,6 +373,273 @@ code {
     font-size: 14px;
     letter-spacing: -0.22px;
     line-height: 1.43;
+}
+
+.workspace-panel-title {
+    font-family:
+        "SF Pro Display",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Helvetica Neue",
+        Helvetica,
+        Arial,
+        sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.374px;
+    line-height: 1.25;
+    color: var(--fg);
+}
+
+.workspace-panel-caption {
+    font-family:
+        "SF Pro Text",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Helvetica Neue",
+        Helvetica,
+        Arial,
+        sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: -0.16px;
+    line-height: 1.4;
+    color: var(--fg-3);
+    margin-top: 6px;
+}
+
+.workspace-table {
+    border-collapse: collapse;
+    width: 100%;
+    font-family:
+        "SF Pro Text",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Helvetica Neue",
+        Helvetica,
+        Arial,
+        sans-serif;
+    font-size: 14px;
+    letter-spacing: -0.22px;
+    line-height: 1.43;
+}
+
+.workspace-table th {
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.12px;
+    line-height: 1.33;
+    color: var(--fg-3);
+    padding: 10px 14px 10px 0;
+    border-bottom: 1px solid var(--divider);
+    white-space: nowrap;
+}
+
+.workspace-table td {
+    padding: 11px 14px 11px 0;
+    border-bottom: 1px solid var(--divider);
+    vertical-align: middle;
+}
+
+.workspace-table td:last-child,
+.workspace-table th:last-child {
+    padding-right: 0;
+}
+
+.nav-mobile-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    background: var(--nav-bg);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    color: var(--nav-fg);
+    padding: 16px 24px 32px;
+}
+
+.nav-mobile-overlay__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 48px;
+    flex-shrink: 0;
+}
+
+.nav-mobile-overlay__tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 24px;
+}
+
+.nav-mobile-overlay__tab {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--fg-2);
+    font-family:
+        "SF Pro Text",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Helvetica Neue",
+        Helvetica,
+        Arial,
+        sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.374px;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-mobile-overlay__tab[data-active="true"] {
+    background: rgba(127, 127, 127, 0.12);
+    color: var(--fg);
+    font-weight: 700;
+}
+
+.nav-mobile-overlay__tab:hover {
+    background: rgba(127, 127, 127, 0.08);
+}
+
+.workspace-focusable:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.workspace-input {
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.workspace-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+.workspace-pill {
+    transition:
+        opacity 0.2s ease,
+        transform 0.15s cubic-bezier(0.25, 0.4, 0.25, 1),
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.workspace-pill[data-primary="true"] {
+    box-shadow: var(--shadow-card);
+}
+
+.workspace-pill:hover:not(:disabled) {
+    opacity: 0.85;
+}
+
+.workspace-pill:active:not(:disabled) {
+    opacity: 0.7;
+    transform: scale(0.98);
+}
+
+.workspace-pill[data-primary="true"]:active:not(:disabled) {
+    box-shadow: none;
+}
+
+.workspace-empty-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--badge-bg);
+    color: var(--fg-3);
+    margin-bottom: 4px;
+}
+
+.workspace-empty-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.pulse-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: pulse-dot 1.4s cubic-bezier(0.25, 0.4, 0.25, 1) infinite;
+}
+
+@keyframes pulse-dot {
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.35;
+        transform: scale(0.82);
+    }
+}
+
+.live-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: -0.12px;
+    color: var(--fg-3);
+    padding: 4px 10px;
+    border-radius: 980px;
+    background: var(--badge-bg);
+}
+
+.workspace-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.workspace-table tbody tr:hover td {
+    background-color: rgba(127, 127, 127, 0.06);
+}
+
+.workspace-legend-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 980px;
+    background: var(--input-bg);
+    font-size: 11px;
+    letter-spacing: -0.08px;
+    color: var(--fg-2);
+}
+
+.graph-tooltip {
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+}
+
+.nav-tab-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    opacity: 0.9;
+    stroke-width: 2;
+}
+
+button[data-active="true"] .nav-tab-icon {
+    opacity: 1;
 }
 
 /* 认证右栏：轻微纵向呼吸，避免贴顶 */

@@ -47,6 +47,19 @@ class ModelSchemaTests(unittest.TestCase):
             }
             <= sample_cols
         )
+        dataset_cols = {item["name"] for item in inspect(engine).get_columns("datasets")}
+        self.assertTrue(
+            {
+                "name",
+                "domain",
+                "domain_key",
+                "tags_json",
+                "sample_count",
+                "view_count",
+                "updated_at",
+            }
+            <= dataset_cols
+        )
         engine.dispose()
 
 

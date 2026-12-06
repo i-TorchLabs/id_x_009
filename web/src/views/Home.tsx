@@ -24,13 +24,38 @@ import {
   type TaskReport,
 } from "@/api/graphql";
 import { AUTH_BASE } from "@/components/auth/constants";
+import LeaderboardPanel, {
+  AccessBadge,
+  type LeaderboardSort,
+} from "@/components/leaderboard/LeaderboardPanel";
+import { CapabilityRadar } from "@/components/leaderboard/CapabilityRadar";
+import TagFilterSidebar from "@/components/leaderboard/TagFilterSidebar";
+import GraphVendorMark, {
+  VendorLegendDot,
+} from "@/components/leaderboard/GraphVendorMark";
+import DatasetCard, {
+  formatCount,
+  formatDatasetDate,
+} from "@/components/datasets/DatasetCard";
 import { getTokens, SF_DISPLAY, SF_TEXT, SF_MONO } from "@/utils/tokens";
+import { vendorBrandColor } from "@/utils/vendorLogos";
+import { accessI18nKey, domainI18nKey } from "@/utils/domainLabels";
+import {
+  DATASET_TAG_DIMS,
+  DATASET_TAG_DIM_I18N,
+  DATASET_TAG_OPTIONS,
+  datasetMatchesTags,
+  emptyDatasetTagSelection,
+  resolveDatasetTags,
+  toggleTagInDim,
+  type DatasetTagDim,
+} from "@/utils/datasetTaxonomy";
 
 
 const ease = [0.25, 0.4, 0.25, 1] as [number, number, number, number];
 const ERROR_COLOR = "#dc2626";
 
-const TAB_KEYS = ["graph", "tasks", "models", "datasets"] as const;
+const TAB_KEYS = ["leaderboard", "graph", "datasets", "models", "tasks"] as const;
 
 type TabKey = (typeof TAB_KEYS)[number];
 
@@ -38,25 +63,29 @@ const ACCESS_TYPES = ["api", "opensource", "selfhost"];
 const BACKENDS = ["vllm", "trtllm", "tgi", "api"];
 const TASK_STATUSES = ["Pending", "Running", "Paused", "Done", "Failed"];
 
+/** 数据语义色（非 UI 强调色）：略降饱和，暗/亮底都更易读 */
 const VENDOR_PALETTE = [
-  "#2E6FB7",
-  "#C0392B",
-  "#27946C",
-  "#D17B2C",
-  "#7D54B5",
-  "#D14A6F",
-  "#1A8AA0",
-  "#C9A227",
-  "#8E7CC3",
-  "#A0522D",
+  "#3B82A8",
+  "#C45C4A",
+  "#3D9B78",
+  "#D08A3A",
+  "#7B63B8",
+  "#C45B7A",
+  "#2A9AAF",
+  "#C4A03A",
+  "#8B7BB8",
+  "#A86B4A",
 ];
 
-const PARETO_COLOR = "#1A1208";
-const BUBBLE_FILL_OPACITY = 0.92;
-const SERIES_STROKE_OPACITY = 0.65;
-const PARETO_STROKE_OPACITY = 0.92;
+const BUBBLE_FILL_OPACITY = 0.9;
+const SERIES_STROKE_OPACITY = 0.55;
+const PARETO_STROKE_OPACITY = 0.88;
+const BUBBLE_RING_LIGHT = "rgba(255,255,255,0.92)";
+const BUBBLE_RING_DARK = "rgba(255,255,255,0.28)";
 
 function vendorColor(vendor: string, vendors: string[]): string {
+  const brand = vendorBrandColor(vendor);
+  if (brand !== "#6b7280") return brand;
   const sorted = [...vendors].sort();
   const i = sorted.indexOf(vendor);
   if (i < 0) return VENDOR_PALETTE[0];
@@ -73,10 +102,6 @@ function formatCost(cost: number): string {
 
 function formatPrice(price: number | null, pendingLabel = "—"): string {
   return price == null ? pendingLabel : `$${price.toFixed(4)}`;
-}
-
-function formatCount(n: number): string {
-  return n.toLocaleString("en-US");
 }
 
 /** Wide sample table with mouse-wheel → horizontal scroll. */
@@ -199,7 +224,22 @@ function SampleResultsScrollTable({
 
 
 /** STANDARD-UI 仪表盘密度：8px 网格 + 光学字号阶梯（略紧于营销页） */
-const PANEL_PAD = "24px";
+const SPACE = {
+  1: 4,
+  2: 8,
+  3: 12,
+  4: 16,
+  5: 20,
+  6: 24,
+  7: 28,
+  8: 32,
+} as const;
+/** 面板内边距（卡片 / 侧栏内容） */
+const PANEL_PAD = `${SPACE[5]}px`;
+/** 模块纵向间距 */
+const SECTION_GAP = SPACE[4];
+/** 卡片网格间距 */
+const GRID_GAP = SPACE[4];
 const PANEL_RADIUS = 12;
 const TYPE = {
   displaySm: { fontSize: "21px", letterSpacing: "0.23px", lineHeight: 1.19 },
@@ -217,6 +257,10 @@ const GRAPH_LEFT_MAX = 360;
 const GRAPH_RIGHT_MIN = 220;
 const GRAPH_RIGHT_MAX = 440;
 const GRAPH_WIDTHS_KEY = "id009-graph-panel-widths";
+const TAG_SIDEBAR_DEFAULT = 240;
+const TAG_SIDEBAR_MIN = 176;
+const TAG_SIDEBAR_MAX = 360;
+const TAG_SIDEBAR_WIDTH_KEY = "id009-tag-sidebar-width";
 
 const Card = ({
   children,
@@ -226,21 +270,24 @@ const Card = ({
   border,
   style,
   noPadding,
+  lift = true,
 }: {
   children: React.ReactNode;
   className?: string;
   bg: string;
+  /** L1 抬升阴影；默认使用调用方传入或由 lift 类接管 */
   shadow?: string;
   border?: string;
   style?: React.CSSProperties;
   noPadding?: boolean;
+  /** STANDARD-UI §6 Subtle Lift：工作台面板默认抬起 */
+  lift?: boolean;
 }) => (
   <div
-    className={`overflow-hidden ${className}`}
+    className={`overflow-hidden ${lift ? "workspace-panel" : ""} ${className}`}
     style={{
       background: bg,
-      /* STANDARD-UI §7.3：默认无边框/无阴影；需要抬起时由调用方显式传入 */
-      boxShadow: shadow || "none",
+      boxShadow: shadow ?? (lift ? undefined : "none"),
       border: border || "none",
       borderRadius: PANEL_RADIUS,
       ...style,
@@ -279,7 +326,8 @@ const PillButton = ({
     type={type}
     onClick={onClick}
     disabled={disabled}
-    className="transition-opacity duration-200 hover:opacity-75 disabled:opacity-40 disabled:cursor-not-allowed"
+    data-primary={primary ? "true" : undefined}
+    className="workspace-pill workspace-focusable disabled:opacity-40 disabled:cursor-not-allowed"
     style={{
       fontFamily: SF_TEXT,
       fontSize: small ? TYPE.label.fontSize : TYPE.body.fontSize,
@@ -300,14 +348,68 @@ const PillButton = ({
   </button>
 );
 
+const EmptyState = ({
+  icon,
+  children,
+  style,
+}: {
+  icon: React.ReactNode;
+  children: React.ReactNode;
+  style?: React.CSSProperties;
+}) => (
+  <div className="workspace-empty" style={style}>
+    <div className="workspace-empty-icon" aria-hidden>
+      {icon}
+    </div>
+    <div>{children}</div>
+  </div>
+);
+
+const TAB_ICONS: Record<TabKey, React.ReactNode> = {
+  leaderboard: (
+    <svg className="nav-tab-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M8 20V10M12 20V4M16 20v-6" />
+    </svg>
+  ),
+  graph: (
+    <svg className="nav-tab-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <circle cx="6" cy="16" r="2.2" />
+      <circle cx="12" cy="8" r="2.2" />
+      <circle cx="18" cy="12" r="2.2" />
+      <path d="M8 15l3.2-5.5M14 9.5l3.2 2" />
+    </svg>
+  ),
+  tasks: (
+    <svg className="nav-tab-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M9 6h11M9 12h11M9 18h11" />
+      <path d="M4.5 6.5l1 1 2-2M4.5 12.5l1 1 2-2M4.5 18.5l1 1 2-2" />
+    </svg>
+  ),
+  models: (
+    <svg className="nav-tab-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <rect x="4" y="4" width="16" height="16" rx="3" />
+      <path d="M8 10h8M8 14h5" />
+    </svg>
+  ),
+  datasets: (
+    <svg className="nav-tab-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <ellipse cx="12" cy="6" rx="7" ry="2.5" />
+      <path d="M5 6v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6" />
+      <path d="M5 12v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6" />
+    </svg>
+  ),
+};
+
 /** 评分图谱三栏之间的拖拽分隔条 */
 const ColResizeHandle = ({
   onMouseDown,
   divider,
+  accent,
   label,
 }: {
   onMouseDown: (e: React.MouseEvent) => void;
   divider: string;
+  accent: string;
   label: string;
 }) => (
   <div
@@ -329,12 +431,18 @@ const ColResizeHandle = ({
     }}
   >
     <div
-      className="transition-opacity duration-150 opacity-40 group-hover:opacity-100 group-active:opacity-100"
+      className="transition-all duration-200 opacity-35 group-hover:opacity-100 group-active:opacity-100 group-hover:w-[3px]"
       style={{
         width: 2,
-        margin: "12px 0",
+        margin: "16px 0",
         borderRadius: 2,
         background: divider,
+      }}
+      onMouseEnter={(e) => {
+        (e.currentTarget as HTMLDivElement).style.background = accent;
+      }}
+      onMouseLeave={(e) => {
+        (e.currentTarget as HTMLDivElement).style.background = divider;
       }}
     />
   </div>
@@ -382,7 +490,7 @@ const FieldLabel = ({ children, color }: { children: React.ReactNode; color: str
       letterSpacing: "0.04em",
       textTransform: "uppercase",
       color,
-      marginBottom: "8px",
+      marginBottom: `${SPACE[2]}px`,
       lineHeight: TYPE.label.lineHeight,
     }}
   >
@@ -484,23 +592,27 @@ const inputBaseStyle = (
   minHeight: 36,
 });
 
+const inputClassName = "workspace-input workspace-focusable";
+
 const DomainScoreBar = ({
   ds,
   fg,
   fg2,
   fg3,
   divider,
+  label,
 }: {
   ds: DomainScore;
   fg: string;
   fg2: string;
   fg3: string;
   divider: string;
+  label?: string;
 }) => (
   <div>
     <div className="flex items-center justify-between" style={{ marginBottom: "4px" }}>
       <span style={{ fontFamily: SF_TEXT, fontSize: "14px", color: fg2, letterSpacing: "-0.22px" }}>
-        {ds.domain}
+        {label || ds.domain}
       </span>
       <span style={{ fontFamily: SF_MONO, fontSize: "12px", color: fg, fontWeight: 600 }}>
         {ds.score.toFixed(1)}
@@ -535,19 +647,54 @@ export default function Home() {
   const isDark = theme === "dark";
 
   const t = getTokens(isDark);
-  const { bg, fg, fg2, fg3, fg4, card, inputBg, inputBorder, divider, shadow, navBg, accent, accentFg, badgeBg, error, errorBg, errorBorder } = t;
+  const {
+    bg,
+    fg,
+    fg2,
+    fg3,
+    fg4,
+    card,
+    surface1,
+    surface3,
+    inputBg,
+    inputBorder,
+    divider,
+    shadow,
+    accent,
+    accentFg,
+    badgeBg,
+    error,
+    errorBg,
+    errorBorder,
+    pareto,
+  } = t;
+  const panelBg = isDark ? surface1 : card;
+  const nestBg = isDark ? surface3 : inputBg;
+  const bubbleRing = isDark ? BUBBLE_RING_DARK : BUBBLE_RING_LIGHT;
 
-  const cardHighlight = isDark ? "inset 0 1px 0 rgba(255,255,255,0.07)" : "inset 0 1px 0 rgba(255,255,255,0.9)";
-  const cardShadow = `${shadow}, ${cardHighlight}`;
-
-  const [activeTab, setActiveTab] = useState<TabKey>("graph");
+  const [activeTab, setActiveTab] = useState<TabKey>("leaderboard");
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [datasetQuery, setDatasetQuery] = useState("");
+  const [datasetTagSel, setDatasetTagSel] = useState(emptyDatasetTagSelection);
+  const [datasetSort, setDatasetSort] = useState<"name" | "samples" | "domain">("name");
+  const [datasetDetail, setDatasetDetail] = useState<DatasetItem | null>(null);
+  const [lbSort, setLbSort] = useState<LeaderboardSort>("score");
+  const [lbVendor, setLbVendor] = useState("");
+  const [lbAccess, setLbAccess] = useState("");
+  const [lbFrontier, setLbFrontier] = useState("");
+  const [lbQuery, setLbQuery] = useState("");
+  const [showTagSidebar, setShowTagSidebar] = useState(false);
+  const [tagSidebarWidth, setTagSidebarWidth] = useState(TAG_SIDEBAR_DEFAULT);
+  const tagSidebarWidthRef = useRef(TAG_SIDEBAR_DEFAULT);
+  const tagSidebarDragRef = useRef<{ startX: number; startWidth: number } | null>(null);
 
   const tabs = useMemo(
     () => [
+      { key: "leaderboard" as const, label: tx("home.tabLeaderboard") },
       { key: "graph" as const, label: tx("home.tabGraph") },
-      { key: "tasks" as const, label: tx("home.tabTasks") },
-      { key: "models" as const, label: tx("home.tabModels") },
       { key: "datasets" as const, label: tx("home.tabDatasets") },
+      { key: "models" as const, label: tx("home.tabModels") },
+      { key: "tasks" as const, label: tx("home.tabTasks") },
     ],
     [tx],
   );
@@ -589,49 +736,92 @@ export default function Home() {
         graphWidthsRef.current.right = right;
       }
     } catch {}
+    try {
+      const raw = localStorage.getItem(TAG_SIDEBAR_WIDTH_KEY);
+      if (!raw) return;
+      const n = Number(raw);
+      if (!Number.isFinite(n)) return;
+      const w = Math.min(TAG_SIDEBAR_MAX, Math.max(TAG_SIDEBAR_MIN, n));
+      setTagSidebarWidth(w);
+      tagSidebarWidthRef.current = w;
+    } catch {}
   }, []);
 
   useEffect(() => {
-    const check = () => setIsNarrow(window.innerWidth < 1024);
+    const check = () => {
+      const narrow = window.innerWidth < 1024;
+      setIsNarrow(narrow);
+      if (!narrow) setMobileNavOpen(false);
+    };
     check();
     window.addEventListener("resize", check);
     return () => window.removeEventListener("resize", check);
   }, []);
 
   useEffect(() => {
+    if (!mobileNavOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileNavOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileNavOpen]);
+
+  useEffect(() => {
     const onMove = (e: MouseEvent) => {
-      const drag = graphDragRef.current;
-      if (!drag) return;
-      if (drag.side === "left") {
+      const graphDrag = graphDragRef.current;
+      if (graphDrag) {
+        if (graphDrag.side === "left") {
+          const next = Math.min(
+            GRAPH_LEFT_MAX,
+            Math.max(GRAPH_LEFT_MIN, graphDrag.startWidth + (e.clientX - graphDrag.startX)),
+          );
+          graphWidthsRef.current.left = next;
+          setGraphLeftWidth(next);
+        } else {
+          const next = Math.min(
+            GRAPH_RIGHT_MAX,
+            Math.max(GRAPH_RIGHT_MIN, graphDrag.startWidth - (e.clientX - graphDrag.startX)),
+          );
+          graphWidthsRef.current.right = next;
+          setGraphRightWidth(next);
+        }
+        return;
+      }
+      const tagDrag = tagSidebarDragRef.current;
+      if (tagDrag) {
         const next = Math.min(
-          GRAPH_LEFT_MAX,
-          Math.max(GRAPH_LEFT_MIN, drag.startWidth + (e.clientX - drag.startX)),
+          TAG_SIDEBAR_MAX,
+          Math.max(TAG_SIDEBAR_MIN, tagDrag.startWidth + (e.clientX - tagDrag.startX)),
         );
-        graphWidthsRef.current.left = next;
-        setGraphLeftWidth(next);
-      } else {
-        const next = Math.min(
-          GRAPH_RIGHT_MAX,
-          Math.max(GRAPH_RIGHT_MIN, drag.startWidth - (e.clientX - drag.startX)),
-        );
-        graphWidthsRef.current.right = next;
-        setGraphRightWidth(next);
+        tagSidebarWidthRef.current = next;
+        setTagSidebarWidth(next);
       }
     };
     const onUp = () => {
-      if (!graphDragRef.current) return;
-      graphDragRef.current = null;
-      document.body.style.cursor = "";
-      document.body.style.userSelect = "";
-      try {
-        localStorage.setItem(
-          GRAPH_WIDTHS_KEY,
-          JSON.stringify({
-            left: graphWidthsRef.current.left,
-            right: graphWidthsRef.current.right,
-          }),
-        );
-      } catch {}
+      if (graphDragRef.current) {
+        graphDragRef.current = null;
+        document.body.style.cursor = "";
+        document.body.style.userSelect = "";
+        try {
+          localStorage.setItem(
+            GRAPH_WIDTHS_KEY,
+            JSON.stringify({
+              left: graphWidthsRef.current.left,
+              right: graphWidthsRef.current.right,
+            }),
+          );
+        } catch {}
+        return;
+      }
+      if (tagSidebarDragRef.current) {
+        tagSidebarDragRef.current = null;
+        document.body.style.cursor = "";
+        document.body.style.userSelect = "";
+        try {
+          localStorage.setItem(TAG_SIDEBAR_WIDTH_KEY, String(tagSidebarWidthRef.current));
+        } catch {}
+      }
     };
     window.addEventListener("mousemove", onMove);
     window.addEventListener("mouseup", onUp);
@@ -652,6 +842,16 @@ export default function Home() {
     document.body.style.userSelect = "none";
   }, []);
 
+  const beginTagSidebarResize = useCallback((e: React.MouseEvent) => {
+    e.preventDefault();
+    tagSidebarDragRef.current = {
+      startX: e.clientX,
+      startWidth: tagSidebarWidthRef.current,
+    };
+    document.body.style.cursor = "col-resize";
+    document.body.style.userSelect = "none";
+  }, []);
+
   const handleLogout = useCallback(async () => {
     setShowLogoutConfirm(false);
     try {
@@ -662,7 +862,12 @@ export default function Home() {
     router.push(`${AUTH_BASE}/login`);
   }, [router]);
 
-  const [graphData, setGraphData] = useState<{ points: ScorePoint[]; frontier: { x: number; y: number }[]; vendors: string[] }>({ points: [], frontier: [], vendors: [] });
+  const [graphData, setGraphData] = useState<{
+    points: ScorePoint[];
+    frontier: { x: number; y: number }[];
+    vendors: string[];
+    todayBestName?: string | null;
+  }>({ points: [], frontier: [], vendors: [], todayBestName: null });
   const [graphLoading, setGraphLoading] = useState(false);
   const [graphError, setGraphError] = useState("");
   const [filterVendors, setFilterVendors] = useState<string[]>([]);
@@ -708,7 +913,7 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    if (activeTab === "graph") {
+    if (activeTab === "graph" || activeTab === "leaderboard") {
       void loadGraph();
     }
   }, [activeTab, loadGraph]);
@@ -829,12 +1034,22 @@ export default function Home() {
       setCompareNotice("");
       setCompareList([...compareList, p]);
     },
-    [compareList],
+    [compareList, tx],
   );
   const removeFromCompare = useCallback((modelId: string) => {
     setCompareNotice("");
     setCompareList((prev) => prev.filter((x) => x.modelId !== modelId));
   }, []);
+  const toggleCompare = useCallback(
+    (p: ScorePoint) => {
+      if (compareList.some((x) => String(x.modelId) === String(p.modelId))) {
+        removeFromCompare(p.modelId);
+        return;
+      }
+      addToCompare(p);
+    },
+    [compareList, addToCompare, removeFromCompare],
+  );
 
   const compareDomains = useMemo(() => {
     const names: string[] = [];
@@ -850,10 +1065,23 @@ export default function Home() {
   const [tasksLoading, setTasksLoading] = useState(false);
   const [tasksError, setTasksError] = useState("");
   const [taskStatusFilter, setTaskStatusFilter] = useState("");
+  const [taskSort, setTaskSort] = useState<{
+    key: "taskUid" | "name" | "model";
+    dir: "asc" | "desc";
+  }>({ key: "name", dir: "asc" });
   const [tasksPage, setTasksPage] = useState(1);
   const [tasksTotal, setTasksTotal] = useState(0);
   const [actionMessage, setActionMessage] = useState("");
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const toggleTaskSort = useCallback((key: "taskUid" | "name" | "model") => {
+    setTasksPage(1);
+    setTaskSort((prev) =>
+      prev.key === key
+        ? { key, dir: prev.dir === "asc" ? "desc" : "asc" }
+        : { key, dir: key === "taskUid" ? "desc" : "asc" },
+    );
+  }, []);
 
   const loadTasks = useCallback(async (status?: string, page = tasksPage) => {
     setTasksLoading(true);
@@ -863,6 +1091,8 @@ export default function Home() {
         status: status || undefined,
         page,
         pageSize: PAGE_SIZE,
+        sortBy: taskSort.key,
+        sortDir: taskSort.dir,
       });
       setTasks(r.tasks.items);
       setTasksTotal(r.tasks.total);
@@ -872,13 +1102,13 @@ export default function Home() {
     } finally {
       setTasksLoading(false);
     }
-  }, [tasksPage]);
+  }, [tasksPage, taskSort.key, taskSort.dir]);
 
   useEffect(() => {
     if (activeTab === "tasks") {
       void loadTasks(taskStatusFilter || undefined, tasksPage);
     }
-  }, [activeTab, taskStatusFilter, tasksPage, loadTasks]);
+  }, [activeTab, taskStatusFilter, tasksPage, taskSort.key, taskSort.dir, loadTasks]);
 
   const hasActiveTask = tasks.some((tk) => tk.status === "Pending" || tk.status === "Running");
 
@@ -909,12 +1139,12 @@ export default function Home() {
   const [ctDatasets, setCtDatasets] = useState<DatasetItem[]>([]);
   const [ctLoadingData, setCtLoadingData] = useState(false);
 
-  const openCreateTask = useCallback(async () => {
+  const openCreateTask = useCallback(async (pref?: { datasetId?: number; modelId?: number | string }) => {
     setShowCreateTask(true);
     setCtError("");
     setCtName("");
-    setCtModelId("");
-    setCtDatasetIds([]);
+    setCtModelId(pref?.modelId != null && pref.modelId !== "" ? Number(pref.modelId) : "");
+    setCtDatasetIds(pref?.datasetId != null ? [Number(pref.datasetId)] : []);
     setCtBackend("api");
     setCtTemperature("0");
     setCtMaxTokens("2048");
@@ -926,13 +1156,20 @@ export default function Home() {
       ]);
       setCtModels(m.models.items);
       setCtDatasets(d.datasets.items);
-      if (m.models.items.length > 0) setCtModelId(m.models.items[0].id);
+      if (pref?.modelId != null && pref.modelId !== "") {
+        setCtModelId(Number(pref.modelId));
+      } else if (m.models.items.length > 0) {
+        setCtModelId(m.models.items[0].id);
+      }
+      if (pref?.datasetId != null) {
+        setCtDatasetIds([Number(pref.datasetId)]);
+      }
     } catch (e: any) {
       setCtError(e.message || tx("home.loadModelsDatasetsFailed"));
     } finally {
       setCtLoadingData(false);
     }
-  }, []);
+  }, [tx]);
 
   const submitCreateTask = useCallback(async () => {
     setCtError("");
@@ -1314,11 +1551,13 @@ export default function Home() {
 
   const filterPanel = (
     <div style={{ display: "flex", flexDirection: "column", height: "100%", minHeight: 0 }}>
-      { }
-      <div style={{ flex: 1, overflowY: "auto", minHeight: 0, display: "flex", flexDirection: "column", gap: "16px" }}>
+      <div className="workspace-panel-header" style={{ flexShrink: 0, marginBottom: SPACE[3] }}>
+        <div className="workspace-panel-title">{tx("home.panelFilters")}</div>
+      </div>
+      <div style={{ flex: 1, overflowY: "auto", minHeight: 0, display: "flex", flexDirection: "column", gap: SECTION_GAP }}>
         <div>
           <FieldLabel color={fg3}>{tx("home.vendor")}</FieldLabel>
-          <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: SPACE[1] + 2 }}>
             {graphData.vendors.length === 0 && (
               <span style={{ fontFamily: SF_TEXT, fontSize: "12px", color: fg4 }}>{tx("home.loading")}</span>
             )}
@@ -1348,6 +1587,7 @@ export default function Home() {
           <select
             value={filterAccessType}
             onChange={(e) => setFilterAccessType(e.target.value)}
+            className={inputClassName}
             style={{ ...inputBaseStyle(fg, inputBg, inputBorder), appearance: "none" }}
           >
             <option value="">{tx("home.all")}</option>
@@ -1364,6 +1604,7 @@ export default function Home() {
           <select
             value={filterBackend}
             onChange={(e) => setFilterBackend(e.target.value)}
+            className={inputClassName}
             style={{ ...inputBaseStyle(fg, inputBg, inputBorder), appearance: "none" }}
           >
             <option value="">{tx("home.all")}</option>
@@ -1384,6 +1625,7 @@ export default function Home() {
             placeholder="如 60"
             min={0}
             max={100}
+            className={inputClassName}
             style={inputBaseStyle(fg, inputBg, inputBorder)}
           />
         </div>
@@ -1397,12 +1639,12 @@ export default function Home() {
             placeholder="如 10"
             min={0}
             step="any"
+            className={inputClassName}
             style={inputBaseStyle(fg, inputBg, inputBorder)}
           />
         </div>
       </div>
 
-      { }
       <div
         style={{
           display: "flex",
@@ -1417,7 +1659,7 @@ export default function Home() {
           type="button"
           onClick={applyFilter}
           disabled={graphLoading}
-          className="transition-opacity duration-200 hover:opacity-80 disabled:opacity-40 disabled:cursor-not-allowed"
+          className="workspace-focusable transition-opacity duration-200 hover:opacity-80 disabled:opacity-40 disabled:cursor-not-allowed"
           style={{
             flex: 1,
             fontFamily: SF_TEXT,
@@ -1439,7 +1681,7 @@ export default function Home() {
           type="button"
           onClick={resetFilter}
           disabled={graphLoading}
-          className="transition-opacity duration-200 hover:opacity-80 disabled:opacity-40 disabled:cursor-not-allowed"
+          className="workspace-focusable transition-opacity duration-200 hover:opacity-80 disabled:opacity-40 disabled:cursor-not-allowed"
           style={{
             flex: 1,
             fontFamily: SF_TEXT,
@@ -1463,21 +1705,22 @@ export default function Home() {
 
 
   const detailPanel = (
-    <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+    <div className="workspace-panel-stack">
+      <div className="workspace-panel-header" style={{ marginBottom: 0 }}>
+        <div className="workspace-panel-title">{tx("home.panelDetail")}</div>
+      </div>
       {!selectedPoint ? (
-        <div
-          style={{
-            fontFamily: SF_TEXT,
-            fontSize: TYPE.body.fontSize,
-            color: fg3,
-            textAlign: "center",
-            padding: "64px 16px",
-            letterSpacing: TYPE.body.letterSpacing,
-            lineHeight: TYPE.body.lineHeight,
-          }}
+        <EmptyState
+          style={{ paddingTop: 40, paddingBottom: 40 }}
+          icon={
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M12 5v2M12 17v2M5 12h2M17 12h2" />
+            </svg>
+          }
         >
           {tx("home.clickBubbleHint")}
-        </div>
+        </EmptyState>
       ) : (
         <>
           <div>
@@ -1508,16 +1751,16 @@ export default function Home() {
             <div
               style={{
                 fontFamily: SF_DISPLAY,
-                fontSize: "28px",
+                fontSize: "40px",
                 fontWeight: 600,
                 color: fg,
-                letterSpacing: "0.2px",
-                lineHeight: 1.14,
+                letterSpacing: "-0.28px",
+                lineHeight: 1.1,
               }}
             >
               {selectedPoint.compositeScore.toFixed(1)}
             </div>
-            <div style={{ fontFamily: SF_TEXT, fontSize: "12px", color: fg3, marginTop: "4px", letterSpacing: "-0.1px" }}>{tx("home.compositeScore")}</div>
+            <div style={{ fontFamily: SF_TEXT, fontSize: TYPE.label.fontSize, color: fg3, marginTop: "4px", letterSpacing: TYPE.label.letterSpacing }}>{tx("home.compositeScore")}</div>
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "8px" }}>
@@ -1530,17 +1773,16 @@ export default function Home() {
             ].map((s) => (
               <div
                 key={s.label}
+                className="workspace-nested-tile"
                 style={{
-                  background: inputBg,
-                  border: `1px solid ${divider}`,
-                  borderRadius: "10px",
+                  background: nestBg,
                   padding: "8px 10px",
                 }}
               >
                 <div style={{ fontFamily: SF_MONO, fontSize: "13px", fontWeight: 600, color: fg, letterSpacing: "-0.2px" }}>
                   {s.value}
                 </div>
-                <div style={{ fontFamily: SF_TEXT, fontSize: "10px", color: fg3, marginTop: "2px", letterSpacing: "0.02em" }}>
+                <div style={{ fontFamily: SF_TEXT, fontSize: "10px", color: fg3, marginTop: "2px", letterSpacing: "-0.08px" }}>
                   {s.label}
                 </div>
               </div>
@@ -1548,9 +1790,29 @@ export default function Home() {
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+            <FieldLabel color={fg3}>{tx("home.capabilityRadar")}</FieldLabel>
+            <CapabilityRadar
+              domainScores={selectedPoint.domainScores}
+              fg={fg}
+              fg3={fg3}
+              accent={accent}
+              t={tx}
+              size={200}
+            />
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
             <FieldLabel color={fg3}>{tx("home.domainScores")}</FieldLabel>
             {selectedPoint.domainScores.map((ds) => (
-              <DomainScoreBar key={ds.domain} ds={ds} fg={fg} fg2={fg2} fg3={fg3} divider={divider} />
+              <DomainScoreBar
+                key={ds.domain}
+                ds={ds}
+                fg={fg}
+                fg2={fg2}
+                fg3={fg3}
+                divider={divider}
+                label={tx(domainI18nKey(ds.domain)) === tx("home.domain.unknown") ? ds.domain : tx(domainI18nKey(ds.domain))}
+              />
             ))}
           </div>
 
@@ -1569,7 +1831,6 @@ export default function Home() {
         </>
       )}
 
-      { }
       {compareList.length > 0 && (
         <div style={{ borderTop: `1px solid ${divider}`, paddingTop: "16px" }}>
           <FieldLabel color={fg3}>{tx("home.compareList", { n: compareList.length })}</FieldLabel>
@@ -1638,67 +1899,50 @@ export default function Home() {
 
   const canvasPanel = (
     <div style={{ display: "flex", flexDirection: "column", width: "100%", height: "100%", minHeight: "420px" }}>
-      { }
       {graphData.vendors.length > 0 && (
         <div
           className="flex flex-wrap items-center"
           style={{
-            gap: "6px 14px",
-            padding: "2px 4px 10px",
+            gap: "8px",
+            padding: "2px 2px 12px",
             borderBottom: `1px solid ${divider}`,
-            marginBottom: "8px",
+            marginBottom: "10px",
             flexShrink: 0,
           }}
         >
           {[...graphData.vendors].sort().map((v) => (
-            <span key={v} className="inline-flex items-center gap-1.5">
-              <span
-                style={{
-                  display: "inline-block",
-                  width: "8px",
-                  height: "8px",
-                  borderRadius: "50%",
-                  background: vendorColor(v, graphData.vendors),
-                }}
-              />
-              <span style={{ fontFamily: SF_TEXT, fontSize: "11px", color: fg2, letterSpacing: "-0.1px" }}>{v}</span>
+            <span key={v} className="workspace-legend-chip">
+              <VendorLegendDot vendor={v} size={16} />
+              {v}
             </span>
           ))}
           {graphData.frontier.length >= 2 && (
-            <span className="inline-flex items-center gap-1.5">
+            <span className="workspace-legend-chip">
               <svg width="16" height="8" style={{ display: "inline-block" }}>
-                <line x1="0" y1="4" x2="16" y2="4" stroke={PARETO_COLOR} strokeOpacity={PARETO_STROKE_OPACITY} strokeWidth="1.5" strokeDasharray="4 3" />
+                <line x1="0" y1="4" x2="16" y2="4" stroke={pareto} strokeOpacity={PARETO_STROKE_OPACITY} strokeWidth="1.5" strokeDasharray="4 3" />
               </svg>
-              <span style={{ fontFamily: SF_TEXT, fontSize: "11px", color: fg2, letterSpacing: "-0.1px" }}>{tx("home.paretoFront")}</span>
+              {tx("home.paretoFront")}
             </span>
           )}
         </div>
       )}
       <div ref={observeCanvas} style={{ position: "relative", width: "100%", flex: 1, minHeight: 0 }}>
       {graphData.points.length === 0 && !graphLoading ? (
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: "8px",
-            padding: "48px 24px",
-            fontFamily: SF_TEXT,
-            fontSize: "15px",
-            color: fg3,
-            letterSpacing: "-0.15px",
-            lineHeight: 1.45,
-            textAlign: "center",
-          }}
+        <EmptyState
+          style={{ position: "absolute", inset: 0 }}
+          icon={
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="6" cy="16" r="2.2" />
+              <circle cx="12" cy="8" r="2.2" />
+              <circle cx="18" cy="12" r="2.2" />
+              <path d="M8 15l3.2-5.5M14 9.5l3.2 2" />
+            </svg>
+          }
         >
           {tx("home.emptyEvalData")}
-        </div>
+        </EmptyState>
       ) : (
         <svg width={geom.W} height={geom.H} style={{ display: "block" }}>
-          { }
           {geom.yTicks.map((v) => (
             <line
               key={`gy-${v}`}
@@ -1707,7 +1951,7 @@ export default function Home() {
               y1={geom.toY(v)}
               y2={geom.toY(v)}
               stroke={fg}
-              strokeOpacity={0.06}
+              strokeOpacity={isDark ? 0.08 : 0.055}
               strokeWidth={1}
             />
           ))}
@@ -1719,16 +1963,14 @@ export default function Home() {
               y1={geom.MT}
               y2={geom.H - geom.MB}
               stroke={fg}
-              strokeOpacity={0.06}
+              strokeOpacity={isDark ? 0.08 : 0.055}
               strokeWidth={1}
             />
           ))}
 
-          { }
-          <line x1={geom.ML} x2={geom.W - geom.MR} y1={geom.H - geom.MB} y2={geom.H - geom.MB} stroke={fg} strokeOpacity={0.25} strokeWidth={1} />
-          <line x1={geom.ML} x2={geom.ML} y1={geom.MT} y2={geom.H - geom.MB} stroke={fg} strokeOpacity={0.25} strokeWidth={1} />
+          <line x1={geom.ML} x2={geom.W - geom.MR} y1={geom.H - geom.MB} y2={geom.H - geom.MB} stroke={fg} strokeOpacity={isDark ? 0.28 : 0.22} strokeWidth={1} />
+          <line x1={geom.ML} x2={geom.ML} y1={geom.MT} y2={geom.H - geom.MB} stroke={fg} strokeOpacity={isDark ? 0.28 : 0.22} strokeWidth={1} />
 
-          { }
           {geom.xTicks.map((e) => {
             const v = Math.pow(10, e);
             const x = geom.toX(v);
@@ -1759,12 +2001,11 @@ export default function Home() {
             </text>
           ))}
 
-          { }
           <text
             x={geom.ML + geom.plotW / 2}
             y={geom.H - 8}
             textAnchor="middle"
-            style={{ fontFamily: SF_TEXT, fontSize: "11px", fill: fg3, letterSpacing: "0.02em" }}
+            style={{ fontFamily: SF_TEXT, fontSize: "11px", fill: fg3, letterSpacing: "-0.08px" }}
           >
             {tx("home.axisCostLog")}
           </text>
@@ -1776,7 +2017,6 @@ export default function Home() {
             style={{ fontFamily: SF_TEXT, fontSize: "11px", fill: fg3, letterSpacing: "0.02em" }}
           >{tx("home.compositeScore")}</text>
 
-          { }
           {geom.seriesLines.map((line, i) => (
             <polyline
               key={`series-${i}`}
@@ -1788,7 +2028,6 @@ export default function Home() {
             />
           ))}
 
-          { }
           {geom.frontierPts.length >= 2 && (() => {
             const pts = geom.frontierPts;
             const bottom = geom.H - geom.MB;
@@ -1799,19 +2038,18 @@ export default function Home() {
             const last = pts[pts.length - 1];
             return (
               <>
-                { }
                 <motion.path
                   d={area}
-                  fill={PARETO_COLOR}
+                  fill={pareto}
                   initial={{ opacity: 0 }}
-                  animate={{ opacity: 0.045 }}
+                  animate={{ opacity: isDark ? 0.08 : 0.05 }}
                   transition={{ duration: 0.8, delay: 0.5, ease }}
                   style={{ pointerEvents: "none" }}
                 />
                 <motion.path
                   d={stair}
                   fill="none"
-                  stroke={PARETO_COLOR}
+                  stroke={pareto}
                   strokeOpacity={PARETO_STROKE_OPACITY}
                   strokeWidth={1.5}
                   strokeDasharray="6 4"
@@ -1819,33 +2057,30 @@ export default function Home() {
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.8, delay: 0.3, ease }}
                 />
-                { }
                 {pts.map((p, i) => (
                   <circle
                     key={`fp-${i}`}
                     cx={p.x}
                     cy={p.y}
                     r={3}
-                    fill={PARETO_COLOR}
+                    fill={pareto}
                     fillOpacity={0.9}
                     style={{ pointerEvents: "none" }}
                   />
                 ))}
-                { }
                 <text
                   x={Math.min(last.x + 4, right)}
                   y={last.y - 10}
                   textAnchor="end"
-                  style={{ fontFamily: SF_TEXT, fontSize: "10px", fill: PARETO_COLOR, letterSpacing: "0.02em", fontWeight: 600 }}
+                  style={{ fontFamily: SF_TEXT, fontSize: "10px", fill: pareto, letterSpacing: "0.02em", fontWeight: 600 }}
                 >
                   {tx("home.paretoBest")}
                 </text>
-                { }
                 <text
                   x={right - 6}
                   y={bottom - 8}
                   textAnchor="end"
-                  style={{ fontFamily: SF_TEXT, fontSize: "10px", fill: PARETO_COLOR, opacity: 0.45, letterSpacing: "0.02em" }}
+                  style={{ fontFamily: SF_TEXT, fontSize: "10px", fill: pareto, opacity: 0.45, letterSpacing: "0.02em" }}
                 >
                   {tx("home.dominatedHint")}
                 </text>
@@ -1853,7 +2088,6 @@ export default function Home() {
             );
           })()}
 
-          { }
           {hoverPoint && (
             <g style={{ pointerEvents: "none" }}>
               <line
@@ -1895,84 +2129,70 @@ export default function Home() {
             </g>
           )}
 
-          { }
           {graphData.points.map((p, idx) => {
             const cx = geom.toX(p.costPerTask);
             const cy = geom.toY(p.compositeScore);
-            const color = vendorColor(p.vendor, graphData.vendors);
             const isHovered = hoverPoint?.point.modelId === p.modelId;
             const isSelected = selectedPoint?.modelId === p.modelId;
-            const r = isHovered ? 12 : 9;
+            const r = isHovered ? 20 : isSelected ? 18 : 16;
             return (
-              <g key={p.modelId}>
-                { }
-                {(isHovered || isSelected) && (
-                  <circle
-                    cx={cx}
-                    cy={cy}
-                    r={r + 9}
-                    fill={color}
-                    fillOpacity={isHovered ? 0.22 : 0.14}
-                    style={{ pointerEvents: "none" }}
-                  />
-                )}
-                <motion.circle
-                  cx={cx}
-                  cy={cy}
-                  r={r}
-                  fill={color}
-                  fillOpacity={BUBBLE_FILL_OPACITY}
-                  stroke={isSelected ? accent : p.onFrontier ? PARETO_COLOR : "none"}
-                  strokeWidth={isSelected || p.onFrontier ? 2 : 0}
-                  initial={{ scale: 0, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ duration: 0.4, delay: 0.15 + idx * 0.035, ease }}
-                  style={{
-                    cursor: "pointer",
-                    transformOrigin: `${cx}px ${cy}px`,
-                    transition: "r 0.2s cubic-bezier(0.25,0.4,0.25,1)",
-                  }}
-                  onMouseEnter={() => setHoverPoint({ point: p, cx, cy })}
-                  onMouseLeave={() => setHoverPoint(null)}
-                  onClick={() => setSelectedPoint(p)}
-                />
-              </g>
+              <GraphVendorMark
+                key={p.modelId}
+                id={p.modelId}
+                vendor={p.vendor}
+                cx={cx}
+                cy={cy}
+                r={r}
+                selected={isSelected}
+                hovered={isHovered}
+                onFrontier={p.onFrontier}
+                accent={accent}
+                pareto={pareto}
+                ring={bubbleRing}
+                index={idx}
+                ease={ease}
+                onEnter={() => setHoverPoint({ point: p, cx, cy })}
+                onLeave={() => setHoverPoint(null)}
+                onClick={() => setSelectedPoint(p)}
+              />
             );
           })}
         </svg>
       )}
 
-      { }
       {hoverPoint && (
-        <div
+        <motion.div
+          className="graph-tooltip"
+          initial={{ opacity: 0, y: 4, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.18, ease }}
           style={{
             position: "absolute",
             left: Math.min(hoverPoint.cx + 14, geom.W - 180),
             top: Math.max(hoverPoint.cy - 10, 8),
-            background: card,
-            border: `1px solid ${divider}`,
+            background: isDark ? "rgba(28,28,30,0.92)" : "rgba(255,255,255,0.92)",
             borderRadius: "12px",
-            boxShadow: cardShadow,
-            padding: "10px 14px",
+            boxShadow: shadow,
+            padding: "12px 14px",
             pointerEvents: "none",
             zIndex: 10,
-            minWidth: "160px",
+            minWidth: "168px",
           }}
         >
-          <div style={{ fontFamily: SF_DISPLAY, fontSize: "13px", fontWeight: 600, color: fg, letterSpacing: "-0.2px", marginBottom: "4px" }}>
+          <div style={{ fontFamily: SF_DISPLAY, fontSize: "14px", fontWeight: 600, color: fg, letterSpacing: "-0.22px", marginBottom: "2px", lineHeight: 1.25 }}>
             {hoverPoint.point.name}
           </div>
-          <div style={{ fontFamily: SF_TEXT, fontSize: "11px", color: fg3, marginBottom: "6px" }}>
+          <div style={{ fontFamily: SF_TEXT, fontSize: "12px", color: fg3, marginBottom: "8px", letterSpacing: "-0.12px" }}>
             {hoverPoint.point.vendor}
           </div>
           {hoverPoint.point.onFrontier && (
-            <div style={{ fontFamily: SF_TEXT, fontSize: "10px", color: PARETO_COLOR, fontWeight: 600, letterSpacing: "0.02em", marginBottom: "6px" }}>
+            <div style={{ fontFamily: SF_TEXT, fontSize: "11px", color: pareto, fontWeight: 600, letterSpacing: "-0.08px", marginBottom: "8px" }}>
               {tx("home.paretoLegend")}
             </div>
           )}
-          <div style={{ display: "grid", gridTemplateColumns: "auto auto", gap: "2px 10px", fontFamily: SF_MONO, fontSize: "11px", color: fg2 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "auto auto", gap: "4px 14px", fontFamily: SF_MONO, fontSize: "11px", color: fg2 }}>
             <span style={{ color: fg3 }}>{tx("home.scoreShort")}</span>
-            <span>{hoverPoint.point.compositeScore.toFixed(1)}</span>
+            <span style={{ fontWeight: 600, color: fg }}>{hoverPoint.point.compositeScore.toFixed(1)}</span>
             <span style={{ color: fg3 }}>{tx("home.costShort")}</span>
             <span>{formatCost(hoverPoint.point.costPerTask)}</span>
             <span style={{ color: fg3 }}>{tx("home.colInputPrice")}</span>
@@ -1986,7 +2206,7 @@ export default function Home() {
             <span style={{ color: fg3 }}>{tx("home.valueForMoney")}</span>
             <span>#{hoverPoint.point.valueRank}</span>
           </div>
-        </div>
+        </motion.div>
       )}
 
       </div>
@@ -1999,22 +2219,22 @@ export default function Home() {
       return (
         <Badge bg={accent} color={accentFg}>
           <span className="inline-flex items-center gap-1.5">
+            <span className="pulse-dot" aria-hidden />
             Running
-            <LoadingDots size="sm" />
           </span>
         </Badge>
       );
     }
     if (status === "Done") {
       return (
-        <Badge bg="transparent" color={fg} border={fg}>
+        <Badge bg={badgeBg} color={fg}>
           Done
         </Badge>
       );
     }
     if (status === "Failed") {
       return (
-        <Badge bg="transparent" color={ERROR_COLOR} border={ERROR_COLOR}>
+        <Badge bg={errorBg} color={ERROR_COLOR}>
           Failed
         </Badge>
       );
@@ -2042,15 +2262,19 @@ export default function Home() {
 
   const tasksPanel = (
     <div>
-      { }
-      <div className="flex items-center justify-between flex-wrap gap-3" style={{ marginBottom: "24px" }}>
-        <div className="flex items-center gap-3">
+      <div className="workspace-panel-header">
+        <div className="workspace-panel-title">{tx("home.tabTasks")}</div>
+        <div className="workspace-panel-caption">{tx("home.tasksCaption")}</div>
+      </div>
+      <div className="flex items-center justify-between flex-wrap gap-3" style={{ marginBottom: SECTION_GAP }}>
+        <div className="flex items-center gap-3 flex-wrap">
           <select
             value={taskStatusFilter}
             onChange={(e) => {
               setTaskStatusFilter(e.target.value);
               setTasksPage(1);
             }}
+            className={inputClassName}
             style={{ ...inputBaseStyle(fg, inputBg, inputBorder), width: "auto", minWidth: "130px", appearance: "none" }}
             aria-label={tx("a11y.statusFilter")}
           >
@@ -2068,32 +2292,102 @@ export default function Home() {
         <PillButton primary fg={fg} fg3={fg3} accent={accent} accentFg={accentFg} divider={divider} onClick={() => void openCreateTask()}>{tx("home.newEvalTask")}</PillButton>
       </div>
 
-      { }
+      <div className="flex flex-wrap items-center gap-2" style={{ marginBottom: SECTION_GAP }}>
+        {(
+          [
+            ["taskUid", tx("home.tasksSortById")],
+            ["name", tx("home.tasksSortByName")],
+            ["model", tx("home.tasksSortByModel")],
+          ] as const
+        ).map(([key, label]) => {
+          const active = taskSort.key === key;
+          const dirLabel = taskSort.dir === "asc" ? tx("home.tasksSortAsc") : tx("home.tasksSortDesc");
+          return (
+            <button
+              key={key}
+              type="button"
+              className="workspace-pill workspace-focusable"
+              onClick={() => toggleTaskSort(key)}
+              aria-pressed={active}
+              aria-label={`${label}${active ? ` · ${dirLabel}` : ""}`}
+              style={{
+                fontFamily: SF_TEXT,
+                fontSize: 12,
+                fontWeight: active ? 600 : 400,
+                color: active ? accentFg : fg2,
+                background: active ? accent : badgeBg,
+                border: "none",
+                borderRadius: 980,
+                padding: "5px 12px",
+                minHeight: 30,
+                cursor: "pointer",
+              }}
+            >
+              {label}
+              {active ? (taskSort.dir === "asc" ? " ↑" : " ↓") : ""}
+            </button>
+          );
+        })}
+      </div>
+
       {tasksError && (
         <div style={{ fontFamily: SF_TEXT, fontSize: "14px", color: error, marginBottom: "12px" }}>{tasksError}</div>
       )}
       {tasks.length === 0 && !tasksLoading ? (
-        <div style={{ fontFamily: SF_TEXT, fontSize: "14px", color: fg3, textAlign: "center", padding: "64px 16px", letterSpacing: "-0.15px", lineHeight: 1.45 }}>{tx("home.noTasks")}</div>
+        <EmptyState
+          icon={
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+              <path d="M9 6h11M9 12h11M9 18h11" />
+              <path d="M4.5 6.5l1 1 2-2M4.5 12.5l1 1 2-2M4.5 18.5l1 1 2-2" />
+            </svg>
+          }
+        >
+          {tx("home.noTasks")}
+        </EmptyState>
       ) : (
         <div style={{ overflowX: "auto" }}>
-          <table style={{ borderCollapse: "collapse", width: "100%", fontFamily: SF_TEXT, fontSize: "14px" }}>
+          <table className="workspace-table">
             <thead>
               <tr>
-                {[tx("home.tableTaskId"), tx("home.tableName"), tx("home.model"), tx("home.tableBackend"), tx("home.status"), tx("home.tableProgress"), tx("home.tableActions")].map((h) => (
-                  <th
-                    key={h}
-                    style={{
-                      textAlign: "left",
-                      color: fg3,
-                      fontWeight: 600,
-                      padding: "10px 14px 10px 0",
-                      borderBottom: `1px solid ${divider}`,
-                      fontSize: "12px",
-                      letterSpacing: "0.02em",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
-                    {h}
+                {(
+                  [
+                    { key: "taskUid" as const, label: tx("home.tableTaskId"), sortable: true },
+                    { key: "name" as const, label: tx("home.tableName"), sortable: true },
+                    { key: "model" as const, label: tx("home.model"), sortable: true },
+                    { key: null, label: tx("home.tableBackend"), sortable: false },
+                    { key: null, label: tx("home.status"), sortable: false },
+                    { key: null, label: tx("home.tableProgress"), sortable: false },
+                    { key: null, label: tx("home.tableActions"), sortable: false },
+                  ] as const
+                ).map((col) => (
+                  <th key={col.label}>
+                    {col.sortable && col.key ? (
+                      <button
+                        type="button"
+                        className="workspace-focusable"
+                        onClick={() => toggleTaskSort(col.key)}
+                        style={{
+                          font: "inherit",
+                          color: taskSort.key === col.key ? fg : "inherit",
+                          background: "transparent",
+                          border: "none",
+                          padding: 0,
+                          cursor: "pointer",
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 4,
+                        }}
+                      >
+                        {col.label}
+                        {taskSort.key === col.key ? (
+                          <span aria-hidden style={{ fontSize: 10, opacity: 0.8 }}>
+                            {taskSort.dir === "asc" ? "↑" : "↓"}
+                          </span>
+                        ) : null}
+                      </button>
+                    ) : (
+                      col.label
+                    )}
                   </th>
                 ))}
               </tr>
@@ -2204,11 +2498,15 @@ export default function Home() {
 
   const modelsPanel = (
     <div>
-      <div className="flex items-center justify-between flex-wrap gap-3" style={{ marginBottom: "16px" }}>
+      <div className="workspace-panel-header">
+        <div className="workspace-panel-title">{tx("home.tabModels")}</div>
+        <div className="workspace-panel-caption">{tx("home.modelsCaption")}</div>
+      </div>
+      <div className="flex items-center justify-between flex-wrap gap-3" style={{ marginBottom: SECTION_GAP }}>
         {modelsNotice ? (
           <span style={{ fontFamily: SF_TEXT, fontSize: "14px", color: fg2, letterSpacing: "-0.22px" }}>{modelsNotice}</span>
         ) : (
-          <span style={{ fontFamily: SF_TEXT, fontSize: "13px", color: fg3, letterSpacing: "-0.1px" }}>
+          <span className="workspace-panel-caption" style={{ marginTop: 0 }}>
             {tx("home.modelFilterResult", { n: modelsTotal })}
           </span>
         )}
@@ -2223,9 +2521,9 @@ export default function Home() {
         style={{
           display: "grid",
           gridTemplateColumns: isNarrow ? "1fr" : "1.2fr 1fr 1fr 1.2fr auto",
-          gap: "10px",
+          gap: SPACE[3],
           alignItems: "end",
-          marginBottom: "20px",
+          marginBottom: SECTION_GAP,
         }}
       >
         <div>
@@ -2234,6 +2532,7 @@ export default function Home() {
             value={mfName}
             onChange={(e) => setMfName(e.target.value)}
             placeholder={tx("home.modelFilterNamePlaceholder")}
+            className={inputClassName}
             style={inputBaseStyle(fg, inputBg, inputBorder)}
           />
         </div>
@@ -2243,6 +2542,7 @@ export default function Home() {
             value={mfVendor}
             onChange={(e) => setMfVendor(e.target.value)}
             placeholder={tx("home.modelFilterVendorPlaceholder")}
+            className={inputClassName}
             style={inputBaseStyle(fg, inputBg, inputBorder)}
           />
         </div>
@@ -2252,6 +2552,7 @@ export default function Home() {
             value={mfSeries}
             onChange={(e) => setMfSeries(e.target.value)}
             placeholder={tx("home.modelFilterSeriesPlaceholder")}
+            className={inputClassName}
             style={inputBaseStyle(fg, inputBg, inputBorder)}
           />
         </div>
@@ -2261,6 +2562,7 @@ export default function Home() {
             value={mfModelName}
             onChange={(e) => setMfModelName(e.target.value)}
             placeholder={tx("home.modelFilterModelNamePlaceholder")}
+            className={inputClassName}
             style={inputBaseStyle(fg, inputBg, inputBorder)}
           />
         </div>
@@ -2296,30 +2598,23 @@ export default function Home() {
         <div style={{ fontFamily: SF_TEXT, fontSize: "14px", color: error, marginBottom: "12px" }}>{modelsError}</div>
       )}
       {models.length === 0 && !modelsLoading ? (
-        <div style={{ fontFamily: SF_TEXT, fontSize: "14px", color: fg3, textAlign: "center", padding: "64px 16px", letterSpacing: "-0.15px", lineHeight: 1.45 }}>
+        <EmptyState
+          icon={
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+              <rect x="4" y="4" width="16" height="16" rx="3" />
+              <path d="M8 10h8M8 14h5" />
+            </svg>
+          }
+        >
           {modelsFilterActive ? tx("home.noModelsMatched") : tx("home.noModels")}
-        </div>
+        </EmptyState>
       ) : (
         <div style={{ overflowX: "auto" }}>
-          <table style={{ borderCollapse: "collapse", width: "100%", fontFamily: SF_TEXT, fontSize: "14px" }}>
+          <table className="workspace-table">
             <thead>
               <tr>
-                {[tx("home.tableName"), tx("home.tableVendor"), tx("home.tableSeries"), tx("home.colModelName"), tx("home.colInputPrice"), tx("home.colOutputPrice"), tx("home.colActions")].map((h) => (
-                  <th
-                    key={h}
-                    style={{
-                      textAlign: "left",
-                      color: fg3,
-                      fontWeight: 600,
-                      padding: "10px 14px 10px 0",
-                      borderBottom: `1px solid ${divider}`,
-                      fontSize: "12px",
-                      letterSpacing: "0.02em",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
-                    {h}
-                  </th>
+                {[tx("home.tableName"), tx("home.tableVendor"), tx("home.tableSeries"), tx("home.colAccess"), tx("home.colModelName"), tx("home.colInputPrice"), tx("home.colOutputPrice"), tx("home.colActions")].map((h) => (
+                  <th key={h}>{h}</th>
                 ))}
               </tr>
             </thead>
@@ -2334,6 +2629,9 @@ export default function Home() {
                   </td>
                   <td style={{ padding: "11px 14px 11px 0", borderBottom: `1px solid ${divider}`, color: fg2, whiteSpace: "nowrap" }}>
                     {m.series}
+                  </td>
+                  <td style={{ padding: "11px 14px 11px 0", borderBottom: `1px solid ${divider}`, whiteSpace: "nowrap" }}>
+                    <AccessBadge access={m.accessType || "api"} tokens={t} t={tx} />
                   </td>
                   <td style={{ padding: "11px 14px 11px 0", borderBottom: `1px solid ${divider}`, color: fg2, fontFamily: SF_MONO, fontSize: "12px", whiteSpace: "nowrap" }}>
                     {m.modelName || "—"}
@@ -2412,46 +2710,258 @@ export default function Home() {
   );
 
 
+  const filteredDatasets = useMemo(() => {
+    const q = datasetQuery.trim().toLowerCase();
+    const list = datasets.filter((d) => {
+      const tags = resolveDatasetTags({
+        name: d.name,
+        domain: d.domain,
+        domainKey: d.domainKey,
+        tags: d.tags,
+      });
+      if (!datasetMatchesTags(tags, datasetTagSel)) return false;
+      if (!q) return true;
+      return (
+        d.name.toLowerCase().includes(q) ||
+        d.description.toLowerCase().includes(q) ||
+        d.snapshot.toLowerCase().includes(q)
+      );
+    });
+    list.sort((a, b) => {
+      if (datasetSort === "samples") return b.sampleCount - a.sampleCount;
+      if (datasetSort === "domain") {
+        const byDom = a.domain.localeCompare(b.domain);
+        return byDom !== 0 ? byDom : a.name.localeCompare(b.name);
+      }
+      return a.name.localeCompare(b.name);
+    });
+    return list;
+  }, [datasets, datasetQuery, datasetTagSel, datasetSort]);
+
+  const lbVendors = useMemo(
+    () => [...new Set(graphData.points.map((p) => p.vendor).filter(Boolean))].sort(),
+    [graphData.points],
+  );
+
+  const leaderboardTagSidebar = (
+    <TagFilterSidebar
+      tokens={t}
+      title={tx("home.panelTags")}
+      groups={[
+        {
+          id: "sort",
+          title: tx("home.filterSort"),
+          showClearAll: false,
+          selected: lbSort,
+          onSelect: (id) => setLbSort((id || "score") as LeaderboardSort),
+          options: [
+            { id: "score", label: tx("home.sortByScore") },
+            { id: "value", label: tx("home.sortByValue") },
+            { id: "cost", label: tx("home.sortByCost") },
+            { id: "latency", label: tx("home.sortByLatency") },
+          ],
+        },
+        {
+          id: "vendor",
+          title: tx("home.filterVendor"),
+          clearAllLabel: tx("home.all"),
+          selected: lbVendor,
+          onSelect: setLbVendor,
+          options: lbVendors.map((v) => ({ id: v, label: v })),
+        },
+        {
+          id: "access",
+          title: tx("home.filterAccess"),
+          clearAllLabel: tx("home.all"),
+          selected: lbAccess,
+          onSelect: setLbAccess,
+          options: ACCESS_TYPES.map((a) => ({
+            id: a,
+            label: tx(accessI18nKey(a)),
+          })),
+        },
+        {
+          id: "frontier",
+          title: tx("home.filterFrontier"),
+          clearAllLabel: tx("home.all"),
+          selected: lbFrontier,
+          onSelect: setLbFrontier,
+          options: [
+            { id: "yes", label: tx("home.filterFrontierYes") },
+            { id: "no", label: tx("home.filterFrontierNo") },
+          ],
+        },
+      ]}
+    />
+  );
+
+  const datasetsTagSidebar = (
+    <TagFilterSidebar
+      tokens={t}
+      title={tx("home.panelTags")}
+      groups={DATASET_TAG_DIMS.map((dim: DatasetTagDim) => ({
+        id: dim,
+        title: tx(DATASET_TAG_DIM_I18N[dim]),
+        clearAllLabel: tx("home.all"),
+        selectedIds: datasetTagSel[dim],
+        onToggle: (id: string) =>
+          setDatasetTagSel((prev) => toggleTagInDim(prev, dim, id)),
+        onClearAll: () =>
+          setDatasetTagSel((prev) => ({ ...prev, [dim]: [] })),
+        options: DATASET_TAG_OPTIONS[dim].map((opt) => ({
+          id: opt.id,
+          label: tx(opt.i18nKey),
+        })),
+      }))}
+      footer={
+        <button
+          type="button"
+          className="workspace-pill workspace-focusable"
+          onClick={() => setDatasetTagSel(emptyDatasetTagSelection())}
+          style={{
+            fontFamily: SF_TEXT,
+            fontSize: 13,
+            fontWeight: 500,
+            color: fg,
+            background: "transparent",
+            border: `1px solid ${accent}`,
+            borderRadius: 980,
+            padding: "7px 16px",
+            minHeight: 34,
+            cursor: "pointer",
+            width: "100%",
+          }}
+        >
+          {tx("home.dsTag.reset")}
+        </button>
+      }
+    />
+  );
+
   const datasetsPanel = (
     <div>
+      <div className="workspace-panel-header">
+        <div className="workspace-panel-title">{tx("home.tabDatasets")}</div>
+        <div className="workspace-panel-caption">{tx("home.datasetsCaption")}</div>
+      </div>
+
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          gap: SPACE[3],
+          alignItems: "center",
+          marginBottom: SECTION_GAP,
+        }}
+      >
+        <input
+          className={inputClassName}
+          type="search"
+          value={datasetQuery}
+          onChange={(e) => setDatasetQuery(e.target.value)}
+          placeholder={tx("home.datasetsSearchPlaceholder")}
+          style={{ ...inputBaseStyle(fg, inputBg, inputBorder), maxWidth: 360, flex: "1 1 220px" }}
+        />
+        <span className="workspace-panel-caption" style={{ marginTop: 0 }}>
+          {tx("home.datasetsResultCount", { n: filteredDatasets.length })}
+        </span>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2" style={{ marginBottom: SECTION_GAP }}>
+        {(
+          [
+            ["name", tx("home.datasetsSortName")],
+            ["samples", tx("home.datasetsSortSamples")],
+            ["domain", tx("home.datasetsSortDomain")],
+          ] as const
+        ).map(([key, label]) => {
+          const active = datasetSort === key;
+          return (
+            <button
+              key={key}
+              type="button"
+              className="workspace-pill workspace-focusable"
+              onClick={() => setDatasetSort(key)}
+              style={{
+                fontFamily: SF_TEXT,
+                fontSize: 12,
+                fontWeight: active ? 600 : 400,
+                color: active ? accentFg : fg2,
+                background: active ? accent : badgeBg,
+                border: "none",
+                borderRadius: 980,
+                padding: "5px 12px",
+                minHeight: 30,
+                cursor: "pointer",
+              }}
+            >
+              {label}
+            </button>
+          );
+        })}
+      </div>
+
       {datasetsError && (
         <div style={{ fontFamily: SF_TEXT, fontSize: "14px", color: error, marginBottom: "12px" }}>{datasetsError}</div>
       )}
-      {datasets.length === 0 && !datasetsLoading ? (
-        <div style={{ fontFamily: SF_TEXT, fontSize: "14px", color: fg3, textAlign: "center", padding: "64px 16px", letterSpacing: "-0.15px", lineHeight: 1.45 }}>{tx("home.noDatasets")}</div>
+      {filteredDatasets.length === 0 && !datasetsLoading ? (
+        <EmptyState
+          icon={
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+              <ellipse cx="12" cy="6" rx="7" ry="2.5" />
+              <path d="M5 6v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6" />
+              <path d="M5 12v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6" />
+            </svg>
+          }
+        >
+          {tx("home.noDatasets")}
+        </EmptyState>
       ) : (
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: isNarrow ? "1fr" : "1fr 1fr",
-            gap: "16px",
+            gridTemplateColumns: isNarrow
+              ? "1fr"
+              : "repeat(auto-fill, minmax(min(100%, 320px), 1fr))",
+            gap: GRID_GAP,
+            alignItems: "stretch",
           }}
         >
-          {datasets.map((d) => (
-            <Card key={d.id} bg={card} noPadding>
-              <div style={{ padding: "24px 28px" }}>
-                <div className="flex items-center gap-2 flex-wrap" style={{ marginBottom: "6px" }}>
-                  <span style={{ fontFamily: SF_DISPLAY, fontSize: "17px", fontWeight: 600, color: fg, letterSpacing: "-0.34px" }}>
-                    {d.name}
-                  </span>
-                  <Badge bg={badgeBg} color={fg2} mono>
-                    v{d.version}
-                  </Badge>
-                  <Badge bg={badgeBg} color={fg2}>
-                    {d.domain}
-                  </Badge>
-                </div>
-                <div style={{ fontFamily: SF_MONO, fontSize: "11px", color: fg3, marginBottom: "8px" }}>
-                  {d.snapshot}
-                </div>
-                <div style={{ fontFamily: SF_TEXT, fontSize: "14px", color: fg2, letterSpacing: "-0.22px", marginBottom: "10px", lineHeight: 1.5 }}>
-                  {d.description}
-                </div>
-                <div style={{ fontFamily: SF_TEXT, fontSize: "12px", color: fg3, letterSpacing: "-0.1px" }}>
-                  {tx("home.samples", { count: formatCount(d.sampleCount) })}
-                </div>
-              </div>
-            </Card>
+          {filteredDatasets.map((d, idx) => (
+            <motion.div
+              key={d.id}
+              initial={{ opacity: 0, scale: 0.97 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.45, delay: Math.min(idx * 0.04, 0.24), ease }}
+              style={{ height: "100%", display: "flex" }}
+            >
+              <DatasetCard
+                dataset={d}
+                tokens={t}
+                t={tx}
+                onClick={() => {
+                  setDatasetDetail(d);
+                  void (async () => {
+                    try {
+                      const r = await evalGraphqlApi.recordDatasetView(d.id);
+                      const next = r.recordDatasetView;
+                      if (!next?.success) return;
+                      const viewCount = next.viewCount ?? (d.viewCount ?? 0) + 1;
+                      setDatasets((prev) =>
+                        prev.map((item) =>
+                          item.id === d.id ? { ...item, viewCount } : item,
+                        ),
+                      );
+                      setDatasetDetail((prev) =>
+                        prev && prev.id === d.id ? { ...prev, viewCount } : prev,
+                      );
+                    } catch {
+                      /* ignore view counter errors */
+                    }
+                  })();
+                }}
+              />
+            </motion.div>
           ))}
         </div>
       )}
@@ -2491,75 +3001,89 @@ export default function Home() {
     return (
     <div className="workspace-shell" style={{ background: bg }}>
       <nav
-        className="flex items-center justify-between shrink-0 z-50 sticky top-0"
+        className="nav-glass flex items-center justify-between shrink-0 z-50 sticky top-0"
         style={{
           height: "48px",
           padding: "0 24px",
-          background: navBg,
-          backdropFilter: "saturate(180%) blur(20px)",
-          WebkitBackdropFilter: "saturate(180%) blur(20px)",
-          borderBottom: `0.5px solid ${divider}`,
         }}
       >
         <div className="flex items-center gap-4" style={{ minWidth: 0 }}>
           <div className="flex items-center gap-2.5 shrink-0">
-            { }
+            {isNarrow && (
+              <button
+                type="button"
+                className={`workspace-focusable ${toggleButtonClass(isDark)}`}
+                style={{ background: "transparent", border: "none", cursor: "pointer", color: fg2 }}
+                aria-label={tx("a11y.openMenu")}
+                aria-expanded={mobileNavOpen}
+                onClick={() => setMobileNavOpen(true)}
+              >
+                <svg className={TOGGLE_ICON_BOX} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+              </button>
+            )}
             <img src="/favicon.ico" alt="logo" style={{ width: 22, height: 22 }} />
             <span style={{ fontFamily: SF_DISPLAY, fontSize: "17px", fontWeight: 600, color: fg, letterSpacing: "-0.374px", whiteSpace: "nowrap" }}>{tx("home.brand")}</span>
           </div>
 
-          <div className="flex items-center gap-1" style={{ marginLeft: "10px" }}>
-            {tabs.map((tab) => {
-              const active = activeTab === tab.key;
-              return (
-                <button
-                  key={tab.key}
-                  onClick={() => setActiveTab(tab.key)}
-                  className="transition-colors duration-200"
-                  style={{
-                    position: "relative",
-                    fontFamily: SF_TEXT,
-                    fontSize: TYPE.body.fontSize,
-                    fontWeight: active ? 600 : 400,
-                    letterSpacing: TYPE.body.letterSpacing,
-                    color: active ? fg : fg3,
-                    background: "transparent",
-                    border: "none",
-                    borderRadius: "980px",
-                    padding: "5px 12px",
-                    cursor: "pointer",
-                    minHeight: "36px",
-                    whiteSpace: "nowrap",
-                  }}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="nav-tab-pill"
-                      transition={{ type: "spring", stiffness: 500, damping: 38 }}
-                      style={{
-                        position: "absolute",
-                        inset: "3px 0",
-                        background: badgeBg,
-                        borderRadius: "980px",
-                        boxShadow: isDark ? "inset 0 1px 0 rgba(255,255,255,0.08)" : "inset 0 1px 0 rgba(255,255,255,0.7)",
-                      }}
-                    />
-                  )}
-                  <span style={{ position: "relative" }}>{tab.label}</span>
-                </button>
-              );
-            })}
-          </div>
+          {!isNarrow && (
+            <div className="flex items-center gap-1" style={{ marginLeft: "10px" }}>
+              {tabs.map((tab) => {
+                const active = activeTab === tab.key;
+                return (
+                  <button
+                    key={tab.key}
+                    onClick={() => setActiveTab(tab.key)}
+                    data-active={active}
+                    className="workspace-focusable transition-colors duration-200"
+                    style={{
+                      position: "relative",
+                      fontFamily: SF_TEXT,
+                      fontSize: TYPE.body.fontSize,
+                      fontWeight: 700,
+                      letterSpacing: TYPE.body.letterSpacing,
+                      color: active ? fg : fg2,
+                      background: "transparent",
+                      border: "none",
+                      borderRadius: "980px",
+                      padding: "5px 12px",
+                      cursor: "pointer",
+                      minHeight: "36px",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="nav-tab-pill"
+                        transition={{ type: "spring", stiffness: 500, damping: 38 }}
+                        style={{
+                          position: "absolute",
+                          inset: "3px 0",
+                          background: badgeBg,
+                          borderRadius: "980px",
+                        }}
+                      />
+                    )}
+                    <span className="relative inline-flex items-center gap-1.5">
+                      {TAB_ICONS[tab.key]}
+                      {tab.label}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         <div className="flex items-center gap-3 shrink-0">
-          {userEmail && (
+          {userEmail && !isNarrow && (
             <span
               style={{
                 fontFamily: SF_TEXT,
                 fontSize: "12px",
                 color: fg3,
-                letterSpacing: "-0.1px",
+                letterSpacing: "-0.12px",
                 maxWidth: "160px",
                 overflow: "hidden",
                 textOverflow: "ellipsis",
@@ -2575,7 +3099,7 @@ export default function Home() {
             <button
               type="button"
               onClick={() => setShowLogoutConfirm(true)}
-              className={toggleButtonClass(isDark)}
+              className={`workspace-focusable ${toggleButtonClass(isDark)}`}
               style={{
                 background: "transparent",
                 border: "none",
@@ -2595,6 +3119,63 @@ export default function Home() {
         </div>
       </nav>
 
+      <AnimatePresence>
+        {mobileNavOpen && (
+          <motion.div
+            className="nav-mobile-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2, ease }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={tx("a11y.openMenu")}
+          >
+            <div className="nav-mobile-overlay__header">
+              <div className="flex items-center gap-2.5">
+                <img src="/favicon.ico" alt="" style={{ width: 22, height: 22 }} />
+                <span style={{ fontFamily: SF_DISPLAY, fontSize: "17px", fontWeight: 600, letterSpacing: "-0.374px" }}>{tx("home.brand")}</span>
+              </div>
+              <button
+                type="button"
+                className={`workspace-focusable ${toggleButtonClass(isDark)}`}
+                style={{ background: "transparent", border: "none", cursor: "pointer", color: fg2 }}
+                aria-label={tx("a11y.closeMenu")}
+                onClick={() => setMobileNavOpen(false)}
+              >
+                <svg className={TOGGLE_ICON_BOX} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M18 6L6 18M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+            {userEmail && (
+              <div style={{ fontFamily: SF_TEXT, fontSize: "13px", color: fg3, letterSpacing: "-0.16px", marginTop: "8px" }}>
+                {userEmail}
+              </div>
+            )}
+            <div className="nav-mobile-overlay__tabs">
+              {tabs.map((tab) => (
+                <button
+                  key={tab.key}
+                  type="button"
+                  className="nav-mobile-overlay__tab workspace-focusable"
+                  data-active={activeTab === tab.key}
+                  onClick={() => {
+                    setActiveTab(tab.key);
+                    setMobileNavOpen(false);
+                  }}
+                >
+                  <span className="inline-flex items-center gap-2.5">
+                    {TAB_ICONS[tab.key]}
+                    {tab.label}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       <main className="workspace-main overflow-hidden">
         <AnimatePresence mode="wait">
           <motion.div
@@ -2605,11 +3186,180 @@ export default function Home() {
             transition={{ duration: 0.35, ease }}
             style={{ height: "100%" }}
           >
+            {activeTab === "leaderboard" && (
+              <div className="h-full overflow-y-auto">
+                <div
+                  className="workspace-page"
+                  style={{
+                    height: isNarrow ? undefined : "100%",
+                  }}
+                >
+                  {isNarrow && (
+                    <div style={{ marginBottom: SPACE[3] }}>
+                      <PillButton
+                        small
+                        fg={fg}
+                        fg3={fg3}
+                        accent={accent}
+                        accentFg={accentFg}
+                        divider={divider}
+                        onClick={() => setShowTagSidebar((v) => !v)}
+                      >
+                        {showTagSidebar ? tx("home.collapseFilter") : tx("home.expandFilter")}
+                      </PillButton>
+                    </div>
+                  )}
+                  <div
+                    style={{
+                      display: isNarrow ? "grid" : "flex",
+                      gridTemplateColumns: isNarrow ? "1fr" : undefined,
+                      gap: isNarrow ? 16 : 0,
+                      alignItems: "stretch",
+                      height: isNarrow ? undefined : "calc(100dvh - 92px)",
+                      minHeight: isNarrow ? undefined : 0,
+                    }}
+                  >
+                    {(!isNarrow || showTagSidebar) && (
+                      <div
+                        style={{
+                          width: isNarrow ? "100%" : tagSidebarWidth,
+                          flexShrink: 0,
+                          minWidth: 0,
+                          height: isNarrow ? undefined : "100%",
+                          display: "flex",
+                          flexDirection: "column",
+                        }}
+                      >
+                        <Card
+                          bg={panelBg}
+                          shadow={shadow}
+                          noPadding
+                          style={{ height: isNarrow ? undefined : "100%", minHeight: 0, flex: 1 }}
+                        >
+                          <div
+                            style={{
+                              padding: PANEL_PAD,
+                              height: isNarrow ? undefined : "100%",
+                              boxSizing: "border-box",
+                              display: "flex",
+                              flexDirection: "column",
+                            }}
+                          >
+                            {leaderboardTagSidebar}
+                          </div>
+                        </Card>
+                      </div>
+                    )}
+
+                    {!isNarrow && (
+                      <ColResizeHandle
+                        divider={divider}
+                        accent={accent}
+                        label={tx("home.resizeFilter")}
+                        onMouseDown={beginTagSidebarResize}
+                      />
+                    )}
+
+                    <div
+                      style={{
+                        flex: isNarrow ? undefined : "1 1 auto",
+                        width: isNarrow ? "100%" : undefined,
+                        minWidth: isNarrow ? 0 : 280,
+                        height: isNarrow ? undefined : "100%",
+                        display: "flex",
+                        flexDirection: "column",
+                      }}
+                    >
+                      <Card
+                        bg={panelBg}
+                        shadow={shadow}
+                        noPadding
+                        style={{
+                          height: isNarrow ? undefined : "100%",
+                          minHeight: 0,
+                          flex: 1,
+                          display: "flex",
+                          flexDirection: "column",
+                        }}
+                      >
+                        <div
+                          style={{
+                            padding: PANEL_PAD,
+                            height: isNarrow ? undefined : "100%",
+                            boxSizing: "border-box",
+                            overflow: "auto",
+                            minHeight: 0,
+                          }}
+                        >
+                          <div
+                            style={{
+                              display: "grid",
+                              gridTemplateColumns:
+                                isNarrow || !selectedPoint
+                                  ? "1fr"
+                                  : "minmax(0,1fr) minmax(260px,320px)",
+                              gap: SECTION_GAP,
+                              alignItems: "start",
+                            }}
+                          >
+                            <LeaderboardPanel
+                              points={graphData.points}
+                              tokens={t}
+                              t={tx}
+                              loading={graphLoading}
+                              showInlineFilters={false}
+                              sort={lbSort}
+                              onSortChange={setLbSort}
+                              vendorFilter={lbVendor}
+                              onVendorFilterChange={setLbVendor}
+                              accessFilter={lbAccess}
+                              onAccessFilterChange={setLbAccess}
+                              frontierFilter={lbFrontier}
+                              onFrontierFilterChange={setLbFrontier}
+                              query={lbQuery}
+                              onQueryChange={setLbQuery}
+                              todayBestName={graphData.todayBestName}
+                              selectedModelId={selectedPoint?.modelId}
+                              onSelect={(p) => setSelectedPoint(p)}
+                              compareIds={compareList.map((p) => p.modelId)}
+                              onToggleCompare={toggleCompare}
+                            />
+                            {selectedPoint && (
+                              <div
+                                style={{
+                                  borderLeft: isNarrow ? "none" : `1px solid ${divider}`,
+                                  paddingLeft: isNarrow ? 0 : 20,
+                                }}
+                              >
+                                {detailPanel}
+                              </div>
+                            )}
+                          </div>
+                          {graphError && (
+                            <div
+                              style={{
+                                fontFamily: SF_TEXT,
+                                fontSize: 13,
+                                color: error,
+                                marginTop: 12,
+                              }}
+                            >
+                              {graphError}
+                            </div>
+                          )}
+                        </div>
+                      </Card>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
             {activeTab === "graph" && (
               <div className="h-full overflow-y-auto">
-                <div style={{ padding: isNarrow ? "16px" : "20px 20px 24px", height: isNarrow ? undefined : "100%", boxSizing: "border-box" }}>
+                <div className="workspace-page" style={{ height: isNarrow ? undefined : "100%" }}>
                   {isNarrow && (
-                    <div style={{ marginBottom: "12px" }}>
+                    <div style={{ marginBottom: SPACE[3] }}>
                       <PillButton small fg={fg} fg3={fg3} accent={accent} accentFg={accentFg} divider={divider} onClick={() => setShowFilterPanel((v) => !v)}>
                         {showFilterPanel ? tx("home.collapseFilter") : tx("home.expandFilter")}
                       </PillButton>
@@ -2619,7 +3369,7 @@ export default function Home() {
                     style={{
                       display: isNarrow ? "grid" : "flex",
                       gridTemplateColumns: isNarrow ? "1fr" : undefined,
-                      gap: isNarrow ? "16px" : 0,
+                      gap: isNarrow ? GRID_GAP : 0,
                       alignItems: "stretch",
                       height: isNarrow ? undefined : "calc(100dvh - 92px)",
                       minHeight: isNarrow ? undefined : 0,
@@ -2636,7 +3386,7 @@ export default function Home() {
                           flexDirection: "column",
                         }}
                       >
-                        <Card bg={card} noPadding style={{ height: isNarrow ? undefined : "100%", minHeight: 0, flex: 1 }}>
+                        <Card bg={panelBg} shadow={shadow} noPadding style={{ height: isNarrow ? undefined : "100%", minHeight: 0, flex: 1 }}>
                           <div style={{ padding: PANEL_PAD, height: isNarrow ? undefined : "100%", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>{filterPanel}</div>
                         </Card>
                       </div>
@@ -2645,6 +3395,7 @@ export default function Home() {
                     {!isNarrow && (
                       <ColResizeHandle
                         divider={divider}
+                        accent={accent}
                         label={tx("home.resizeFilter")}
                         onMouseDown={beginGraphResize("left")}
                       />
@@ -2660,7 +3411,7 @@ export default function Home() {
                         flexDirection: "column",
                       }}
                     >
-                      <Card bg={card} noPadding style={{ height: isNarrow ? undefined : "100%", minHeight: isNarrow ? "440px" : 0, flex: 1 }}>
+                      <Card bg={panelBg} shadow={shadow} noPadding style={{ height: isNarrow ? undefined : "100%", minHeight: isNarrow ? "440px" : 0, flex: 1 }}>
                         <div style={{ padding: "12px", height: isNarrow ? undefined : "100%", boxSizing: "border-box", minHeight: isNarrow ? "440px" : 0, position: "relative" }}>
                           {graphLoading && graphData.points.length === 0 ? (
                             <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%", minHeight: "400px" }}>
@@ -2679,6 +3430,7 @@ export default function Home() {
                     {!isNarrow && (
                       <ColResizeHandle
                         divider={divider}
+                        accent={accent}
                         label={tx("home.resizeDetail")}
                         onMouseDown={beginGraphResize("right")}
                       />
@@ -2694,7 +3446,7 @@ export default function Home() {
                         flexDirection: "column",
                       }}
                     >
-                      <Card bg={card} noPadding style={{ height: isNarrow ? undefined : "100%", minHeight: 0, flex: 1 }}>
+                      <Card bg={panelBg} shadow={shadow} noPadding style={{ height: isNarrow ? undefined : "100%", minHeight: 0, flex: 1 }}>
                         <div style={{ padding: PANEL_PAD, height: isNarrow ? undefined : "100%", boxSizing: "border-box", overflowY: "auto" }}>{detailPanel}</div>
                       </Card>
                     </div>
@@ -2705,9 +3457,34 @@ export default function Home() {
 
             {activeTab === "tasks" && (
               <div className="h-full overflow-y-auto">
-                <div className="workspace-column">
-                  <Card bg={card} noPadding>
-                    <div style={{ padding: PANEL_PAD }}>{tasksPanel}</div>
+                <div
+                  className="workspace-page"
+                  style={{
+                    height: isNarrow ? undefined : "100%",
+                  }}
+                >
+                  <Card
+                    bg={panelBg}
+                    shadow={shadow}
+                    noPadding
+                    style={{
+                      height: isNarrow ? undefined : "100%",
+                      minHeight: 0,
+                      display: "flex",
+                      flexDirection: "column",
+                    }}
+                  >
+                    <div
+                      style={{
+                        padding: PANEL_PAD,
+                        height: isNarrow ? undefined : "100%",
+                        boxSizing: "border-box",
+                        overflow: "auto",
+                        minHeight: 0,
+                      }}
+                    >
+                      {tasksPanel}
+                    </div>
                   </Card>
                 </div>
               </div>
@@ -2715,9 +3492,34 @@ export default function Home() {
 
             {activeTab === "models" && (
               <div className="h-full overflow-y-auto">
-                <div className="workspace-column">
-                  <Card bg={card} noPadding>
-                    <div style={{ padding: PANEL_PAD }}>{modelsPanel}</div>
+                <div
+                  className="workspace-page"
+                  style={{
+                    height: isNarrow ? undefined : "100%",
+                  }}
+                >
+                  <Card
+                    bg={panelBg}
+                    shadow={shadow}
+                    noPadding
+                    style={{
+                      height: isNarrow ? undefined : "100%",
+                      minHeight: 0,
+                      display: "flex",
+                      flexDirection: "column",
+                    }}
+                  >
+                    <div
+                      style={{
+                        padding: PANEL_PAD,
+                        height: isNarrow ? undefined : "100%",
+                        boxSizing: "border-box",
+                        overflow: "auto",
+                        minHeight: 0,
+                      }}
+                    >
+                      {modelsPanel}
+                    </div>
                   </Card>
                 </div>
               </div>
@@ -2725,14 +3527,97 @@ export default function Home() {
 
             {activeTab === "datasets" && (
               <div className="h-full overflow-y-auto">
-                <div className="workspace-column">{datasetsPanel}</div>
+                <div
+                  className="workspace-page"
+                  style={{
+                    height: isNarrow ? undefined : "100%",
+                  }}
+                >
+                  {isNarrow && (
+                    <div style={{ marginBottom: SPACE[3] }}>
+                      <PillButton
+                        small
+                        fg={fg}
+                        fg3={fg3}
+                        accent={accent}
+                        accentFg={accentFg}
+                        divider={divider}
+                        onClick={() => setShowTagSidebar((v) => !v)}
+                      >
+                        {showTagSidebar ? tx("home.collapseFilter") : tx("home.expandFilter")}
+                      </PillButton>
+                    </div>
+                  )}
+                  <div
+                    style={{
+                      display: isNarrow ? "grid" : "flex",
+                      gridTemplateColumns: isNarrow ? "1fr" : undefined,
+                      gap: isNarrow ? GRID_GAP : 0,
+                      alignItems: "stretch",
+                      height: isNarrow ? undefined : "calc(100dvh - 92px)",
+                      minHeight: isNarrow ? undefined : 0,
+                    }}
+                  >
+                    {(!isNarrow || showTagSidebar) && (
+                      <div
+                        style={{
+                          width: isNarrow ? "100%" : tagSidebarWidth,
+                          flexShrink: 0,
+                          minWidth: 0,
+                          height: isNarrow ? undefined : "100%",
+                          display: "flex",
+                          flexDirection: "column",
+                        }}
+                      >
+                        <Card
+                          bg={panelBg}
+                          shadow={shadow}
+                          noPadding
+                          style={{ height: isNarrow ? undefined : "100%", minHeight: 0, flex: 1 }}
+                        >
+                          <div
+                            style={{
+                              padding: PANEL_PAD,
+                              height: isNarrow ? undefined : "100%",
+                              boxSizing: "border-box",
+                              display: "flex",
+                              flexDirection: "column",
+                            }}
+                          >
+                            {datasetsTagSidebar}
+                          </div>
+                        </Card>
+                      </div>
+                    )}
+
+                    {!isNarrow && (
+                      <ColResizeHandle
+                        divider={divider}
+                        accent={accent}
+                        label={tx("home.resizeFilter")}
+                        onMouseDown={beginTagSidebarResize}
+                      />
+                    )}
+
+                    <div
+                      style={{
+                        flex: isNarrow ? undefined : "1 1 auto",
+                        width: isNarrow ? "100%" : undefined,
+                        minWidth: isNarrow ? 0 : 280,
+                        height: isNarrow ? undefined : "100%",
+                        overflow: isNarrow ? undefined : "auto",
+                      }}
+                    >
+                      {datasetsPanel}
+                    </div>
+                  </div>
+                </div>
               </div>
             )}
           </motion.div>
         </AnimatePresence>
       </main>
 
-      { }
       <Modal state={{ isOpen: showLogoutConfirm, setOpen: setShowLogoutConfirm, open: () => setShowLogoutConfirm(true), close: () => setShowLogoutConfirm(false), toggle: () => setShowLogoutConfirm((prev) => !prev) }}>
         <Modal.Backdrop variant="blur">
           <Modal.Container placement="center" size="sm" className="flex items-center justify-center">
@@ -2740,8 +3625,7 @@ export default function Home() {
               style={{
                 background: card,
                 borderRadius: "12px",
-                boxShadow: "none",
-                border: `1px solid ${divider}`,
+                boxShadow: shadow,
                 padding: "16px 20px 18px",
               }}
             >
@@ -2760,7 +3644,7 @@ export default function Home() {
               <Modal.Body>
                 <p style={{ fontFamily: SF_TEXT, fontSize: "14px", color: fg2, letterSpacing: "-0.15px", margin: 0 }}>{tx("home.logoutConfirmBody")}</p>
               </Modal.Body>
-              <Modal.Footer style={{ display: "flex", gap: "10px", justifyContent: "flex-end" }}>
+              <Modal.Footer style={{ display: "flex", gap: "10px", justifyContent: "flex-end", marginTop: "16px", paddingTop: "14px", borderTop: `1px solid ${divider}` }}>
                 <PillButton fg={fg} fg3={fg3} accent={accent} accentFg={accentFg} divider={divider} onClick={() => setShowLogoutConfirm(false)}>{tx("home.cancel")}</PillButton>
                 <PillButton primary fg={fg} fg3={fg3} accent={accent} accentFg={accentFg} divider={divider} onClick={() => void handleLogout()}>{tx("home.logout")}</PillButton>
               </Modal.Footer>
@@ -2769,7 +3653,6 @@ export default function Home() {
         </Modal.Backdrop>
       </Modal>
 
-      { }
       <Modal state={{ isOpen: showCreateTask, setOpen: setShowCreateTask, open: () => setShowCreateTask(true), close: () => setShowCreateTask(false), toggle: () => setShowCreateTask((prev) => !prev) }}>
         <Modal.Backdrop variant="blur">
           <Modal.Container placement="center" size="md" scroll="inside" className="flex items-center justify-center">
@@ -2777,8 +3660,7 @@ export default function Home() {
               style={{
                 background: card,
                 borderRadius: "12px",
-                boxShadow: "none",
-                border: `1px solid ${divider}`,
+                boxShadow: shadow,
                 padding: "16px 20px 18px",
               }}
             >
@@ -2808,7 +3690,8 @@ export default function Home() {
                         value={ctName}
                         onChange={(e) => setCtName(e.target.value)}
                         placeholder={tx("home.taskNamePlaceholder")}
-                        style={inputBaseStyle(fg, inputBg, inputBorder)}
+                        className={inputClassName}
+            style={inputBaseStyle(fg, inputBg, inputBorder)}
                       />
                     </div>
 
@@ -2820,7 +3703,8 @@ export default function Home() {
                           const v = e.target.value;
                           setCtModelId(v === "" ? "" : Number(v));
                         }}
-                        style={{ ...inputBaseStyle(fg, inputBg, inputBorder), appearance: "none" }}
+                        className={inputClassName}
+            style={{ ...inputBaseStyle(fg, inputBg, inputBorder), appearance: "none" }}
                       >
                         {modelVendorGroups.map(([vendor, ms]) => (
                           <optgroup key={vendor} label={vendor}>
@@ -2925,7 +3809,8 @@ export default function Home() {
                         <select
                           value={ctBackend}
                           onChange={(e) => setCtBackend(e.target.value)}
-                          style={{ ...inputBaseStyle(fg, inputBg, inputBorder), appearance: "none" }}
+                          className={inputClassName}
+            style={{ ...inputBaseStyle(fg, inputBg, inputBorder), appearance: "none" }}
                         >
                           {BACKENDS.map((b) => (
                             <option key={b} value={b}>
@@ -2943,7 +3828,8 @@ export default function Home() {
                           min={0}
                           max={2}
                           step={0.1}
-                          style={inputBaseStyle(fg, inputBg, inputBorder)}
+                          className={inputClassName}
+            style={inputBaseStyle(fg, inputBg, inputBorder)}
                         />
                       </div>
                     </div>
@@ -2956,7 +3842,8 @@ export default function Home() {
                         onChange={(e) => setCtMaxTokens(e.target.value)}
                         min={1}
                         step={1}
-                        style={inputBaseStyle(fg, inputBg, inputBorder)}
+                        className={inputClassName}
+            style={inputBaseStyle(fg, inputBg, inputBorder)}
                       />
                     </div>
 
@@ -2978,7 +3865,7 @@ export default function Home() {
                   </div>
                 )}
               </Modal.Body>
-              <Modal.Footer style={{ marginTop: "20px", display: "flex", gap: "10px", justifyContent: "flex-end" }}>
+              <Modal.Footer style={{ marginTop: "16px", paddingTop: "14px", borderTop: `1px solid ${divider}`, display: "flex", gap: "10px", justifyContent: "flex-end" }}>
                 <PillButton fg={fg} fg3={fg3} accent={accent} accentFg={accentFg} divider={divider} onClick={() => setShowCreateTask(false)}>{tx("home.cancel")}</PillButton>
                 <PillButton primary fg={fg} fg3={fg3} accent={accent} accentFg={accentFg} divider={divider} onClick={() => void submitCreateTask()} disabled={ctSubmitting || ctLoadingData}>
                   {ctSubmitting ? tx("home.creating") : tx("home.createTask")}
@@ -2989,7 +3876,6 @@ export default function Home() {
         </Modal.Backdrop>
       </Modal>
 
-      { }
       <Modal state={{ isOpen: reportTaskUid !== null, setOpen: (open: boolean) => { if (!open) setReportTaskUid(null); }, open: () => {}, close: () => setReportTaskUid(null), toggle: () => setReportTaskUid((prev) => (prev ? null : prev)) }}>
         <Modal.Backdrop variant="blur">
           <Modal.Container placement="center" size="lg" scroll="inside" className="flex items-center justify-center">
@@ -2998,8 +3884,7 @@ export default function Home() {
               style={{
                 background: card,
                 borderRadius: "12px",
-                boxShadow: "none",
-                border: `1px solid ${divider}`,
+                boxShadow: shadow,
                 padding: "16px 20px 18px",
                 width: "min(960px, 94vw)",
                 maxWidth: "min(960px, 94vw)",
@@ -3053,10 +3938,9 @@ export default function Home() {
                       ].map((s) => (
                         <div
                           key={s.label}
+                          className="workspace-nested-tile"
                           style={{
-                            background: inputBg,
-                            border: `1px solid ${divider}`,
-                            borderRadius: "10px",
+                            background: nestBg,
                             padding: "8px 10px",
                           }}
                         >
@@ -3069,9 +3953,29 @@ export default function Home() {
                     </div>
 
                     <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                      <div>
+                        <FieldLabel color={fg3}>{tx("home.capabilityRadar")}</FieldLabel>
+                        <CapabilityRadar
+                          domainScores={report.domainScores}
+                          fg={fg}
+                          fg3={fg3}
+                          accent={accent}
+                          t={tx}
+                          size={200}
+                        />
+                      </div>
+
                       <FieldLabel color={fg3}>{tx("home.domainScores")}</FieldLabel>
                       {report.domainScores.map((ds) => (
-                        <DomainScoreBar key={ds.domain} ds={ds} fg={fg} fg2={fg2} fg3={fg3} divider={divider} />
+                        <DomainScoreBar
+                          key={ds.domain}
+                          ds={ds}
+                          fg={fg}
+                          fg2={fg2}
+                          fg3={fg3}
+                          divider={divider}
+                          label={tx(domainI18nKey(ds.domain)) === tx("home.domain.unknown") ? ds.domain : tx(domainI18nKey(ds.domain))}
+                        />
                       ))}
                     </div>
 
@@ -3121,7 +4025,7 @@ export default function Home() {
                   </div>
                 ) : null}
               </Modal.Body>
-              <Modal.Footer style={{ marginTop: "20px", display: "flex", justifyContent: "flex-end" }}>
+              <Modal.Footer style={{ marginTop: "16px", paddingTop: "14px", borderTop: `1px solid ${divider}`, display: "flex", justifyContent: "flex-end" }}>
                 <PillButton fg={fg} fg3={fg3} accent={accent} accentFg={accentFg} divider={divider} onClick={() => setReportTaskUid(null)}>{tx("common.close")}</PillButton>
               </Modal.Footer>
             </Modal.Dialog>
@@ -3129,7 +4033,6 @@ export default function Home() {
         </Modal.Backdrop>
       </Modal>
 
-      { }
       <Modal state={{ isOpen: showCompare, setOpen: setShowCompare, open: () => setShowCompare(true), close: () => setShowCompare(false), toggle: () => setShowCompare((prev) => !prev) }}>
         <Modal.Backdrop variant="blur">
           <Modal.Container placement="center" size="lg" scroll="inside" className="flex items-center justify-center">
@@ -3137,8 +4040,7 @@ export default function Home() {
               style={{
                 background: card,
                 borderRadius: "12px",
-                boxShadow: "none",
-                border: `1px solid ${divider}`,
+                boxShadow: shadow,
                 padding: "16px 20px 18px",
               }}
             >
@@ -3157,7 +4059,6 @@ export default function Home() {
                 </Modal.Heading>
               </Modal.Header>
               <Modal.Body style={{ padding: 0 }}>
-                { }
                 <div className="flex flex-wrap gap-1.5" style={{ marginBottom: "16px" }}>
                   {compareList.map((p) => (
                     <span
@@ -3200,6 +4101,41 @@ export default function Home() {
                 </div>
                 {compareNotice && (
                   <div style={{ fontFamily: SF_TEXT, fontSize: "12px", color: error, marginBottom: "12px" }}>{compareNotice}</div>
+                )}
+
+                {compareList.length >= 2 && (
+                  <div style={{ marginBottom: 16 }}>
+                    <FieldLabel color={fg3}>{tx("home.capabilityRadar")}</FieldLabel>
+                    <div
+                      className="flex flex-wrap"
+                      style={{ gap: 12, justifyContent: "center", marginTop: 8 }}
+                    >
+                      {compareList.map((p) => (
+                        <div key={`radar-${p.modelId}`} style={{ textAlign: "center", minWidth: 160 }}>
+                          <CapabilityRadar
+                            domainScores={p.domainScores}
+                            fg={fg}
+                            fg3={fg3}
+                            accent={accent}
+                            t={tx}
+                            size={168}
+                          />
+                          <div
+                            style={{
+                              fontFamily: SF_TEXT,
+                              fontSize: 12,
+                              fontWeight: 600,
+                              color: fg,
+                              marginTop: 4,
+                              letterSpacing: "-0.12px",
+                            }}
+                          >
+                            {p.name}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 )}
 
                 {compareList.length >= 2 ? (
@@ -3290,7 +4226,7 @@ export default function Home() {
                   <div style={{ fontFamily: SF_TEXT, fontSize: "14px", color: fg3, textAlign: "center", padding: "32px 0", letterSpacing: "-0.15px" }}>{tx("home.compareNeedTwo")}</div>
                 )}
               </Modal.Body>
-              <Modal.Footer style={{ marginTop: "20px", display: "flex", justifyContent: "flex-end" }}>
+              <Modal.Footer style={{ marginTop: "16px", paddingTop: "14px", borderTop: `1px solid ${divider}`, display: "flex", justifyContent: "flex-end" }}>
                 <PillButton fg={fg} fg3={fg3} accent={accent} accentFg={accentFg} divider={divider} onClick={() => setShowCompare(false)}>{tx("common.close")}</PillButton>
               </Modal.Footer>
             </Modal.Dialog>
@@ -3298,7 +4234,6 @@ export default function Home() {
         </Modal.Backdrop>
       </Modal>
 
-      { }
       <Modal state={{ isOpen: showRegisterModel, setOpen: (open: boolean) => { if (open) setShowRegisterModel(true); else closeModelForm(); }, open: () => setShowRegisterModel(true), close: closeModelForm, toggle: () => { if (showRegisterModel) closeModelForm(); else setShowRegisterModel(true); } }}>
         <Modal.Backdrop variant="blur">
           <Modal.Container placement="center" size="lg" scroll="inside" className="flex items-center justify-center">
@@ -3306,8 +4241,7 @@ export default function Home() {
               style={{
                 background: card,
                 borderRadius: "12px",
-                boxShadow: "none",
-                border: `1px solid ${divider}`,
+                boxShadow: shadow,
                 padding: "16px 20px 18px",
                 width: "min(640px, 94vw)",
               }}
@@ -3334,7 +4268,8 @@ export default function Home() {
                         value={rmName}
                         onChange={(e) => setRmName(e.target.value)}
                         placeholder="如 Qwen3-8B"
-                        style={inputBaseStyle(fg, inputBg, inputBorder)}
+                        className={inputClassName}
+            style={inputBaseStyle(fg, inputBg, inputBorder)}
                       />
                     </div>
                     <div>
@@ -3344,7 +4279,8 @@ export default function Home() {
                         value={rmVendor}
                         onChange={(e) => setRmVendor(e.target.value)}
                         placeholder="如 Alibaba"
-                        style={inputBaseStyle(fg, inputBg, inputBorder)}
+                        className={inputClassName}
+            style={inputBaseStyle(fg, inputBg, inputBorder)}
                       />
                     </div>
                   </div>
@@ -3356,7 +4292,8 @@ export default function Home() {
                       value={rmSeries}
                       onChange={(e) => setRmSeries(e.target.value)}
                       placeholder="如 Qwen3"
-                      style={inputBaseStyle(fg, inputBg, inputBorder)}
+                      className={inputClassName}
+            style={inputBaseStyle(fg, inputBg, inputBorder)}
                     />
                   </div>
 
@@ -3367,7 +4304,8 @@ export default function Home() {
                       value={rmBaseUrl}
                       onChange={(e) => setRmBaseUrl(e.target.value)}
                       placeholder="https://api.chinarouter.net/v1"
-                      style={inputBaseStyle(fg, inputBg, inputBorder)}
+                      className={inputClassName}
+            style={inputBaseStyle(fg, inputBg, inputBorder)}
                     />
                   </div>
 
@@ -3382,7 +4320,8 @@ export default function Home() {
                         onChange={(e) => setRmApiKey(e.target.value)}
                         placeholder={isEditingModel ? (rmApiKeyHint || tx("home.apiKeyKeepHint")) : "sk-..."}
                         autoComplete="off"
-                        style={inputBaseStyle(fg, inputBg, inputBorder)}
+                        className={inputClassName}
+            style={inputBaseStyle(fg, inputBg, inputBorder)}
                       />
                       {isEditingModel && (
                         <div style={{ fontFamily: SF_TEXT, fontSize: "11px", color: fg4, marginTop: "6px" }}>
@@ -3398,7 +4337,8 @@ export default function Home() {
                         value={rmModelName}
                         onChange={(e) => setRmModelName(e.target.value)}
                         placeholder="如 qwen3.8-flash"
-                        style={inputBaseStyle(fg, inputBg, inputBorder)}
+                        className={inputClassName}
+            style={inputBaseStyle(fg, inputBg, inputBorder)}
                       />
                     </div>
                   </div>
@@ -3413,7 +4353,8 @@ export default function Home() {
                         placeholder="如 0.15"
                         min={0}
                         step="any"
-                        style={inputBaseStyle(fg, inputBg, inputBorder)}
+                        className={inputClassName}
+            style={inputBaseStyle(fg, inputBg, inputBorder)}
                       />
                     </div>
                     <div>
@@ -3425,7 +4366,8 @@ export default function Home() {
                         placeholder="如 0.60"
                         min={0}
                         step="any"
-                        style={inputBaseStyle(fg, inputBg, inputBorder)}
+                        className={inputClassName}
+            style={inputBaseStyle(fg, inputBg, inputBorder)}
                       />
                     </div>
                   </div>
@@ -3447,12 +4389,136 @@ export default function Home() {
                   )}
                 </div>
               </Modal.Body>
-              <Modal.Footer style={{ marginTop: "20px", display: "flex", gap: "10px", justifyContent: "flex-end" }}>
+              <Modal.Footer style={{ marginTop: "16px", paddingTop: "14px", borderTop: `1px solid ${divider}`, display: "flex", gap: "10px", justifyContent: "flex-end" }}>
                 <PillButton fg={fg} fg3={fg3} accent={accent} accentFg={accentFg} divider={divider} onClick={closeModelForm}>{tx("home.cancel")}</PillButton>
                 <PillButton primary fg={fg} fg3={fg3} accent={accent} accentFg={accentFg} divider={divider} onClick={() => void submitRegisterModel()} disabled={rmSubmitting}>
                   {rmSubmitting
                     ? (isEditingModel ? tx("home.saving") : tx("home.registering"))
                     : (isEditingModel ? tx("home.saveChanges") : tx("home.register"))}
+                </PillButton>
+              </Modal.Footer>
+            </Modal.Dialog>
+          </Modal.Container>
+        </Modal.Backdrop>
+      </Modal>
+
+      <Modal
+        state={{
+          isOpen: datasetDetail !== null,
+          setOpen: (open: boolean) => {
+            if (!open) setDatasetDetail(null);
+          },
+          open: () => {},
+          close: () => setDatasetDetail(null),
+          toggle: () => setDatasetDetail((prev) => (prev ? null : prev)),
+        }}
+      >
+        <Modal.Backdrop variant="blur">
+          <Modal.Container placement="center" size="md" className="flex items-center justify-center">
+            <Modal.Dialog
+              style={{
+                background: card,
+                borderRadius: "12px",
+                boxShadow: shadow,
+                padding: "16px 20px 18px",
+              }}
+            >
+              <Modal.Header style={{ marginBottom: "12px" }}>
+                <Modal.Heading
+                  style={{
+                    fontFamily: SF_DISPLAY,
+                    fontSize: "21px",
+                    fontWeight: 600,
+                    color: fg,
+                    letterSpacing: "0.23px",
+                    lineHeight: 1.19,
+                  }}
+                >
+                  {datasetDetail?.name || tx("home.datasetsDetailTitle")}
+                </Modal.Heading>
+              </Modal.Header>
+              <Modal.Body style={{ padding: 0 }}>
+                {datasetDetail && (
+                  <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex flex-wrap gap-1.5" style={{ flex: 1 }}>
+                        <Badge bg={badgeBg} color={fg2} mono>
+                          v{datasetDetail.version}
+                        </Badge>
+                        <Badge bg={badgeBg} color={fg2}>
+                          {tx(domainI18nKey(datasetDetail.domain)) === tx("home.domain.unknown")
+                            ? datasetDetail.domain
+                            : tx(domainI18nKey(datasetDetail.domain))}
+                        </Badge>
+                      </div>
+                      {datasetDetail.isNew && (
+                        <Badge bg={accent} color={accentFg}>
+                          {tx("home.datasetNewBadge")}
+                        </Badge>
+                      )}
+                    </div>
+                    <div style={{ fontFamily: SF_MONO, fontSize: 12, color: fg3 }}>
+                      {datasetDetail.snapshot}
+                    </div>
+                    <div style={{ fontFamily: SF_TEXT, fontSize: 14, color: fg2, letterSpacing: "-0.22px", lineHeight: 1.5 }}>
+                      {datasetDetail.description}
+                    </div>
+                    <div
+                      style={{
+                        display: "grid",
+                        gridTemplateColumns: "1fr 1fr 1fr",
+                        gap: 8,
+                        alignItems: "center",
+                        fontFamily: SF_TEXT,
+                        fontSize: 13,
+                        color: fg3,
+                      }}
+                    >
+                      <span>{tx("home.samples", { count: formatCount(datasetDetail.sampleCount) })}</span>
+                      <span
+                        className="inline-flex items-center justify-center gap-1.5"
+                        title={tx("home.datasetViews", { n: formatCount(datasetDetail.viewCount ?? 0) })}
+                      >
+                        <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                          <path d="M2.5 12s3.5-7 9.5-7 9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" />
+                          <circle cx="12" cy="12" r="3" />
+                        </svg>
+                        {formatCount(datasetDetail.viewCount ?? 0)}
+                      </span>
+                      <span
+                        className="inline-flex items-center justify-end gap-1.5"
+                        title={tx("home.datasetUpdatedAt", {
+                          date: formatDatasetDate(datasetDetail.updatedAt || datasetDetail.createdAt),
+                        })}
+                      >
+                        <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                          <circle cx="12" cy="12" r="9" />
+                          <path d="M12 7v5l3 2" />
+                        </svg>
+                        {formatDatasetDate(datasetDetail.updatedAt || datasetDetail.createdAt)}
+                      </span>
+                    </div>
+                  </div>
+                )}
+              </Modal.Body>
+              <Modal.Footer style={{ marginTop: "16px", paddingTop: "14px", borderTop: `1px solid ${divider}`, display: "flex", gap: "10px", justifyContent: "flex-end" }}>
+                <PillButton fg={fg} fg3={fg3} accent={accent} accentFg={accentFg} divider={divider} onClick={() => setDatasetDetail(null)}>
+                  {tx("common.close")}
+                </PillButton>
+                <PillButton
+                  primary
+                  fg={fg}
+                  fg3={fg3}
+                  accent={accent}
+                  accentFg={accentFg}
+                  divider={divider}
+                  onClick={() => {
+                    const id = datasetDetail?.id;
+                    setDatasetDetail(null);
+                    if (id != null) void openCreateTask({ datasetId: id });
+                  }}
+                >
+                  {tx("home.createTaskFromDataset")}
                 </PillButton>
               </Modal.Footer>
             </Modal.Dialog>

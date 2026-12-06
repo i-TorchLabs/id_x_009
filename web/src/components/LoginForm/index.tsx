@@ -169,6 +169,15 @@ export default function LoginForm({
                     {t("login.signUpLink")}
                 </Link>
             </p>
+            <p className="mt-3 text-center text-sm">
+                <Link
+                    href={`${AUTH_BASE}/dashboard`}
+                    className="no-underline hover:underline"
+                    style={{ color: "var(--fg)", fontWeight: 500 }}
+                >
+                    {t("login.viewPublicDashboard")}
+                </Link>
+            </p>
         </div>
     );
 }

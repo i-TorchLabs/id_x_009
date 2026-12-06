@@ -215,7 +215,18 @@ class Dataset(Base):
         String(128), nullable=False, comment="版本快照标识（如 ds@2026.08:snapshot-101）"
     )
     domain: Mapped[str] = mapped_column(
-        String(64), nullable=False, index=True, comment="能力域"
+        String(64), nullable=False, index=True, comment="能力域展示名"
+    )
+    domain_key: Mapped[Optional[str]] = mapped_column(
+        String(64),
+        nullable=True,
+        index=True,
+        comment="能力域键：reasoning/language/alignment/longctx/multimodal/business",
+    )
+    tags_json: Mapped[Optional[str]] = mapped_column(
+        Text,
+        nullable=True,
+        comment='四维标签 JSON：{"target":[],"subject":[],"core":[],"source":[]}',
     )
     sample_count: Mapped[Optional[int]] = mapped_column(
         Integer, nullable=True, comment="样本数量"
@@ -223,8 +234,17 @@ class Dataset(Base):
     description: Mapped[Optional[str]] = mapped_column(
         Text, nullable=True, comment="数据集描述"
     )
+    view_count: Mapped[int] = mapped_column(
+        Integer, nullable=False, default=0, comment="浏览次数"
+    )
     created_at: Mapped[Optional[datetime]] = mapped_column(
         DateTime(timezone=True), default=_utcnow, comment="创建时间"
+    )
+    updated_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True),
+        default=_utcnow,
+        onupdate=_utcnow,
+        comment="更新时间",
     )
 
     samples: Mapped[List["DatasetSample"]] = relationship(

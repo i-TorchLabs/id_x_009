@@ -7,7 +7,9 @@ from x_models.id_x_009.src.schemas.x_schemas import (
     AuthResponseType,
     CreateTaskInput,
     CreateTaskResultType,
+    DatasetFilterInput,
     DatasetsPageType,
+    DatasetViewResultType,
     ForgotPasswordInput,
     ForgotPasswordResponseType,
     HealthType,
@@ -36,6 +38,7 @@ from x_models.id_x_009.src.views.x_views import (
     view_logout,
     view_models,
     view_pause_task,
+    view_record_dataset_view,
     view_register,
     view_register_model,
     view_resume_task,
@@ -78,15 +81,16 @@ class Query:
             page_size=page_size,
         )
 
-    @strawberry.field(description="评测数据集分页列表（需登录；默认每页 16 条）")
+    @strawberry.field(description="评测数据集分页列表（需登录；默认每页 16 条；支持四维标签筛选）")
     async def datasets(
         self,
         info: Info,
         page: Optional[int] = 1,
         page_size: Optional[int] = 16,
+        filter: Optional[DatasetFilterInput] = None,
     ) -> DatasetsPageType:
         await require_auth(info)
-        return await view_datasets(page=page, page_size=page_size)
+        return await view_datasets(page=page, page_size=page_size, filter=filter)
 
     @strawberry.field(description="评测任务分页列表（需登录；默认每页 16 条）")
     async def tasks(
@@ -95,9 +99,18 @@ class Query:
         status: Optional[str] = None,
         page: Optional[int] = 1,
         page_size: Optional[int] = 16,
+        sort_by: Optional[str] = None,
+        sort_dir: Optional[str] = None,
     ) -> TasksPageType:
+        """sort_by: taskUid | name | model；sort_dir: asc | desc。排序在服务端全局生效后再分页。"""
         await require_auth(info)
-        return await view_tasks(status=status, page=page, page_size=page_size)
+        return await view_tasks(
+            status=status,
+            page=page,
+            page_size=page_size,
+            sort_by=sort_by,
+            sort_dir=sort_dir,
+        )
 
     @strawberry.field(description="评测任务详情与状态机当前状态（需登录）")
     async def task_detail(self, info: Info, task_uid: str) -> Optional[EvalTaskType]:
@@ -178,6 +191,13 @@ class Mutation:
     async def delete_task(self, info: Info, task_uid: str) -> TaskActionResultType:
         await require_auth(info)
         return await view_delete_task(task_uid)
+
+    @strawberry.mutation(description="记录评测集浏览次数（需登录）")
+    async def record_dataset_view(
+        self, info: Info, dataset_id: int
+    ) -> DatasetViewResultType:
+        await require_auth(info)
+        return await view_record_dataset_view(dataset_id)
 
 
 schema = strawberry.Schema(

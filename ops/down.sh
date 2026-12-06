@@ -6,7 +6,7 @@
 #   bash down.sh              # 移除容器与 Pod（保留镜像与数据卷）
 #   bash down.sh --volumes    # 同时删除数据卷 id_x_009_db（不可恢复！）
 #   bash down.sh --images     # 同时删除本项目构建的镜像
-#   bash down.sh --all        # 同时删除数据卷与镜像
+#   bash down.sh --all / -a   # 移除容器、Pod 与镜像（保留数据卷）
 # ====================================================================
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -21,12 +21,12 @@ for arg in "$@"; do
   case "$arg" in
     -v|--volumes|--legacy-vol) REMOVE_VOLUMES=1 ;;
     -i|--images)  REMOVE_IMAGES=1 ;;
-    -a|--all)     REMOVE_VOLUMES=1; REMOVE_IMAGES=1 ;;
+    -a|--all)     REMOVE_IMAGES=1 ;;
     -h|--help)
       echo "用法: bash down.sh [--volumes|--images|--all]"
       echo "  --volumes, -v  同时删除数据卷 ${DB_VOLUME}（及旧 ${LEGACY_LOG_VOLUME}）"
       echo "  --images,  -i  同时删除本项目构建的镜像（service / web）"
-      echo "  --all,     -a  同时删除数据卷与镜像（../logs 日志保留）"
+      echo "  --all,     -a  移除容器、Pod 与镜像（保留数据卷；../logs 日志保留）"
       exit 0
       ;;
     *)

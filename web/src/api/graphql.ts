@@ -153,14 +153,36 @@ export interface ModelItem {
   createdAt: string | null;
 }
 
+export interface DatasetTags {
+  target: string[];
+  subject: string[];
+  core: string[];
+  source: string[];
+}
+
+export interface DatasetFilterInput {
+  domainKey?: string;
+  target?: string[];
+  subject?: string[];
+  core?: string[];
+  source?: string[];
+  query?: string;
+}
+
 export interface DatasetItem {
   id: number;
   name: string;
   version: string;
   snapshot: string;
   domain: string;
+  domainKey?: string | null;
+  tags?: DatasetTags | null;
   sampleCount: number;
   description: string;
+  viewCount?: number;
+  createdAt?: string | null;
+  updatedAt?: string | null;
+  isNew?: boolean;
 }
 
 export interface EvalTaskItem {
@@ -227,6 +249,7 @@ export interface ScoreGraphFilterInput {
   backend?: string;
   minScore?: number;
   maxCost?: number;
+  leaderboardMode?: "LATEST" | "TODAY";
 }
 
 export interface ScorePoint {
@@ -242,10 +265,13 @@ export interface ScorePoint {
   outputPricePer1m: number | null;
   latencyP50: number | null;
   throughput: number | null;
+  avgTotalTokens?: number | null;
   domainScores: DomainScore[];
   taskUid: string;
   onFrontier: boolean;
   valueRank: number;
+  resultCreatedAt?: string | null;
+  isTodayBest?: boolean;
 }
 
 export interface FrontierPoint {
@@ -257,6 +283,9 @@ export interface ScoreGraph {
   points: ScorePoint[];
   frontier: FrontierPoint[];
   vendors: string[];
+  todayBestName?: string | null;
+  todayBestScore?: number | null;
+  todayBestModelId?: number | null;
 }
 
 export interface TaskReport {
@@ -528,18 +557,30 @@ export const evalGraphqlApi = {
   listDatasets: async (opts?: {
     page?: number;
     pageSize?: number;
+    filter?: DatasetFilterInput;
   }): Promise<ListDatasetsPayload> => {
     const query = `
-      query Datasets($page: Int, $pageSize: Int) {
-        datasets(page: $page, pageSize: $pageSize) {
+      query Datasets($page: Int, $pageSize: Int, $filter: DatasetFilterInput) {
+        datasets(page: $page, pageSize: $pageSize, filter: $filter) {
           items {
             id
             name
             version
             snapshot
             domain
+            domainKey
+            tags {
+              target
+              subject
+              core
+              source
+            }
             sampleCount
             description
+            viewCount
+            createdAt
+            updatedAt
+            isNew
           }
           total
           page
@@ -553,7 +594,38 @@ export const evalGraphqlApi = {
       variables: {
         page: opts?.page ?? 1,
         pageSize: opts?.pageSize ?? PAGE_SIZE,
+        filter: opts?.filter || undefined,
       },
+    });
+  },
+
+  recordDatasetView: async (datasetId: number): Promise<{
+    recordDatasetView: {
+      success: boolean;
+      message: string;
+      viewCount: number;
+      dataset: DatasetItem | null;
+    };
+  }> => {
+    const mutation = `
+      mutation RecordDatasetView($datasetId: Int!) {
+        recordDatasetView(datasetId: $datasetId) {
+          success
+          message
+          viewCount
+          dataset {
+            id
+            name
+            viewCount
+            updatedAt
+            isNew
+          }
+        }
+      }
+    `;
+    return graphqlClient.request({
+      query: mutation,
+      variables: { datasetId },
     });
   },
 
@@ -561,10 +633,24 @@ export const evalGraphqlApi = {
     status?: string;
     page?: number;
     pageSize?: number;
+    sortBy?: "taskUid" | "name" | "model";
+    sortDir?: "asc" | "desc";
   }): Promise<ListTasksPayload> => {
     const query = `
-      query Tasks($status: String, $page: Int, $pageSize: Int) {
-        tasks(status: $status, page: $page, pageSize: $pageSize) {
+      query Tasks(
+        $status: String
+        $page: Int
+        $pageSize: Int
+        $sortBy: String
+        $sortDir: String
+      ) {
+        tasks(
+          status: $status
+          page: $page
+          pageSize: $pageSize
+          sortBy: $sortBy
+          sortDir: $sortDir
+        ) {
           items {
             id
             taskUid
@@ -595,6 +681,8 @@ export const evalGraphqlApi = {
         status: opts?.status,
         page: opts?.page ?? 1,
         pageSize: opts?.pageSize ?? PAGE_SIZE,
+        sortBy: opts?.sortBy ?? "taskUid",
+        sortDir: opts?.sortDir ?? "desc",
       },
     });
   },
@@ -689,6 +777,7 @@ export const evalGraphqlApi = {
             outputPricePer1m
             latencyP50
             throughput
+            avgTotalTokens
             domainScores {
               domain
               score
@@ -697,12 +786,17 @@ export const evalGraphqlApi = {
             taskUid
             onFrontier
             valueRank
+            resultCreatedAt
+            isTodayBest
           }
           frontier {
             x
             y
           }
           vendors
+          todayBestName
+          todayBestScore
+          todayBestModelId
         }
       }
     `;

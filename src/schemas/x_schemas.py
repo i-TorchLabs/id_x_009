@@ -153,14 +153,48 @@ class RegisterModelResultType:
 
 
 @strawberry.type
+class DatasetTagsType:
+    target: List[str] = strawberry.field(default_factory=list, description="评测对象")
+    subject: List[str] = strawberry.field(default_factory=list, description="学科领域")
+    core: List[str] = strawberry.field(default_factory=list, description="核心领域")
+    source: List[str] = strawberry.field(default_factory=list, description="来源")
+
+
+@strawberry.input
+class DatasetFilterInput:
+    domain_key: Optional[str] = strawberry.field(default=None, description="能力域键过滤")
+    target: Optional[List[str]] = strawberry.field(default=None, description="评测对象（维内 OR）")
+    subject: Optional[List[str]] = strawberry.field(default=None, description="学科领域（维内 OR）")
+    core: Optional[List[str]] = strawberry.field(default=None, description="核心领域（维内 OR）")
+    source: Optional[List[str]] = strawberry.field(default=None, description="来源（维内 OR）")
+    query: Optional[str] = strawberry.field(default=None, description="名称/描述关键字")
+
+
+@strawberry.type
 class DatasetType:
     id: int = strawberry.field(description="数据集ID")
     name: str = strawberry.field(description="数据集名称")
     version: str = strawberry.field(description="版本号")
     snapshot: str = strawberry.field(description="版本快照标识")
-    domain: str = strawberry.field(description="能力域")
+    domain: str = strawberry.field(description="能力域展示名")
+    domain_key: Optional[str] = strawberry.field(default=None, description="能力域键")
+    tags: DatasetTagsType = strawberry.field(
+        default_factory=DatasetTagsType, description="四维标签"
+    )
     sample_count: Optional[int] = strawberry.field(default=None, description="样本数量")
     description: Optional[str] = strawberry.field(default=None, description="数据集描述")
+    view_count: int = strawberry.field(default=0, description="浏览次数")
+    created_at: Optional[str] = strawberry.field(default=None, description="创建时间")
+    updated_at: Optional[str] = strawberry.field(default=None, description="更新时间")
+    is_new: bool = strawberry.field(default=False, description="当日是否有更新（New）")
+
+
+@strawberry.type
+class DatasetViewResultType:
+    success: bool = strawberry.field(description="是否成功")
+    message: str = strawberry.field(description="消息")
+    view_count: int = strawberry.field(default=0, description="更新后的浏览次数")
+    dataset: Optional[DatasetType] = strawberry.field(default=None, description="数据集")
 
 
 @strawberry.type
@@ -303,12 +337,21 @@ class ScorePointType:
     output_price_per_1m: Optional[float] = strawberry.field(default=None, description="输出价格（USD/1M tokens）")
     latency_p50: Optional[float] = strawberry.field(default=None, description="P50 时延（ms）")
     throughput: Optional[float] = strawberry.field(default=None, description="吞吐（tokens/s）")
+    avg_total_tokens: Optional[float] = strawberry.field(
+        default=None, description="单任务平均 Token 消耗（prompt+completion）"
+    )
     domain_scores: List[DomainScoreType] = strawberry.field(
         default_factory=list, description="六能力域得分"
     )
     task_uid: str = strawberry.field(default="", description="溯源评测任务标识")
     on_frontier: bool = strawberry.field(default=False, description="是否位于性价比前沿")
     value_rank: int = strawberry.field(default=0, description="性价比排名（评分/成本）")
+    result_created_at: Optional[str] = strawberry.field(
+        default=None, description="该点对应评测结果创建时间（ISO）"
+    )
+    is_today_best: bool = strawberry.field(
+        default=False, description="是否为当日（调度时区）综合分最高"
+    )
 
 
 @strawberry.type
@@ -328,6 +371,15 @@ class ScoreGraphType:
     vendors: List[str] = strawberry.field(
         default_factory=list, description="图中出现的厂商列表"
     )
+    today_best_name: Optional[str] = strawberry.field(
+        default=None, description="今日最佳模型名称（调度时区自然日；无当日结果则回退全局最高）"
+    )
+    today_best_score: Optional[float] = strawberry.field(
+        default=None, description="今日最佳综合分"
+    )
+    today_best_model_id: Optional[int] = strawberry.field(
+        default=None, description="今日最佳模型 ID"
+    )
 
 
 @strawberry.input
@@ -338,4 +390,8 @@ class ScoreGraphFilterInput:
     min_score: Optional[float] = strawberry.field(default=None, description="最低综合评分")
     max_cost: Optional[float] = strawberry.field(
         default=None, description="最高每任务成本（USD）"
+    )
+    leaderboard_mode: Optional[str] = strawberry.field(
+        default=None,
+        description="榜单模式：LATEST（默认，每模型最新）| TODAY（每模型当日最新，无则回退最新）",
     )

@@ -10,6 +10,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Deque, Dict, List, Optional, Tuple
 from urllib.parse import quote_plus
+from zoneinfo import ZoneInfo
 
 import bcrypt
 
@@ -34,7 +35,10 @@ from x_models.id_x_009.src.schemas.x_schemas import (
     AuthResponseType,
     CreateTaskInput,
     CreateTaskResultType,
+    DatasetFilterInput,
+    DatasetTagsType,
     DatasetType,
+    DatasetViewResultType,
     DatasetsPageType,
     DomainScoreType,
     EvalTaskType,
@@ -57,6 +61,12 @@ from x_models.id_x_009.src.schemas.x_schemas import (
     TasksPageType,
     UpdateModelInput,
     UserInfoType,
+)
+from x_models.id_x_009.src.services.dataset_taxonomy import (
+    matches_tag_filter,
+    normalize_domain_key,
+    resolve_tags,
+    tags_from_json,
 )
 from x_models.id_x_009.src.services.evaluation_pipeline import (
     EvalSample,
@@ -205,6 +215,24 @@ def _estimate_throughput(samples: list) -> Optional[float]:
     if total_tokens > 0 and total_ms > 0:
         return round(total_tokens / (total_ms / 1000.0), 3)
     return None
+
+
+def _avg_total_tokens(samples: list) -> Optional[float]:
+    """单任务平均 Token 消耗（优先 total_tokens，否则 prompt+completion）。"""
+    vals: list[float] = []
+    for item in samples:
+        total = getattr(item, "total_tokens", None)
+        if total is None:
+            prompt = getattr(item, "prompt_tokens", None)
+            completion = getattr(item, "completion_tokens", None)
+            if prompt is None and completion is None:
+                continue
+            total = (prompt or 0) + (completion or 0)
+        if total is not None and total > 0:
+            vals.append(float(total))
+    if not vals:
+        return None
+    return round(sum(vals) / len(vals), 1)
 
 _MODULE_ROOT = Path(__file__).resolve().parents[2]
 _DEFAULT_FINQA_SAMPLES = _MODULE_ROOT / "data" / "finqa" / "finqa_test_100.json"
@@ -390,15 +418,50 @@ def _model_to_type(m: Model) -> ModelType:
     )
 
 
+def _dataset_resolved_tags(d: Dataset) -> dict:
+    stored = tags_from_json(d.tags_json)
+    return resolve_tags(
+        domain=d.domain,
+        domain_key=d.domain_key,
+        name=d.name,
+        tags=stored,
+    )
+
+
+def _dataset_is_new(d: Dataset) -> bool:
+    """当日（调度时区）创建或更新则视为 New。"""
+    tz = _leaderboard_tz()
+    now = datetime.now(timezone.utc)
+    for dt in (d.updated_at, d.created_at):
+        if _is_same_local_day(dt, tz, now):
+            return True
+    return False
+
+
 def _dataset_to_type(d: Dataset) -> DatasetType:
+    tags = _dataset_resolved_tags(d)
+    domain_key = d.domain_key or normalize_domain_key(
+        domain=d.domain, domain_key=d.domain_key, name=d.name
+    )
     return DatasetType(
         id=d.id,
         name=d.name,
         version=d.version,
         snapshot=d.snapshot,
         domain=d.domain,
+        domain_key=domain_key,
+        tags=DatasetTagsType(
+            target=list(tags.get("target") or []),
+            subject=list(tags.get("subject") or []),
+            core=list(tags.get("core") or []),
+            source=list(tags.get("source") or []),
+        ),
         sample_count=d.sample_count,
         description=d.description,
+        view_count=int(d.view_count or 0),
+        created_at=_iso(d.created_at),
+        updated_at=_iso(d.updated_at or d.created_at),
+        is_new=_dataset_is_new(d),
     )
 
 
@@ -519,17 +582,83 @@ async def view_models(
         return ModelsPageType(items=[], total=0, page=page, page_size=page_size)
 
 
+async def view_record_dataset_view(dataset_id: int) -> DatasetViewResultType:
+    """打开评测集详情时累加浏览次数。"""
+    try:
+        async with get_session()() as session:
+            row = (
+                await session.execute(select(Dataset).where(Dataset.id == int(dataset_id)))
+            ).scalar_one_or_none()
+            if row is None:
+                return DatasetViewResultType(success=False, message="数据集不存在", view_count=0)
+            row.view_count = int(row.view_count or 0) + 1
+            await session.commit()
+            await session.refresh(row)
+            return DatasetViewResultType(
+                success=True,
+                message="ok",
+                view_count=int(row.view_count or 0),
+                dataset=_dataset_to_type(row),
+            )
+    except Exception as e:
+        logger.error(f"{get_request_id()}记录数据集浏览失败: {e}", exc_info=True)
+        return DatasetViewResultType(success=False, message=str(e), view_count=0)
+
+
 async def view_datasets(
     page: Optional[int] = 1,
     page_size: Optional[int] = _DEFAULT_PAGE_SIZE,
+    filter: Optional[DatasetFilterInput] = None,
 ) -> DatasetsPageType:
     page, page_size = _normalize_page(page, page_size)
     try:
         async with get_session()() as session:
-            stmt = select(Dataset).order_by(Dataset.domain, Dataset.id)
-            rows, total = await _paginate(session, stmt, page, page_size)
+            result = await session.execute(
+                select(Dataset).order_by(Dataset.domain, Dataset.id)
+            )
+            rows = list(result.scalars().all())
+
+            # 存量行可能缺 domain_key/tags：按 taxonomy 推导后再筛；库规模小，内存分页可接受
+            filtered: List[Dataset] = []
+            want_key = (
+                normalize_domain_key(domain_key=filter.domain_key)
+                if filter and filter.domain_key
+                else None
+            )
+            query = (filter.query or "").strip().lower() if filter else ""
+            for d in rows:
+                resolved_key = d.domain_key or normalize_domain_key(
+                    domain=d.domain, domain_key=d.domain_key, name=d.name
+                )
+                if want_key and resolved_key != want_key:
+                    continue
+                tags = _dataset_resolved_tags(d)
+                if filter and not matches_tag_filter(
+                    tags,
+                    target=filter.target,
+                    subject=filter.subject,
+                    core=filter.core,
+                    source=filter.source,
+                ):
+                    continue
+                if query:
+                    blob = " ".join(
+                        [
+                            d.name or "",
+                            d.description or "",
+                            d.snapshot or "",
+                            d.domain or "",
+                        ]
+                    ).lower()
+                    if query not in blob:
+                        continue
+                filtered.append(d)
+
+            total = len(filtered)
+            start = (page - 1) * page_size
+            page_rows = filtered[start : start + page_size]
             return DatasetsPageType(
-                items=[_dataset_to_type(d) for d in rows],
+                items=[_dataset_to_type(d) for d in page_rows],
                 total=total,
                 page=page,
                 page_size=page_size,
@@ -1664,19 +1793,48 @@ async def _run_real_task(maker: async_sessionmaker, task_id: int) -> None:
 
 
 
+def _task_list_order(sort_by: Optional[str], sort_dir: Optional[str]):
+    """任务列表排序：支持 taskUid / name / model，跨分页全局生效。"""
+    key = (sort_by or "taskUid").strip().lower()
+    direction = (sort_dir or "desc").strip().lower()
+    ascending = direction == "asc"
+
+    if key in {"name"}:
+        col = EvalTask.name
+        primary = col.asc() if ascending else col.desc()
+        return (primary, EvalTask.id.desc())
+
+    if key in {"model"}:
+        # 按模型名称 + 厂商；需 outerjoin Model
+        name_col = Model.name
+        vendor_col = Model.vendor
+        return (
+            (name_col.asc() if ascending else name_col.desc()),
+            (vendor_col.asc() if ascending else vendor_col.desc()),
+            EvalTask.id.desc(),
+        )
+
+    # taskUid / 默认：外部标识；desc 时与历史 id.desc 语义接近
+    col = EvalTask.task_uid
+    primary = col.asc() if ascending else col.desc()
+    return (primary, EvalTask.id.desc())
+
+
 async def view_tasks(
     status: Optional[str] = None,
     page: Optional[int] = 1,
     page_size: Optional[int] = _DEFAULT_PAGE_SIZE,
+    sort_by: Optional[str] = None,
+    sort_dir: Optional[str] = None,
 ) -> TasksPageType:
     page, page_size = _normalize_page(page, page_size)
+    sort_key = (sort_by or "taskUid").strip().lower()
     try:
         async with get_session()() as session:
-            stmt = (
-                select(EvalTask)
-                .options(selectinload(EvalTask.model))
-                .order_by(EvalTask.id.desc())
-            )
+            stmt = select(EvalTask).options(selectinload(EvalTask.model))
+            if sort_key == "model":
+                stmt = stmt.outerjoin(Model, EvalTask.model_id == Model.id)
+            stmt = stmt.order_by(*_task_list_order(sort_by, sort_dir))
             if status:
                 stmt = stmt.where(EvalTask.status == status)
             rows, total = await _paginate(session, stmt, page, page_size)
@@ -1904,10 +2062,42 @@ async def view_task_report(task_uid: str) -> TaskReportType:
 
 
 
+def _leaderboard_tz() -> ZoneInfo:
+    name = (os.getenv("ID009_DAILY_EVAL_TZ") or "Asia/Hong_Kong").strip()
+    try:
+        return ZoneInfo(name)
+    except Exception:
+        return ZoneInfo("Asia/Hong_Kong")
+
+
+def _as_aware_utc(dt: Optional[datetime]) -> Optional[datetime]:
+    if dt is None:
+        return None
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
+def _is_same_local_day(dt: Optional[datetime], tz: ZoneInfo, now: Optional[datetime] = None) -> bool:
+    aware = _as_aware_utc(dt)
+    if aware is None:
+        return False
+    ref = now or datetime.now(timezone.utc)
+    local_dt = aware.astimezone(tz).date()
+    local_now = ref.astimezone(tz).date()
+    return local_dt == local_now
+
+
 async def view_score_cost_graph(
     filter: Optional[ScoreGraphFilterInput] = None,
 ) -> ScoreGraphType:
     try:
+        mode = ((filter.leaderboard_mode if filter else None) or "LATEST").strip().upper()
+        if mode not in {"LATEST", "TODAY"}:
+            mode = "LATEST"
+        tz = _leaderboard_tz()
+        now_utc = datetime.now(timezone.utc)
+
         async with get_session()() as session:
             result = await session.execute(
                 select(EvalResult)
@@ -1917,34 +2107,55 @@ async def view_score_cost_graph(
             rows = result.scalars().all()
 
             latest: Dict[int, EvalResult] = {}
+            today_latest: Dict[int, EvalResult] = {}
             for r in rows:
                 if r.model_id not in latest:
                     latest[r.model_id] = r
+                if r.model_id not in today_latest and _is_same_local_day(
+                    r.created_at, tz, now_utc
+                ):
+                    today_latest[r.model_id] = r
 
-            # 回填历史 NULL 吞吐，避免看板一直显示 —
-            missing = [r for r in latest.values() if r.throughput is None]
-            if missing:
-                sample_map: Dict[int, list] = defaultdict(list)
+            selected: Dict[int, EvalResult] = {}
+            if mode == "TODAY":
+                for mid, r in today_latest.items():
+                    selected[mid] = r
+                for mid, r in latest.items():
+                    if mid not in selected:
+                        selected[mid] = r
+            else:
+                selected = latest
+
+            # 回填吞吐 + 聚合单任务平均 Token
+            sample_map: Dict[int, list] = defaultdict(list)
+            task_ids = [r.task_id for r in selected.values() if r.task_id is not None]
+            if task_ids:
                 sample_rows = (
                     await session.execute(
                         select(EvalSampleResult).where(
-                            EvalSampleResult.task_id.in_([r.task_id for r in missing])
+                            EvalSampleResult.task_id.in_(task_ids)
                         )
                     )
                 ).scalars().all()
                 for item in sample_rows:
                     sample_map[item.task_id].append(item)
-                dirty = False
-                for r in missing:
+
+            dirty = False
+            for r in selected.values():
+                if r.throughput is None:
                     estimated = _estimate_throughput(sample_map.get(r.task_id, []))
                     if estimated is not None:
                         r.throughput = estimated
                         dirty = True
-                if dirty:
-                    await session.commit()
+            if dirty:
+                await session.commit()
+
+            avg_tokens_by_task: Dict[int, Optional[float]] = {}
+            for tid, samples in sample_map.items():
+                avg_tokens_by_task[tid] = _avg_total_tokens(samples)
 
             points: List[ScorePointType] = []
-            for r in latest.values():
+            for r in selected.values():
                 m = r.model
                 if m is None:
                     continue
@@ -1979,10 +2190,35 @@ async def view_score_cost_graph(
                         output_price_per_1m=m.output_price_per_1m,
                         latency_p50=r.latency_p50,
                         throughput=r.throughput,
+                        avg_total_tokens=avg_tokens_by_task.get(r.task_id),
                         domain_scores=_result_domain_scores(r),
                         task_uid=r.task.task_uid if r.task else "",
+                        result_created_at=_iso(r.created_at),
                     )
                 )
+
+            # 今日最佳：优先当日结果池；若无当日评测则回退当前榜点最高分
+            today_candidates: List[Tuple[int, str, float]] = []
+            for _mid, r in today_latest.items():
+                m = r.model
+                if m is None or r.cost_per_task is None or r.cost_per_task <= 0:
+                    continue
+                today_candidates.append((m.id, m.name, float(r.composite_score)))
+
+        if not today_candidates and points:
+            today_candidates = [
+                (p.model_id, p.name, float(p.composite_score)) for p in points
+            ]
+
+        today_best_name: Optional[str] = None
+        today_best_score: Optional[float] = None
+        today_best_model_id: Optional[int] = None
+        if today_candidates:
+            today_best_model_id, today_best_name, today_best_score = max(
+                today_candidates, key=lambda x: x[2]
+            )
+            for p in points:
+                p.is_today_best = p.model_id == today_best_model_id
 
         ranked = sorted(
             points,
@@ -2009,7 +2245,14 @@ async def view_score_cost_graph(
         vendors = sorted({p.vendor for p in points})
         points.sort(key=lambda p: (p.vendor, p.series, p.model_id))
 
-        return ScoreGraphType(points=points, frontier=frontier, vendors=vendors)
+        return ScoreGraphType(
+            points=points,
+            frontier=frontier,
+            vendors=vendors,
+            today_best_name=today_best_name,
+            today_best_score=today_best_score,
+            today_best_model_id=today_best_model_id,
+        )
 
     except Exception as e:
         logger.error(f"{get_request_id()}获取评分图谱失败: {e}", exc_info=True)

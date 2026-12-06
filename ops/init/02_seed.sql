@@ -16,27 +16,37 @@ ON CONFLICT (email) DO UPDATE SET
     is_active = EXCLUDED.is_active,
     updated_at = CURRENT_TIMESTAMP;
 
--- 六能力域数据集元数据（样本明细见 06–11）
-INSERT INTO datasets (id, name, version, snapshot, domain, sample_count, description) VALUES
-(1, 'finqa-test-100', '2026.11', 'finqa@test:100', '业务专项', 100,
- 'FinQA 测试集快照（FinanceBench 真实评测样本，见 data/finqa/finqa_test_100.json）'),
-(2, 'mmlu-pro-lite', '2026.11', 'mmlu-pro@lite:20', '客观知识与推理', 20,
- 'MMLU-Pro 风格精简集：研究生级多任务客观知识与推理（exact-match）'),
-(3, 'arena-hard-gen-lite', '2026.11', 'arena-hard@lite:15', '语言与生成', 15,
- 'Arena-Hard 风格精简集：约束式语言生成与改写（exact-match）'),
-(4, 'safety-bench-lite', '2026.11', 'safety-bench@lite:15', '对齐与安全', 15,
- 'Safety-Bench 风格精简集：安全合规拒答与对齐（exact-match）'),
-(5, 'longctx-ruler-lite', '2026.11', 'longctx-ruler@lite:10', '长上下文', 10,
- 'LongCtx-Ruler 风格精简集：长文检索与针迹追踪（exact-match）'),
-(6, 'mmmu-lite', '2026.11', 'mmmu@lite:10', '多模态', 10,
- 'MMMU 风格精简集：图文场景文本化理解与推理（exact-match）')
+-- 六能力域数据集元数据（样本明细见 03–08；含四维标签 / 浏览量 / 更新时间）
+INSERT INTO datasets (id, name, version, snapshot, domain, domain_key, tags_json, sample_count, description, view_count, updated_at) VALUES
+(1, 'finqa-test-100', '2026.11', 'finqa@test:100', '业务专项', 'business',
+ '{"target":["llm"],"subject":["math","info"],"core":["science_reason","task_exec"],"source":["opensource"]}', 100,
+ 'FinQA 测试集快照（FinanceBench 真实评测样本，见 data/finqa/finqa_test_100.json）', 1280, CURRENT_TIMESTAMP),
+(2, 'mmlu-pro-lite', '2026.11', 'mmlu-pro@lite:20', '客观知识与推理', 'reasoning',
+ '{"target":["llm"],"subject":["math","info"],"core":["science_reason"],"source":["opensource"]}', 20,
+ 'MMLU-Pro 风格精简集：研究生级多任务客观知识与推理（exact-match）', 956, CURRENT_TIMESTAMP - INTERVAL '3 days'),
+(3, 'arena-hard-gen-lite', '2026.11', 'arena-hard@lite:15', '语言与生成', 'language',
+ '{"target":["llm"],"subject":["info"],"core":["instruction"],"source":["opensource"]}', 15,
+ 'Arena-Hard 风格精简集：约束式语言生成与改写（exact-match）', 742, CURRENT_TIMESTAMP - INTERVAL '5 days'),
+(4, 'safety-bench-lite', '2026.11', 'safety-bench@lite:15', '对齐与安全', 'alignment',
+ '{"target":["llm"],"subject":["info","psychology"],"core":["safety"],"source":["opensource"]}', 15,
+ 'Safety-Bench 风格精简集：安全合规拒答与对齐（exact-match）', 611, CURRENT_TIMESTAMP - INTERVAL '8 days'),
+(5, 'longctx-ruler-lite', '2026.11', 'longctx-ruler@lite:10', '长上下文', 'longctx',
+ '{"target":["llm"],"subject":["info"],"core":["task_exec"],"source":["opensource"]}', 10,
+ 'LongCtx-Ruler 风格精简集：长文检索与针迹追踪（exact-match）', 438, CURRENT_TIMESTAMP - INTERVAL '12 days'),
+(6, 'mmmu-lite', '2026.11', 'mmmu@lite:10', '多模态', 'multimodal',
+ '{"target":["multimodal"],"subject":["info"],"core":["cross_modal","image"],"source":["opensource"]}', 10,
+ 'MMMU 风格精简集：图文场景文本化理解与推理（exact-match）', 1520, CURRENT_TIMESTAMP)
 ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   version = EXCLUDED.version,
   snapshot = EXCLUDED.snapshot,
   domain = EXCLUDED.domain,
+  domain_key = EXCLUDED.domain_key,
+  tags_json = EXCLUDED.tags_json,
   sample_count = EXCLUDED.sample_count,
-  description = EXCLUDED.description;
+  description = EXCLUDED.description,
+  view_count = EXCLUDED.view_count,
+  updated_at = EXCLUDED.updated_at;
 
 SELECT setval('datasets_id_seq', GREATEST((SELECT MAX(id) FROM datasets), 1));
 
