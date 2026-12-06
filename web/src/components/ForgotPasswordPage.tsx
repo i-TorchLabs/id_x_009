@@ -74,13 +74,13 @@ export default function ForgotPasswordPage() {
     };
 
     return (
-        <div className="relative h-screen overflow-hidden">
+        <div className="auth-shell">
             <div className="absolute top-4 right-4 z-50 flex items-center gap-0">
                 <LocaleToggle />
                 <ThemeToggle />
             </div>
 
-            <div className="grid h-full grid-cols-1 md:grid-cols-2">
+            <div className="grid h-full min-h-0 grid-cols-1 md:grid-cols-2">
                 <LeftPanel
                     isTyping={isTyping}
                     isPasswordFocused={false}
@@ -90,8 +90,11 @@ export default function ForgotPasswordPage() {
                 />
 
                 <div
-                    className="flex items-center justify-center p-8 md:p-10 theme-transition"
-                    style={{ background: "var(--bg)" }}
+                    className="flex items-center justify-center theme-transition min-h-0 min-w-0 overflow-y-auto"
+                    style={{
+                        background: "var(--bg)",
+                        padding: "clamp(24px, 4vw, 40px) clamp(16px, 4vw, 40px)",
+                    }}
                 >
                     <ForgotPasswordForm
                         email={email}

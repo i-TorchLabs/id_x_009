@@ -112,7 +112,7 @@ export default function RegisterPage() {
     };
 
     return (
-        <div className="relative h-screen overflow-hidden">
+        <div className="auth-shell">
             {/* 小屏无 LeftPanel 时仍显示左上角品牌；大屏由 LeftPanel 展示，此处隐藏避免重复 */}
             <div className="absolute top-4 left-4 z-50 flex items-center gap-2.5 md:hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -129,7 +129,7 @@ export default function RegisterPage() {
                 <ThemeToggle />
             </div>
 
-            <div className="grid h-full grid-cols-1 md:grid-cols-2">
+            <div className="grid h-full min-h-0 grid-cols-1 md:grid-cols-2">
                 <LeftPanel
                     isTyping={isTyping}
                     isPasswordFocused={isPasswordFocused}
@@ -139,8 +139,11 @@ export default function RegisterPage() {
                 />
 
                 <div
-                    className="flex items-center justify-center p-8 md:p-10 theme-transition"
-                    style={{ background: "var(--bg)" }}
+                    className="flex items-center justify-center theme-transition min-h-0 min-w-0 overflow-y-auto"
+                    style={{
+                        background: "var(--bg)",
+                        padding: "clamp(24px, 4vw, 40px) clamp(16px, 4vw, 40px)",
+                    }}
                 >
                     <RegisterForm
                         email={email}

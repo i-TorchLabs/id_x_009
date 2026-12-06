@@ -748,10 +748,36 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    const clampSidebarsToViewport = (vw: number) => {
+      // 侧栏宽度相对视口封顶，避免中等宽度桌面被固定 px 撑出横向滚动
+      const maxTag = Math.min(TAG_SIDEBAR_MAX, Math.max(TAG_SIDEBAR_MIN, Math.floor(vw * 0.26)));
+      const maxLeft = Math.min(GRAPH_LEFT_MAX, Math.max(GRAPH_LEFT_MIN, Math.floor(vw * 0.26)));
+      const maxRight = Math.min(GRAPH_RIGHT_MAX, Math.max(GRAPH_RIGHT_MIN, Math.floor(vw * 0.3)));
+      setTagSidebarWidth((w) => {
+        const next = Math.min(w, maxTag);
+        tagSidebarWidthRef.current = next;
+        return next;
+      });
+      setGraphLeftWidth((w) => {
+        const next = Math.min(w, maxLeft);
+        graphWidthsRef.current.left = next;
+        return next;
+      });
+      setGraphRightWidth((w) => {
+        const next = Math.min(w, maxRight);
+        graphWidthsRef.current.right = next;
+        return next;
+      });
+    };
+
     const check = () => {
-      const narrow = window.innerWidth < 1024;
+      const vw = window.innerWidth;
+      const narrow = vw < 1024;
       setIsNarrow(narrow);
-      if (!narrow) setMobileNavOpen(false);
+      if (!narrow) {
+        setMobileNavOpen(false);
+        clampSidebarsToViewport(vw);
+      }
     };
     check();
     window.addEventListener("resize", check);
@@ -2140,6 +2166,7 @@ export default function Home() {
                 key={p.modelId}
                 id={p.modelId}
                 vendor={p.vendor}
+                nameHint={p.name}
                 cx={cx}
                 cy={cy}
                 r={r}
@@ -3003,8 +3030,12 @@ export default function Home() {
       <nav
         className="nav-glass flex items-center justify-between shrink-0 z-50 sticky top-0"
         style={{
-          height: "48px",
-          padding: "0 24px",
+          height: "var(--workspace-nav-h)",
+          minHeight: "var(--workspace-nav-h)",
+          padding: "0 clamp(12px, 2vw, 24px)",
+          width: "100%",
+          maxWidth: "100%",
+          boxSizing: "border-box",
         }}
       >
         <div className="flex items-center gap-4" style={{ minWidth: 0 }}>
@@ -3184,18 +3215,13 @@ export default function Home() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.995 }}
             transition={{ duration: 0.35, ease }}
-            style={{ height: "100%" }}
+            style={{ height: "100%", minHeight: 0, minWidth: 0, width: "100%", maxWidth: "100%" }}
           >
             {activeTab === "leaderboard" && (
-              <div className="h-full overflow-y-auto">
-                <div
-                  className="workspace-page"
-                  style={{
-                    height: isNarrow ? undefined : "100%",
-                  }}
-                >
+              <div className={isNarrow ? "h-full workspace-page--scroll" : "h-full min-h-0 overflow-hidden"}>
+                <div className={`workspace-page${isNarrow ? "" : " workspace-page--fill"}`}>
                   {isNarrow && (
-                    <div style={{ marginBottom: SPACE[3] }}>
+                    <div style={{ marginBottom: SPACE[3], flexShrink: 0 }}>
                       <PillButton
                         small
                         fg={fg}
@@ -3210,14 +3236,7 @@ export default function Home() {
                     </div>
                   )}
                   <div
-                    style={{
-                      display: isNarrow ? "grid" : "flex",
-                      gridTemplateColumns: isNarrow ? "1fr" : undefined,
-                      gap: isNarrow ? 16 : 0,
-                      alignItems: "stretch",
-                      height: isNarrow ? undefined : "calc(100dvh - 92px)",
-                      minHeight: isNarrow ? undefined : 0,
-                    }}
+                    className={isNarrow ? "workspace-split workspace-split--stack" : "workspace-split"}
                   >
                     {(!isNarrow || showTagSidebar) && (
                       <div
@@ -3261,13 +3280,10 @@ export default function Home() {
                     )}
 
                     <div
+                      className="workspace-split__pane workspace-split__pane--grow"
                       style={{
-                        flex: isNarrow ? undefined : "1 1 auto",
                         width: isNarrow ? "100%" : undefined,
-                        minWidth: isNarrow ? 0 : 280,
                         height: isNarrow ? undefined : "100%",
-                        display: "flex",
-                        flexDirection: "column",
                       }}
                     >
                       <Card
@@ -3280,6 +3296,8 @@ export default function Home() {
                           flex: 1,
                           display: "flex",
                           flexDirection: "column",
+                          minWidth: 0,
+                          maxWidth: "100%",
                         }}
                       >
                         <div
@@ -3289,6 +3307,8 @@ export default function Home() {
                             boxSizing: "border-box",
                             overflow: "auto",
                             minHeight: 0,
+                            minWidth: 0,
+                            maxWidth: "100%",
                           }}
                         >
                           <div
@@ -3356,25 +3376,16 @@ export default function Home() {
             )}
 
             {activeTab === "graph" && (
-              <div className="h-full overflow-y-auto">
-                <div className="workspace-page" style={{ height: isNarrow ? undefined : "100%" }}>
+              <div className={isNarrow ? "h-full workspace-page--scroll" : "h-full min-h-0 overflow-hidden"}>
+                <div className={`workspace-page${isNarrow ? "" : " workspace-page--fill"}`}>
                   {isNarrow && (
-                    <div style={{ marginBottom: SPACE[3] }}>
+                    <div style={{ marginBottom: SPACE[3], flexShrink: 0 }}>
                       <PillButton small fg={fg} fg3={fg3} accent={accent} accentFg={accentFg} divider={divider} onClick={() => setShowFilterPanel((v) => !v)}>
                         {showFilterPanel ? tx("home.collapseFilter") : tx("home.expandFilter")}
                       </PillButton>
                     </div>
                   )}
-                  <div
-                    style={{
-                      display: isNarrow ? "grid" : "flex",
-                      gridTemplateColumns: isNarrow ? "1fr" : undefined,
-                      gap: isNarrow ? GRID_GAP : 0,
-                      alignItems: "stretch",
-                      height: isNarrow ? undefined : "calc(100dvh - 92px)",
-                      minHeight: isNarrow ? undefined : 0,
-                    }}
-                  >
+                  <div className={isNarrow ? "workspace-split workspace-split--stack" : "workspace-split"}>
                     {(!isNarrow || showFilterPanel) && (
                       <div
                         style={{
@@ -3402,19 +3413,36 @@ export default function Home() {
                     )}
 
                     <div
+                      className="workspace-split__pane workspace-split__pane--grow"
                       style={{
-                        flex: isNarrow ? undefined : "1 1 auto",
                         width: isNarrow ? "100%" : undefined,
-                        minWidth: isNarrow ? 0 : 280,
                         height: isNarrow ? undefined : "100%",
-                        display: "flex",
-                        flexDirection: "column",
                       }}
                     >
-                      <Card bg={panelBg} shadow={shadow} noPadding style={{ height: isNarrow ? undefined : "100%", minHeight: isNarrow ? "440px" : 0, flex: 1 }}>
-                        <div style={{ padding: "12px", height: isNarrow ? undefined : "100%", boxSizing: "border-box", minHeight: isNarrow ? "440px" : 0, position: "relative" }}>
+                      <Card
+                        bg={panelBg}
+                        shadow={shadow}
+                        noPadding
+                        style={{
+                          height: isNarrow ? undefined : "100%",
+                          minHeight: isNarrow ? "min(440px, 70dvh)" : 0,
+                          flex: 1,
+                          minWidth: 0,
+                          maxWidth: "100%",
+                        }}
+                      >
+                        <div
+                          style={{
+                            padding: "12px",
+                            height: isNarrow ? undefined : "100%",
+                            boxSizing: "border-box",
+                            minHeight: isNarrow ? "min(440px, 70dvh)" : 0,
+                            minWidth: 0,
+                            position: "relative",
+                          }}
+                        >
                           {graphLoading && graphData.points.length === 0 ? (
-                            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%", minHeight: "400px" }}>
+                            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%", minHeight: "min(400px, 60dvh)" }}>
                               <LoadingDots color="bg-current" />
                             </div>
                           ) : (
@@ -3456,13 +3484,8 @@ export default function Home() {
             )}
 
             {activeTab === "tasks" && (
-              <div className="h-full overflow-y-auto">
-                <div
-                  className="workspace-page"
-                  style={{
-                    height: isNarrow ? undefined : "100%",
-                  }}
-                >
+              <div className={isNarrow ? "h-full workspace-page--scroll" : "h-full min-h-0 overflow-hidden"}>
+                <div className={`workspace-page${isNarrow ? "" : " workspace-page--fill"}`}>
                   <Card
                     bg={panelBg}
                     shadow={shadow}
@@ -3470,8 +3493,11 @@ export default function Home() {
                     style={{
                       height: isNarrow ? undefined : "100%",
                       minHeight: 0,
+                      minWidth: 0,
+                      maxWidth: "100%",
                       display: "flex",
                       flexDirection: "column",
+                      flex: 1,
                     }}
                   >
                     <div
@@ -3481,6 +3507,7 @@ export default function Home() {
                         boxSizing: "border-box",
                         overflow: "auto",
                         minHeight: 0,
+                        minWidth: 0,
                       }}
                     >
                       {tasksPanel}
@@ -3491,13 +3518,8 @@ export default function Home() {
             )}
 
             {activeTab === "models" && (
-              <div className="h-full overflow-y-auto">
-                <div
-                  className="workspace-page"
-                  style={{
-                    height: isNarrow ? undefined : "100%",
-                  }}
-                >
+              <div className={isNarrow ? "h-full workspace-page--scroll" : "h-full min-h-0 overflow-hidden"}>
+                <div className={`workspace-page${isNarrow ? "" : " workspace-page--fill"}`}>
                   <Card
                     bg={panelBg}
                     shadow={shadow}
@@ -3505,8 +3527,11 @@ export default function Home() {
                     style={{
                       height: isNarrow ? undefined : "100%",
                       minHeight: 0,
+                      minWidth: 0,
+                      maxWidth: "100%",
                       display: "flex",
                       flexDirection: "column",
+                      flex: 1,
                     }}
                   >
                     <div
@@ -3516,6 +3541,7 @@ export default function Home() {
                         boxSizing: "border-box",
                         overflow: "auto",
                         minHeight: 0,
+                        minWidth: 0,
                       }}
                     >
                       {modelsPanel}
@@ -3526,15 +3552,10 @@ export default function Home() {
             )}
 
             {activeTab === "datasets" && (
-              <div className="h-full overflow-y-auto">
-                <div
-                  className="workspace-page"
-                  style={{
-                    height: isNarrow ? undefined : "100%",
-                  }}
-                >
+              <div className={isNarrow ? "h-full workspace-page--scroll" : "h-full min-h-0 overflow-hidden"}>
+                <div className={`workspace-page${isNarrow ? "" : " workspace-page--fill"}`}>
                   {isNarrow && (
-                    <div style={{ marginBottom: SPACE[3] }}>
+                    <div style={{ marginBottom: SPACE[3], flexShrink: 0 }}>
                       <PillButton
                         small
                         fg={fg}
@@ -3548,16 +3569,7 @@ export default function Home() {
                       </PillButton>
                     </div>
                   )}
-                  <div
-                    style={{
-                      display: isNarrow ? "grid" : "flex",
-                      gridTemplateColumns: isNarrow ? "1fr" : undefined,
-                      gap: isNarrow ? GRID_GAP : 0,
-                      alignItems: "stretch",
-                      height: isNarrow ? undefined : "calc(100dvh - 92px)",
-                      minHeight: isNarrow ? undefined : 0,
-                    }}
-                  >
+                  <div className={isNarrow ? "workspace-split workspace-split--stack" : "workspace-split"}>
                     {(!isNarrow || showTagSidebar) && (
                       <div
                         style={{
@@ -3600,10 +3612,9 @@ export default function Home() {
                     )}
 
                     <div
+                      className="workspace-split__pane workspace-split__pane--grow"
                       style={{
-                        flex: isNarrow ? undefined : "1 1 auto",
                         width: isNarrow ? "100%" : undefined,
-                        minWidth: isNarrow ? 0 : 280,
                         height: isNarrow ? undefined : "100%",
                         overflow: isNarrow ? undefined : "auto",
                       }}

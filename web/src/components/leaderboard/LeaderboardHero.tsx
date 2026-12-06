@@ -26,20 +26,24 @@ export default function LeaderboardHero({ points, tokens, t }: LeaderboardHeroPr
 
   return (
     <div
+      className="leaderboard-hero"
       style={{
         position: "relative",
         overflow: "hidden",
         borderRadius: 12,
-        padding: "24px",
+        padding: "clamp(16px, 2.4vw, 24px)",
         background: isDark
           ? "linear-gradient(135deg, #141416 0%, #1c1c1e 48%, #0a0a0a 100%)"
           : "linear-gradient(135deg, #1d1d1f 0%, #2c2c2e 45%, #111113 100%)",
         color: "#ffffff",
-        minHeight: 160,
+        minHeight: "clamp(140px, 22vw, 160px)",
         display: "grid",
         gridTemplateColumns: "minmax(0, 1fr) auto",
-        gap: 20,
+        gap: "clamp(12px, 2vw, 20px)",
         alignItems: "center",
+        width: "100%",
+        maxWidth: "100%",
+        boxSizing: "border-box",
       }}
     >
       <div

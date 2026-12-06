@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ScorePoint } from "@/api/graphql";
 import type { DesignTokens } from "@/utils/tokens";
 import { SF_DISPLAY, SF_MONO, SF_TEXT } from "@/utils/tokens";
@@ -14,6 +14,7 @@ import {
 } from "@/utils/domainLabels";
 import LeaderboardHero from "@/components/leaderboard/LeaderboardHero";
 import LeaderboardRankCharts from "@/components/leaderboard/LeaderboardRankCharts";
+import { VendorLegendDot } from "@/components/leaderboard/GraphVendorMark";
 
 export type LeaderboardSort = "score" | "value" | "cost" | "latency";
 
@@ -56,6 +57,95 @@ function formatCost(cost: number): string {
 
 function formatPrice(price: number | null): string {
   return price == null ? "—" : `$${price.toFixed(4)}`;
+}
+
+/** 统计卡主数值：按父容器宽高自动缩小字号，避免出格/截断不全 */
+function StatFitValue({
+  text,
+  color,
+  maxPx = 52,
+  minPx = 16,
+}: {
+  text: string;
+  color: string;
+  maxPx?: number;
+  minPx?: number;
+}) {
+  const boxRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<HTMLSpanElement>(null);
+  const [fontSize, setFontSize] = useState(maxPx);
+
+  useLayoutEffect(() => {
+    const box = boxRef.current;
+    const span = textRef.current;
+    if (!box || !span) return;
+
+    const fit = () => {
+      const availW = box.clientWidth;
+      const availH = box.clientHeight;
+      if (availW <= 0 || availH <= 0) return;
+
+      let lo = minPx;
+      let hi = maxPx;
+      let best = minPx;
+      while (lo <= hi) {
+        const mid = (lo + hi) >> 1;
+        span.style.fontSize = `${mid}px`;
+        const fits =
+          span.scrollWidth <= availW + 0.5 && span.scrollHeight <= availH + 0.5;
+        if (fits) {
+          best = mid;
+          lo = mid + 1;
+        } else {
+          hi = mid - 1;
+        }
+      }
+      span.style.fontSize = `${best}px`;
+      setFontSize(best);
+    };
+
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(box);
+    return () => ro.disconnect();
+  }, [text, maxPx, minPx]);
+
+  return (
+    <div
+      ref={boxRef}
+      title={text}
+      style={{
+        width: "100%",
+        maxWidth: "100%",
+        minWidth: 0,
+        height: "100%",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        overflow: "hidden",
+        boxSizing: "border-box",
+      }}
+    >
+      <span
+        ref={textRef}
+        style={{
+          fontFamily: SF_DISPLAY,
+          fontSize,
+          fontWeight: 600,
+          color,
+          letterSpacing: "-0.8px",
+          lineHeight: 1.05,
+          whiteSpace: "nowrap",
+          maxWidth: "100%",
+          overflow: "hidden",
+          textOverflow: "ellipsis",
+          textAlign: "center",
+        }}
+      >
+        {text}
+      </span>
+    </div>
+  );
 }
 
 export function AccessBadge({
@@ -321,54 +411,34 @@ export default function LeaderboardPanel({
             className="workspace-nested-tile"
             style={{
               background: nestBg,
-              padding: "40px 28px 34px",
+              padding: "clamp(20px, 3.2vw, 40px) clamp(12px, 2vw, 28px) clamp(18px, 2.8vw, 34px)",
               minHeight: 200,
+              minWidth: 0,
+              width: "100%",
+              maxWidth: "100%",
+              overflow: "hidden",
               display: "grid",
-              gridTemplateRows: "88px 28px",
+              gridTemplateRows: "minmax(64px, 88px) 28px",
               alignItems: "center",
-              justifyItems: "center",
+              justifyItems: "stretch",
               gap: 12,
               boxSizing: "border-box",
             }}
           >
+            <StatFitValue text={s.value} color={fg} maxPx={52} minPx={16} />
             <div
-              style={{
-                fontFamily: SF_DISPLAY,
-                fontSize: 52,
-                fontWeight: 600,
-                color: fg,
-                letterSpacing: "-0.8px",
-                lineHeight: 1,
-                width: "100%",
-                maxWidth: "100%",
-                height: 88,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                overflow: "hidden",
-                textOverflow: "ellipsis",
-                whiteSpace: "nowrap",
-                textAlign: "center",
-                padding: "0 8px",
-                boxSizing: "border-box",
-              }}
-              title={s.value}
-            >
-              {s.value}
-            </div>
-            <div
+              title={s.label}
               style={{
                 fontFamily: SF_TEXT,
-                fontSize: 16,
+                fontSize: "clamp(12px, 1.4vw, 16px)",
                 fontWeight: 500,
                 color: fg3,
                 letterSpacing: "-0.16px",
                 lineHeight: 1.3,
                 height: 28,
                 width: "100%",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
+                minWidth: 0,
+                display: "block",
                 textAlign: "center",
                 whiteSpace: "nowrap",
                 overflow: "hidden",
@@ -448,8 +518,15 @@ export default function LeaderboardPanel({
       ) : ranked.length === 0 ? (
         <div className="workspace-empty">{t("home.emptyLeaderboard")}</div>
       ) : (
-        <div style={{ overflowX: "auto", minHeight: 0 }}>
-          <table className="workspace-table" style={{ minWidth: compact ? 860 : 1100 }}>
+        <div style={{ overflowX: "auto", minHeight: 0, minWidth: 0, width: "100%", maxWidth: "100%" }}>
+          <table
+            className="workspace-table"
+            style={{
+              /* 宽表在容器内横滚；不撑破页面 */
+              minWidth: compact ? 720 : 960,
+              width: "100%",
+            }}
+          >
             <thead>
               <tr>
                 {onToggleCompare && <th style={{ width: 36 }} />}
@@ -513,7 +590,19 @@ export default function LeaderboardPanel({
                         {p.series}
                       </div>
                     </td>
-                    <td style={{ color: fg2, whiteSpace: "nowrap" }}>{p.vendor}</td>
+                    <td style={{ color: fg2, whiteSpace: "nowrap" }}>
+                      <span
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 8,
+                          minWidth: 0,
+                        }}
+                      >
+                        <VendorLegendDot vendor={p.vendor} nameHint={p.name} size={18} />
+                        <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{p.vendor}</span>
+                      </span>
+                    </td>
                     <td>
                       <AccessBadge access={p.accessType} tokens={tokens} t={t} />
                     </td>

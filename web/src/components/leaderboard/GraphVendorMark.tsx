@@ -7,6 +7,8 @@ import { vendorBrandColor, vendorLogoSrc } from "@/utils/vendorLogos";
 export interface GraphVendorMarkProps {
   id: string | number;
   vendor: string;
+  /** 模型名等 hint，厂商字段缺失时用于 Logo 兜底匹配 */
+  nameHint?: string;
   cx: number;
   cy: number;
   /** 半径（像素） */
@@ -30,6 +32,7 @@ export interface GraphVendorMarkProps {
 export default function GraphVendorMark({
   id,
   vendor,
+  nameHint,
   cx,
   cy,
   r,
@@ -45,11 +48,12 @@ export default function GraphVendorMark({
   onLeave,
   onClick,
 }: GraphVendorMarkProps) {
-  const brand = vendorBrandColor(vendor);
+  const brand = vendorBrandColor(vendor, nameHint);
   const clipId = `vendor-clip-${String(id)}`;
   const stroke = selected ? accent : onFrontier ? pareto : ring;
   const strokeW = selected || onFrontier || hovered ? 2.25 : 1.25;
   const glowR = r + (hovered ? 10 : selected ? 8 : 0);
+  const inset = Math.max(0.5, r * 0.08);
 
   return (
     <motion.g
@@ -79,13 +83,13 @@ export default function GraphVendorMark({
       <circle cx={cx} cy={cy} r={r} fill="#ffffff" />
 
       <image
-        href={vendorLogoSrc(vendor)}
-        x={cx - r}
-        y={cy - r}
-        width={r * 2}
-        height={r * 2}
+        href={vendorLogoSrc(vendor, nameHint)}
+        x={cx - r + inset}
+        y={cy - r + inset}
+        width={(r - inset) * 2}
+        height={(r - inset) * 2}
         clipPath={`url(#${clipId})`}
-        preserveAspectRatio="xMidYMid slice"
+        preserveAspectRatio="xMidYMid meet"
         style={{ pointerEvents: "none" }}
       />
 
@@ -120,14 +124,17 @@ export default function GraphVendorMark({
 
 export function VendorLegendDot({
   vendor,
+  nameHint,
   size = 16,
 }: {
   vendor: string;
+  nameHint?: string;
   size?: number;
 }) {
   return (
     <span
       aria-hidden
+      title={vendor}
       style={{
         display: "inline-flex",
         width: size,
@@ -141,11 +148,11 @@ export function VendorLegendDot({
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={vendorLogoSrc(vendor)}
+        src={vendorLogoSrc(vendor, nameHint)}
         alt=""
         width={size}
         height={size}
-        style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+        style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }}
       />
     </span>
   );

@@ -130,11 +130,31 @@
     box-sizing: border-box;
 }
 
+:root {
+    /* 工作台壳层：随视口流体缩放，避免不同分辨率「页面大小不一」 */
+    --workspace-nav-h: 48px;
+    --workspace-page-pad-x: clamp(12px, 2vw, 24px);
+    --workspace-page-pad-y: clamp(12px, 1.6vw, 20px);
+    --workspace-page-pad-b: clamp(16px, 2.2vw, 28px);
+    --workspace-content-max: min(1280px, 100%);
+    --workspace-column-max: min(980px, 100%);
+    --workspace-split-gap: 16px;
+}
+
+html {
+    height: 100%;
+    width: 100%;
+    overflow-x: clip;
+}
+
 html,
 body {
     margin: 0;
     padding: 0;
     min-height: 100%;
+    min-height: 100dvh;
+    width: 100%;
+    max-width: 100%;
     background: var(--bg);
     color: var(--fg);
     font-family:
@@ -147,6 +167,10 @@ body {
         sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    overflow-x: clip;
 }
 
 .theme-transition {
@@ -218,9 +242,25 @@ body {
     border-radius: 12px;
 }
 
+/* Hero：窄屏改为单列，避免右侧统计块挤出视口 */
+@media (max-width: 640px) {
+    .leaderboard-hero {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}
+
 /* 评测榜单顶部 4 统计卡：宽屏等列横排，窄屏 2×2，保持数值/标签行对齐 */
 .leaderboard-stat-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.leaderboard-stat-grid > * {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
 }
 
 @media (max-width: 960px) {
@@ -231,7 +271,7 @@ body {
 
 @media (max-width: 520px) {
     .leaderboard-stat-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -315,30 +355,113 @@ code {
     background-color: rgba(127, 127, 127, 0.07);
 }
 
-/* STANDARD-UI §8.3 全屏应用页内容柱 */
+/* STANDARD-UI §8.3 全屏应用页内容柱 · §13 响应式 */
 .workspace-shell {
     height: 100dvh;
+    max-height: 100dvh;
+    width: 100%;
+    max-width: 100%;
     display: flex;
     flex-direction: column;
     background: var(--bg);
+    overflow: hidden;
 }
 
 .workspace-main {
-    flex: 1;
+    flex: 1 1 auto;
     min-height: 0;
-    overflow: auto;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
 }
 
-/* /home 各子页外层：统一页边距（8px 网格 · STANDARD-UI §4） */
+/* /home 各子页外层：流体边距，随分辨率缩放 */
 .workspace-page {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     box-sizing: border-box;
-    padding: 20px 20px 28px;
+    padding: var(--workspace-page-pad-y) var(--workspace-page-pad-x)
+        var(--workspace-page-pad-b);
 }
 
-@media (max-width: 900px) {
-    .workspace-page {
-        padding: 16px 16px 24px;
+/* 分栏页：占满 main 剩余高度，用 flex 填满，禁止 calc(100dvh - N) */
+.workspace-page--fill {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.workspace-page--scroll {
+    height: 100%;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.workspace-split {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+}
+
+.workspace-split--stack {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--workspace-split-gap);
+    height: auto;
+    flex: none;
+    overflow: visible;
+}
+
+.workspace-split__pane {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.workspace-split__pane--grow {
+    flex: 1 1 auto;
+}
+
+.workspace-split__pane--fixed {
+    flex: 0 0 auto;
+}
+
+/* 认证页壳：与工作台统一 100dvh，避免 h-screen / 移动浏览器地址栏差 */
+.auth-shell {
+    position: relative;
+    height: 100dvh;
+    max-height: 100dvh;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+@media (max-width: 1023px) {
+    :root {
+        --workspace-page-pad-x: 16px;
+        --workspace-page-pad-y: 16px;
+        --workspace-page-pad-b: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --workspace-page-pad-x: 12px;
+        --workspace-page-pad-y: 12px;
+        --workspace-page-pad-b: 20px;
+        --workspace-nav-h: 48px;
     }
 }
 
@@ -354,10 +477,11 @@ code {
 }
 
 .workspace-column {
-    max-width: 980px;
+    max-width: var(--workspace-column-max);
     margin: 0 auto;
-    padding: 24px 24px 48px;
+    padding: clamp(16px, 2vw, 24px) clamp(12px, 2vw, 24px) clamp(32px, 4vw, 48px);
     width: 100%;
+    min-width: 0;
     box-sizing: border-box;
 }
 
@@ -645,7 +769,9 @@ button[data-active="true"] .nav-tab-icon {
 /* 认证右栏：轻微纵向呼吸，避免贴顶 */
 .auth-form-column {
     width: 100%;
-    max-width: 400px;
+    max-width: min(400px, 100%);
+    min-width: 0;
+    box-sizing: border-box;
     animation: auth-rise 0.45s cubic-bezier(0.25, 0.4, 0.25, 1) both;
 }
 

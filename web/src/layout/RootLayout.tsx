@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Providers } from "@/layout/Providers";
 import "@/assets/styles/globals.css";
 
@@ -11,6 +11,14 @@ export const metadata: Metadata = {
     },
 };
 
+/** 禁止移动端自动放大，保证各分辨率布局一致 */
+export const viewport: Viewport = {
+    width: "device-width",
+    initialScale: 1,
+    maximumScale: 5,
+    viewportFit: "cover",
+};
+
 export default function RootLayout({
     children,
 }: Readonly<{
@@ -18,7 +26,16 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en" className="antialiased" suppressHydrationWarning>
-            <body className="min-h-screen theme-transition" style={{ background: "var(--bg)", color: "var(--fg)" }}>
+            <body
+                className="theme-transition"
+                style={{
+                    background: "var(--bg)",
+                    color: "var(--fg)",
+                    minHeight: "100dvh",
+                    width: "100%",
+                    maxWidth: "100%",
+                }}
+            >
                 <Providers>{children}</Providers>
             </body>
         </html>

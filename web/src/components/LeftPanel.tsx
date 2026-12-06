@@ -28,7 +28,10 @@ export default function LeftPanel({
     : "rgba(60, 60, 60, 0.7)";
 
   return (
-    <div className="relative hidden md:flex flex-col justify-between px-10 py-10 overflow-hidden">
+    <div
+      className="relative hidden md:flex flex-col justify-between overflow-hidden min-h-0 min-w-0"
+      style={{ padding: "clamp(24px, 3vw, 40px)" }}
+    >
       {/* ── Background: vivid color blobs as blur source ── */}
       <div className="absolute inset-0 z-0">
         <div

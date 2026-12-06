@@ -143,7 +143,8 @@ export default function Dashboard() {
   const [datasetDetail, setDatasetDetail] = useState<DatasetItem | null>(null);
 
   useEffect(() => {
-    const mq = window.matchMedia("(max-width: 900px)");
+    /* 与 /home 一致：<1024 进入窄屏堆叠，避免同站断点不一致 */
+    const mq = window.matchMedia("(max-width: 1023px)");
     const sync = () => setIsNarrow(mq.matches);
     sync();
     mq.addEventListener("change", sync);
@@ -480,8 +481,14 @@ export default function Dashboard() {
       <nav
         className="nav-glass flex items-center justify-between shrink-0 z-50 sticky top-0"
         style={{
-          height: "48px",
-          padding: "0 24px",
+          height: "var(--workspace-nav-h)",
+          minHeight: "var(--workspace-nav-h)",
+          padding: "0 clamp(12px, 2vw, 24px)",
+          width: "100%",
+          maxWidth: "100%",
+          boxSizing: "border-box",
+          gap: 8,
+          overflow: "hidden",
         }}
       >
         <div className="flex items-center gap-2.5 min-w-0">
@@ -515,8 +522,8 @@ export default function Dashboard() {
             </div>
           </div>
         </div>
-        <div className="flex items-center gap-3 shrink-0">
-          <div className="flex items-center gap-1">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0">
+          <div className="flex items-center gap-1 min-w-0 overflow-x-auto" style={{ scrollbarWidth: "none" }}>
             {([
               ["leaderboard", tx("dashboard.viewLeaderboard")],
               ["graph", tx("dashboard.viewGraph")],
@@ -541,6 +548,7 @@ export default function Dashboard() {
                     padding: "5px 12px",
                     minHeight: 36,
                     cursor: "pointer",
+                    flexShrink: 0,
                   }}
                 >
                   {label}
@@ -580,8 +588,8 @@ export default function Dashboard() {
       </nav>
 
       <main
-        className="workspace-main"
-        style={{ padding: "20px", display: "flex", flexDirection: "column" }}
+        className="workspace-main workspace-page workspace-page--fill"
+        style={{ display: "flex", flexDirection: "column" }}
       >
         {view === "leaderboard" ? (
           <div
@@ -1036,6 +1044,7 @@ export default function Dashboard() {
                       key={p.modelId}
                       id={p.modelId}
                       vendor={p.vendor}
+                      nameHint={p.name}
                       cx={cx}
                       cy={cy}
                       r={r}

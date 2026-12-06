@@ -254,8 +254,8 @@ function VerticalBarChart({
                     }}
                   >
                     {/* 柱顶：国旗 + 数值（对齐 OpenCompass 柱状图） */}
-                    <img
-                      src={vendorFlagSrc(row.vendor)}
+                      <img
+                      src={vendorFlagSrc(row.vendor, row.name)}
                       alt=""
                       width={FLAG_W}
                       height={FLAG_H}
@@ -325,7 +325,7 @@ function VerticalBarChart({
                   }}
                 >
                   <img
-                    src={vendorLogoSrc(row.vendor)}
+                    src={vendorLogoSrc(row.vendor, row.name)}
                     alt={row.vendor}
                     width={LOGO_SIZE}
                     height={LOGO_SIZE}
@@ -334,7 +334,7 @@ function VerticalBarChart({
                       width: LOGO_SIZE,
                       height: LOGO_SIZE,
                       borderRadius: "50%",
-                      objectFit: "cover",
+                      objectFit: "contain",
                       background: "#fff",
                       boxShadow: isDark
                         ? "0 0 0 1px rgba(255,255,255,0.14)"
