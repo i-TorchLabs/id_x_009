@@ -7,6 +7,7 @@ from unittest import mock
 from x_models.id_x_009.src.services.llm_client import (
     LLMConfig,
     LLMConfigurationError,
+    LLMProviderError,
     OpenAICompatibleLLMClient,
 )
 
@@ -64,6 +65,30 @@ class LLMAdapterTests(unittest.TestCase):
         self.assertEqual(result.requested_model, "deepseek-v4-flash-0731")
         self.assertEqual(self.fake.completions.payload["max_tokens"], 64)
         self.assertFalse(self.fake.completions.payload["stream"])
+
+    def test_empty_completion_can_preserve_response_metadata_for_scoring(self):
+        async def empty_completion(**kwargs):
+            return SimpleNamespace(
+                id="empty-response",
+                model="test",
+                choices=[SimpleNamespace(
+                    message=SimpleNamespace(content=None), finish_reason="stop"
+                )],
+                usage=SimpleNamespace(prompt_tokens=15, completion_tokens=1, total_tokens=16),
+            )
+
+        self.fake.completions.create = empty_completion
+        messages = [{"role": "user", "content": "test"}]
+        with self.assertRaises(LLMProviderError):
+            asyncio.run(self.adapter.chat(model="test", messages=messages))
+
+        adapter = OpenAICompatibleLLMClient(
+            self.config, client=self.fake, allow_empty_response=True
+        )
+        result = asyncio.run(adapter.chat(model="test", messages=messages))
+        self.assertEqual(result.answer, "")
+        self.assertEqual(result.response_id, "empty-response")
+        self.assertEqual(result.total_tokens, 16)
 
     def test_list_models(self):
         models = asyncio.run(self.adapter.list_models())

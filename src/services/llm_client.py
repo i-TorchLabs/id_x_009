@@ -221,8 +221,12 @@ class LLMChatResult:
 class OpenAICompatibleLLMClient:
     """Async adapter for gateways implementing POST /v1/chat/completions."""
 
-    def __init__(self, config: Optional[LLMConfig] = None, *, client: Any = None) -> None:
+    def __init__(
+        self, config: Optional[LLMConfig] = None, *, client: Any = None,
+        allow_empty_response: bool = False,
+    ) -> None:
         self.config = config or LLMConfig.from_env()
+        self._allow_empty_response = allow_empty_response
         if client is not None:
             self._client = client
         else:
@@ -327,9 +331,11 @@ class OpenAICompatibleLLMClient:
             if isinstance(reasoning_content, str) and reasoning_content.strip():
                 content = reasoning_content
         if not isinstance(content, str) or not content.strip():
-            raise LLMProviderError(
-                "模型未返回可评分的文本内容（可能返回了工具调用、拒答空内容或非文本模态）"
-            )
+            if not self._allow_empty_response:
+                raise LLMProviderError(
+                    "模型未返回可评分的文本内容（可能返回了工具调用、拒答空内容或非文本模态）"
+                )
+            content = ""
 
         usage = getattr(response, "usage", None)
         return LLMChatResult(

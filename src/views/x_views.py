@@ -1486,7 +1486,7 @@ async def _run_domain_eval(
             f"latency_ms={evaluation.latency_ms} tokens={evaluation.total_tokens}"
         )
 
-    async with OpenAICompatibleLLMClient(llm_config) as client:
+    async with OpenAICompatibleLLMClient(llm_config, allow_empty_response=True) as client:
         logger.info(f"{tag} LLM 客户端已就绪 | 开始能力域评测循环")
         evaluations = await evaluate_samples(
             client,
