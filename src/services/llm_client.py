@@ -1,7 +1,7 @@
 """OpenAI-compatible asynchronous LLM client for id_x_009.
 
-The adapter deliberately keeps provider credentials outside the database and
-source tree. It targets the OpenAI Chat Completions protocol exposed by the
+The adapter accepts per-model or environment credentials. It targets the
+OpenAI Chat Completions protocol exposed by the
 ChinaRouter gateway; model-level feature support must still be checked against
 GET /v1/models and by a controlled smoke test.
 """
@@ -27,6 +27,16 @@ class LLMProviderError(RuntimeError):
     def __init__(self, message: str, *, status_code: Optional[int] = None) -> None:
         super().__init__(message)
         self.status_code = status_code
+
+
+def _runtime_options_from_env() -> tuple[float, int, str]:
+    try:
+        timeout = float(os.getenv("ID009_LLM_TIMEOUT_SECONDS", "300"))
+        retries = int(os.getenv("ID009_LLM_MAX_RETRIES", "0"))
+    except ValueError as exc:
+        raise LLMConfigurationError("LLM timeout/retry 环境变量格式不正确") from exc
+    token_parameter = os.getenv("ID009_LLM_TOKEN_PARAMETER", "max_tokens").strip()
+    return timeout, retries, token_parameter
 
 
 def _redact(value: str) -> str:
@@ -141,12 +151,7 @@ class LLMConfig:
             "ID009_LLM_BASE_URL", "https://api.chinarouter.net/v1"
         ).strip().rstrip("/")
         api_key = os.getenv("ID009_LLM_API_KEY", "").strip()
-        try:
-            timeout_seconds = float(os.getenv("ID009_LLM_TIMEOUT_SECONDS", "300"))
-            max_retries = int(os.getenv("ID009_LLM_MAX_RETRIES", "0"))
-        except ValueError as exc:
-            raise LLMConfigurationError("LLM timeout/retry 环境变量格式不正确") from exc
-        token_parameter = os.getenv("ID009_LLM_TOKEN_PARAMETER", "max_tokens").strip()
+        timeout_seconds, max_retries, token_parameter = _runtime_options_from_env()
         return cls(
             base_url=base_url,
             api_key=api_key,
@@ -164,20 +169,20 @@ class LLMConfig:
         fallback_env: bool = True,
     ) -> "LLMConfig":
         """Build config from per-model endpoint fields, optionally falling back to env."""
-        env = cls.from_env() if fallback_env else None
         resolved_base = (base_url or "").strip().rstrip("/")
         resolved_key = (api_key or "").strip()
+        if fallback_env:
+            resolved_base = resolved_base or os.getenv(
+                "ID009_LLM_BASE_URL", "https://api.chinarouter.net/v1"
+            ).strip().rstrip("/")
+            resolved_key = resolved_key or os.getenv("ID009_LLM_API_KEY", "").strip()
         if not resolved_base:
-            if env is None or not env.base_url:
-                raise LLMConfigurationError("未配置模型 Base-Url / ID009_LLM_BASE_URL")
-            resolved_base = env.base_url
+            raise LLMConfigurationError("未配置模型 Base-Url / ID009_LLM_BASE_URL")
         if not resolved_key:
-            if env is None or not env.api_key:
-                raise LLMConfigurationError("未配置模型 API-Key / ID009_LLM_API_KEY")
-            resolved_key = env.api_key
-        timeout_seconds = env.timeout_seconds if env is not None else 300.0
-        max_retries = env.max_retries if env is not None else 0
-        token_parameter = env.token_parameter if env is not None else "max_tokens"
+            raise LLMConfigurationError("未配置模型 API-Key / ID009_LLM_API_KEY")
+        if not fallback_env:
+            return cls(base_url=resolved_base, api_key=resolved_key)
+        timeout_seconds, max_retries, token_parameter = _runtime_options_from_env()
         return cls(
             base_url=resolved_base,
             api_key=resolved_key,

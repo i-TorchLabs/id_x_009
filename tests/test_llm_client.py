@@ -69,6 +69,32 @@ class LLMAdapterTests(unittest.TestCase):
         models = asyncio.run(self.adapter.list_models())
         self.assertEqual(models, ["deepseek-v4-flash-0731"])
 
+    def test_model_credentials_work_without_global_key(self):
+        with mock.patch.dict(os.environ, {
+            "ID009_LLM_BASE_URL": "http://localhost/ignored",
+            "ID009_LLM_TIMEOUT_SECONDS": "45",
+            "ID009_LLM_MAX_RETRIES": "2",
+            "ID009_LLM_TOKEN_PARAMETER": "max_completion_tokens",
+        }, clear=True):
+            config = LLMConfig.from_endpoint(
+                base_url="https://example.com/v1/", api_key="model-test-key"
+            )
+        self.assertEqual(config.base_url, "https://example.com/v1")
+        self.assertEqual(config.api_key, "model-test-key")
+        self.assertEqual(config.timeout_seconds, 45)
+        self.assertEqual(config.max_retries, 2)
+        self.assertEqual(config.token_parameter, "max_completion_tokens")
+
+    def test_model_endpoint_can_use_global_key(self):
+        with mock.patch.dict(os.environ, {"ID009_LLM_API_KEY": "global-test-key"}, clear=True):
+            config = LLMConfig.from_endpoint(base_url="https://example.com/v1")
+        self.assertEqual(config.api_key, "global-test-key")
+
+    def test_missing_model_and_global_key_is_reported(self):
+        with mock.patch.dict(os.environ, {}, clear=True):
+            with self.assertRaisesRegex(LLMConfigurationError, "ID009_LLM_API_KEY"):
+                LLMConfig.from_endpoint(base_url="https://example.com/v1")
+
     def test_reasoning_content_is_used_when_content_is_empty(self):
         self.fake.completions.create = self._reasoning_response
         result = asyncio.run(self.adapter.chat(
