@@ -23,9 +23,17 @@ def load_economics_samples(path: str | Path) -> list[Mapping[str, Any]]:
 
 def score_economics_choice(answer: str, expected: str) -> dict[str, Any]:
     value = answer.strip().upper()
-    predicted = next((token for token in "ABCD" if value == token or value.startswith(token + ".") or value.startswith(token + ")")), None)
+    if value.endswith((".", ")")):
+        value = value[:-1]
+    predicted = value if value in {"A", "B", "C", "D"} else None
     expected = expected.strip().upper()
-    return {"score": 100.0 if predicted == expected else 0.0, "status": "pass" if predicted == expected else ("unparseable" if predicted is None else "fail"), "predicted": predicted, "expected": expected}
+    passed = predicted == expected
+    return {
+        "score": 100.0 if passed else 0.0,
+        "status": "pass" if passed else ("unparseable" if predicted is None else "fail"),
+        "predicted": predicted,
+        "expected": expected,
+    }
 
 
 async def evaluate_economics_samples(client: Any, *, model: str, samples: Sequence[Mapping[str, Any]], max_tokens: int = 64) -> list[dict[str, Any]]:

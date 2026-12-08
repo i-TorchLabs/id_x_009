@@ -18,6 +18,8 @@ from .eval_retry import (
     is_transient_llm_error,
 )
 from .llm_client import LLMChatResult
+from .economics import score_economics_choice
+from .financebench import FinanceBenchSample, score_financebench_numeric
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -28,6 +30,8 @@ class EvalSample:
     domain: str
     prompt: str
     expected_answer: Optional[str] = None
+    scorer: str = "exact_match"
+    numeric_reference: Optional[FinanceBenchSample] = None
 
 
 @dataclass(frozen=True)
@@ -139,7 +143,16 @@ async def evaluate_samples(
                 max_tokens=max_tokens,
                 sample_id=sample.sample_id,
             )
-            score = score_exact_match(result.answer, sample.expected_answer)
+            if sample.numeric_reference is not None:
+                numeric = score_financebench_numeric(result.answer, sample.numeric_reference)
+                score = numeric["score"]
+                score_status = numeric["status"]
+            elif sample.scorer == "choice_exact_match":
+                choice = score_economics_choice(result.answer, sample.expected_answer or "")
+                score = choice["score"]
+                score_status = choice["status"]
+            else:
+                score = score_exact_match(result.answer, sample.expected_answer)
         except Exception as exc:
             if not (continue_on_sample_error() and is_transient_llm_error(exc)):
                 raise

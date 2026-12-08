@@ -78,6 +78,7 @@ from x_models.id_x_009.src.services.llm_client import (
     OpenAICompatibleLLMClient,
 )
 from x_models.id_x_009.src.services.financebench import (
+    FinanceBenchSample,
     evaluate_financebench_samples,
     load_financebench_samples,
 )
@@ -1316,11 +1317,34 @@ async def _load_task_dataset_samples(
         domain = _normalize_domain_key(row.domain)
         if domain not in _REAL_EVAL_DOMAINS:
             continue
+        try:
+            metadata = json.loads(row.metadata_json or "{}")
+        except ValueError:
+            metadata = {}
+        metadata = metadata if isinstance(metadata, dict) else {}
+        numeric_reference = None
+        if metadata.get("scorer") == "finqa_numeric":
+            numeric_reference = FinanceBenchSample(
+                sample_id=str(row.sample_id),
+                prompt=str(row.prompt),
+                context=(),
+                expected_answer=str(row.expected_answer),
+                expected_value=float(row.expected_answer),
+                absolute_tolerance=float(metadata["absolute_tolerance"]),
+                unit=metadata["unit"],
+                business_module=domain,
+            )
         samples.append(
             EvalSample(
                 sample_id=str(row.sample_id),
                 domain=domain,
                 prompt=str(row.prompt or ""),
+                scorer=(
+                    "choice_exact_match"
+                    if metadata.get("scorer") == "choice_exact_match"
+                    else "exact_match"
+                ),
+                numeric_reference=numeric_reference,
                 expected_answer=(
                     str(row.expected_answer)
                     if row.expected_answer is not None

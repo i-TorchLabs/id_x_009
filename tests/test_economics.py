@@ -11,6 +11,10 @@ class EconomicsTests(unittest.TestCase):
         self.assertEqual(score_economics_choice("A.", "A")["status"], "pass")
         self.assertEqual(score_economics_choice("The answer is C", "A")["status"], "unparseable")
 
+    def test_rejects_ambiguous_or_explanatory_answers(self):
+        for answer in ("A. or B", "A and C", "Apple", ""):
+            self.assertEqual(score_economics_choice(answer, "A")["status"], "unparseable")
+
     def test_loads_samples_wrapper(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "samples.json"
