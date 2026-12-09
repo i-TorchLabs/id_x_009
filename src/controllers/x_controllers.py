@@ -5,6 +5,7 @@ from strawberry.types import Info
 
 from x_models.id_x_009.src.schemas.x_schemas import (
     AuthResponseType,
+    ComparisonBoardType,
     CreateTaskInput,
     CreateTaskResultType,
     DatasetFilterInput,
@@ -26,6 +27,7 @@ from x_models.id_x_009.src.schemas.x_schemas import (
     UpdateModelInput,
     EvalTaskType,
 )
+from x_models.id_x_009.src.services.comparison_boards import comparison_boards
 from x_models.id_x_009.src.views.x_views import (
     require_auth,
     view_create_task,
@@ -52,6 +54,10 @@ from x_models.id_x_009.src.views.x_views import (
 
 @strawberry.type
 class Query:
+    @strawberry.field(description="按快照和实测样本集合比较模型（公开只读）")
+    async def comparison_boards(self) -> list[ComparisonBoardType]:
+        return await comparison_boards()
+
     @strawberry.field(description="健康检查")
     async def health(self) -> HealthType:
         return await view_health()

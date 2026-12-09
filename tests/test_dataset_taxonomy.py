@@ -29,6 +29,10 @@ class DatasetTaxonomyTests(unittest.TestCase):
             tags = resolve_tags(domain_key="business", name=name)
             self.assertEqual(tags["source"], ["selfdev"], msg=name)
 
+    def test_reviewed_release_uses_upstream_source(self):
+        tags = resolve_tags(name="finqa-reviewed-test-100", tags={"source": ["selfdev"]})
+        self.assertEqual(tags["source"], ["opensource"])
+
     def test_matches_tag_filter_and_or(self):
         tags = resolve_tags(domain_key="multimodal")
         self.assertTrue(matches_tag_filter(tags, target=["multimodal"]))

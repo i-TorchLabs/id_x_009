@@ -129,6 +129,8 @@ def tags_for_name(name: Optional[str]) -> Optional[dict[str, list[str]]]:
     if not name:
         return None
     lowered = name.lower()
+    if lowered == "finqa-reviewed-test-100":
+        return {d: list(DOMAIN_TAXONOMY["business"][d]) for d in TAG_DIMS}
     for needles, tags in NAME_TAXONOMY_OVERRIDES:
         if any(needle in lowered for needle in needles):
             return {d: list(tags[d]) for d in TAG_DIMS}

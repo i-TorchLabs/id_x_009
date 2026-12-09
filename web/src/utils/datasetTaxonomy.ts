@@ -122,6 +122,7 @@ export function resolveDatasetTags(input: {
   tags?: Partial<DatasetTagIds> | null;
 }): DatasetTagIds {
   const name = (input.name || "").toLowerCase();
+  if (name === "finqa-reviewed-test-100") return DOMAIN_TAXONOMY.business;
   for (const rule of NAME_TAXONOMY_OVERRIDES) {
     if (rule.match.test(name)) {
       return { ...rule.tags };

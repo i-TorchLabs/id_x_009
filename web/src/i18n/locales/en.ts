@@ -1,6 +1,34 @@
 import type { MessageTree } from "@/i18n/types";
 
 const en: MessageTree = {
+  comparison: {
+    "legacy": "Historical scoring version unrecorded",
+    "unknownVendor": "Unspecified",
+    "vendors": "Models by vendor",
+    "bands": "Models by score range",
+    "title": "Model performance and value",
+    "loading": "Loading comparable runs…",
+    "retry": "Retry",
+    "empty": "No comparable runs with complete sample scores.",
+    "group": "Evaluation cohort",
+    "samples": "{n} samples",
+    "scope": "Same snapshot and samples, latest complete run per model. {n} models, {p} with positive estimated costs.",
+    "rating": "Score",
+    "score": "Top score",
+    "value": "Best value",
+    "noCost": "Cost unavailable",
+    "perUsd": "{n} points / USD",
+    "distribution": "Explore model distribution",
+    "view": "View",
+    "user": "User · score and budget",
+    "technical": "Technical · latency and throughput",
+    "model": "Model",
+    "backend": "Vendor / backend",
+    "latency": "P50 latency (ms)",
+    "throughput": "Output tokens/s",
+    "cost": "Estimated run cost (USD)",
+    "efficiency": "Score / USD"
+  },
   common: {
     productName: "OpenProbe",
     email: "Email",

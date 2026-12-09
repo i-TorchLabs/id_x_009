@@ -395,3 +395,25 @@ class ScoreGraphFilterInput:
         default=None,
         description="榜单模式：LATEST（默认，每模型最新）| TODAY（每模型当日最新，无则回退最新）",
     )
+
+
+@strawberry.type
+class ComparisonModelType:
+    model_id: int
+    name: str
+    vendor: str
+    backend: str
+    score: float
+    cost_usd: Optional[float]
+    latency_ms: Optional[float]
+    throughput: Optional[float]
+    task_uid: str
+
+
+@strawberry.type
+class ComparisonBoardType:
+    key: str
+    snapshots: List[str]
+    scoring_protocol: str
+    sample_count: int
+    models: List[ComparisonModelType]

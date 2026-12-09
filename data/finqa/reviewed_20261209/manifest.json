@@ -1,0 +1,200 @@
+{
+  "source_revision": "0f16e2867befa6840783e58be38c9efb9229d742",
+  "source_sha256": "831dbfb2e785dbc227f895ce3f24046433467aec67b09db2bd6ac7692a8a30dc",
+  "sample_count": 100,
+  "sample_ids": [
+    "finqa-test-e1c9f7811452",
+    "finqa-test-acfe04c26624",
+    "finqa-test-de3dae22c687",
+    "finqa-test-6a0a9214b9b5",
+    "finqa-test-2abb235e9a89",
+    "finqa-test-763309de6a53",
+    "finqa-test-8bb4ab46ef91",
+    "finqa-test-05ac1aeac6a5",
+    "finqa-test-92c883982ac5",
+    "finqa-test-78819f2d153e",
+    "finqa-test-9e62bb7f5975",
+    "finqa-test-2b3fcab9cc38",
+    "finqa-test-4207556fb048",
+    "finqa-test-7b20681ede0b",
+    "finqa-test-7c4c812a0573",
+    "finqa-test-ead8f69d1c82",
+    "finqa-test-cc59c46e0f31",
+    "finqa-test-78c7526f2fbd",
+    "finqa-test-dc1e48e17e83",
+    "finqa-test-06b04720de63",
+    "finqa-test-645a44f8823b",
+    "finqa-test-9178d6cac26f",
+    "finqa-test-e65143dc88a7",
+    "finqa-test-fefc26fe34ec",
+    "finqa-test-fb17972e2db1",
+    "finqa-test-72fb73c21a23",
+    "finqa-test-bb4583a74e41",
+    "finqa-test-74d3d24f79e6",
+    "finqa-test-13d30a465763",
+    "finqa-test-e5f2911c838c",
+    "finqa-test-0420ee2beae1",
+    "finqa-test-88e78f13e330",
+    "finqa-test-1c76e90f3a69",
+    "finqa-test-d156c21f252d",
+    "finqa-test-df7b636cd0f3",
+    "finqa-test-957c5c8e56f1",
+    "finqa-test-4a9556837085",
+    "finqa-test-a125b488aa45",
+    "finqa-test-b3e3115f6a3e",
+    "finqa-test-924d4c5a575b",
+    "finqa-test-cee1ebebe32e",
+    "finqa-test-93370a0ff03a",
+    "finqa-test-329513c79ce9",
+    "finqa-test-6b2817a835a9",
+    "finqa-test-eddc02a919f4",
+    "finqa-test-1f5040dda57e",
+    "finqa-test-80a7584f6642",
+    "finqa-test-5799c7d6df6e",
+    "finqa-test-7a9a375f1f2b",
+    "finqa-test-1014c132c234",
+    "finqa-test-3e954b01b9d2",
+    "finqa-test-e63d489d1a77",
+    "finqa-test-d2fc7e451eb0",
+    "finqa-test-822ff594e758",
+    "finqa-test-96264a52376f",
+    "finqa-test-f30ad1512d0f",
+    "finqa-test-05c140cbf214",
+    "finqa-test-a0703a4a3bf2",
+    "finqa-test-79e9ebcc4bed",
+    "finqa-test-6a15fb045ce0",
+    "finqa-test-14df78c829d1",
+    "finqa-test-fb29785cc832",
+    "finqa-test-7b9472dc9e05",
+    "finqa-test-ee76ee81a35f",
+    "finqa-test-240da5c6d8b8",
+    "finqa-test-d897c136baef",
+    "finqa-test-7ca400a609bd",
+    "finqa-test-50004c21a67c",
+    "finqa-test-9ee2290467ba",
+    "finqa-test-5dbdd27d79cb",
+    "finqa-test-ad23cc74b897",
+    "finqa-test-f3a48f78e5cb",
+    "finqa-test-ed4e0f3ff682",
+    "finqa-test-643580e4acb1",
+    "finqa-test-b30ef21ec4ed",
+    "finqa-test-fdff106ed619",
+    "finqa-test-835dfcba9c18",
+    "finqa-test-b8c5b1a1e9b1",
+    "finqa-test-1586c0aa2fe4",
+    "finqa-test-a6ae67fbe774",
+    "finqa-test-031a46cf3632",
+    "finqa-test-0054d80bfa01",
+    "finqa-test-89d55fc3130c",
+    "finqa-test-51d85a4508a9",
+    "finqa-test-ed9ed5d62a1a",
+    "finqa-test-b7d119df8034",
+    "finqa-test-f8edeeb81dac",
+    "finqa-test-725bd60bf03d",
+    "finqa-test-00c887341e1f",
+    "finqa-test-fb528a17ddb5",
+    "finqa-test-1a4a317080f1",
+    "finqa-test-007e34f1b811",
+    "finqa-test-22399bb67079",
+    "finqa-test-7b5ee724a783",
+    "finqa-test-b4c12d7cdc37",
+    "finqa-test-d00005c03d4e",
+    "finqa-test-ba5578033cba",
+    "finqa-test-50b8c76a4102",
+    "finqa-test-90a206be89cd",
+    "finqa-test-08e22b8fc5d3"
+  ],
+  "excluded": [
+    {
+      "sample_id": "finqa-test-c404cd450fbd",
+      "reasons": [
+        "program_answer_disagreement"
+      ]
+    },
+    {
+      "sample_id": "finqa-test-6120d0a76767",
+      "reasons": [
+        "program_answer_disagreement"
+      ]
+    },
+    {
+      "sample_id": "finqa-test-6cfee9fec274",
+      "reasons": [
+        "program_answer_disagreement"
+      ]
+    },
+    {
+      "sample_id": "finqa-test-9ac52a48f23d",
+      "reasons": [
+        "program_answer_disagreement"
+      ]
+    },
+    {
+      "sample_id": "finqa-test-41eaa4a00505",
+      "reasons": [
+        "program_answer_disagreement"
+      ]
+    },
+    {
+      "sample_id": "finqa-test-0e9e4ced6510",
+      "reasons": [
+        "program_answer_disagreement"
+      ]
+    },
+    {
+      "sample_id": "finqa-test-5a4e0a129983",
+      "reasons": [
+        "program_answer_disagreement"
+      ]
+    },
+    {
+      "sample_id": "finqa-test-33ed54b3f9fd",
+      "reasons": [
+        "program_answer_disagreement"
+      ]
+    },
+    {
+      "sample_id": "finqa-test-3ea5115deadd",
+      "reasons": [
+        "program_answer_disagreement"
+      ]
+    },
+    {
+      "sample_id": "finqa-test-f2b7abf841e8",
+      "reasons": [
+        "program_answer_disagreement"
+      ]
+    },
+    {
+      "sample_id": "finqa-test-74569e8d3c40",
+      "reasons": [
+        "program_answer_disagreement"
+      ]
+    },
+    {
+      "sample_id": "finqa-test-53f8e2e3f2e7",
+      "reasons": [
+        "could not convert string to float: 'worldwide'"
+      ]
+    },
+    {
+      "sample_id": "finqa-test-f7aa500bde27",
+      "reasons": [
+        "could not convert string to float: 'total'"
+      ]
+    }
+  ],
+  "added": [
+    "finqa-test-fb528a17ddb5",
+    "finqa-test-1a4a317080f1",
+    "finqa-test-007e34f1b811",
+    "finqa-test-22399bb67079",
+    "finqa-test-7b5ee724a783",
+    "finqa-test-b4c12d7cdc37",
+    "finqa-test-d00005c03d4e",
+    "finqa-test-ba5578033cba",
+    "finqa-test-50b8c76a4102",
+    "finqa-test-90a206be89cd",
+    "finqa-test-08e22b8fc5d3"
+  ]
+}

@@ -8,23 +8,42 @@ import re
 from collections import Counter
 from decimal import Decimal
 from pathlib import Path
+from statistics import mean
 
 
-def execute(program):
+def table_values(label, context):
+    matches = [
+        row for block in context for row in block.get("table", [])
+        if row and str(row[0]).strip().casefold() == label.strip().casefold()
+    ]
+    if len(matches) != 1:
+        raise ValueError("ambiguous_table_row")
+    return [float(str(cell).strip().replace("$", "").replace(",", "")) for cell in matches[0][1:]]
+
+
+def execute(program, context=()):
     values = []
     operations = re.findall(r'(\w+)\(([^()]*)\)', program)
     if not operations or re.sub(r'\w+\([^()]*\)|[\s,]', '', program):
         raise ValueError('invalid_program')
     for op, arguments in operations:
-        if op.startswith('table_'):
-            raise ValueError('table_program_needs_review')
+        if op in {"table_average", "table_max"}:
+            label, _, selection = arguments.rpartition(",")
+            if selection.strip() != "none":
+                raise ValueError("table_program_needs_review")
+            cells = table_values(label, context)
+            if not cells or not all(math.isfinite(cell) for cell in cells):
+                raise ValueError("invalid_table_values")
+            values.append(mean(cells) if op == "table_average" else max(cells))
+            continue
         args = []
         for token in arguments.split(','):
             token = token.strip()
             if token.startswith('#'):
                 args.append(values[int(token[1:])])
             else:
-                args.append(float(token.removeprefix('const_').replace(',', '')))
+                number = token.removeprefix("const_").replace(",", "")
+                args.append(float(number[:-1]) / 100 if number.endswith("%") else float(number))
         if len(args) != 2:
             raise ValueError('invalid_arguments')
         a, b = args
@@ -59,8 +78,11 @@ def screen(records):
             expected = float(answer.replace('%', '').replace(',', ''))
             precision = Decimal(answer.replace('%', '').replace(',', '')).as_tuple().exponent
             tolerance = 0.5 * 10 ** precision
-            computed = execute(gold.get('gold_program', ''))
-            compared = computed * 100 if '%' in answer else computed
+            program = gold.get("gold_program", "")
+            computed = execute(program, model_input.get("context", []))
+            # FinQA sometimes expresses the final percentage scaling in the program.
+            already_scaled = re.search(r"multiply\(#\d+,\s*const_100\)\s*$", program)
+            compared = computed * 100 if "%" in answer and not already_scaled else computed
             if not math.isfinite(expected) or abs(compared - expected) > tolerance + 1e-8:
                 reasons.append('program_answer_disagreement')
             else:

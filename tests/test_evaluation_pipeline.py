@@ -37,6 +37,30 @@ class EvaluationPipelineTests(unittest.TestCase):
         )
         self.assertEqual(score_exact_match("Answer: 323", "323"), 100.0)
 
+    def test_registered_scorers_use_metadata_and_keep_gold_out_of_prompts(self):
+        class AnswerClient(FakeClient):
+            answer = "101"
+
+            async def chat(self, **kwargs):
+                result = await super().chat(**kwargs)
+                self.messages = kwargs["messages"]
+                result.answer = self.answer
+                return result
+
+        client = AnswerClient()
+        row = SimpleNamespace(sample_id="f1", prompt="Compute the value.", expected_answer="100",
+                              metadata_json='{"scorer":"finqa_numeric","absolute_tolerance":2}')
+        sample = EvalSample.from_dataset_row(row, "business")
+        evaluation, = asyncio.run(evaluate_samples(client, model="test", samples=[sample]))
+        self.assertEqual((evaluation.score, evaluation.score_status), (100.0, "pass"))
+        self.assertEqual(client.messages, [{"role": "user", "content": row.prompt}])
+        row.expected_answer = "A"
+        row.metadata_json = '{"scorer":"choice_exact_match"}'
+        sample = EvalSample.from_dataset_row(row, "business")
+        client.answer = "B. Option A is incorrect."
+        evaluation, = asyncio.run(evaluate_samples(client, model="test", samples=[sample]))
+        self.assertEqual((evaluation.score, evaluation.score_status), (0.0, "fail"))
+
     def test_evaluate_samples_and_aggregate(self):
         samples = [
             EvalSample(
