@@ -3616,10 +3616,36 @@ export default function Home() {
                       style={{
                         width: isNarrow ? "100%" : undefined,
                         height: isNarrow ? undefined : "100%",
-                        overflow: isNarrow ? undefined : "auto",
                       }}
                     >
-                      {datasetsPanel}
+                      <Card
+                        bg={panelBg}
+                        shadow={shadow}
+                        noPadding
+                        style={{
+                          height: isNarrow ? undefined : "100%",
+                          minHeight: 0,
+                          flex: 1,
+                          display: "flex",
+                          flexDirection: "column",
+                          minWidth: 0,
+                          maxWidth: "100%",
+                        }}
+                      >
+                        <div
+                          style={{
+                            padding: PANEL_PAD,
+                            height: isNarrow ? undefined : "100%",
+                            boxSizing: "border-box",
+                            overflow: "auto",
+                            minHeight: 0,
+                            minWidth: 0,
+                            maxWidth: "100%",
+                          }}
+                        >
+                          {datasetsPanel}
+                        </div>
+                      </Card>
                     </div>
                   </div>
                 </div>
