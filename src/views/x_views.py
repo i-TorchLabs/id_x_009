@@ -136,6 +136,15 @@ def _progress_pct(index: int, total: int) -> int:
 
 def _classify_eval_error(exc: Exception) -> str:
     message = str(exc).lower()
+    # 渠道/模型不可用优先于泛化的 SCORING_ERROR（后者会误匹配含 answer/score 的包装文案）
+    if "no available channel" in message or "无可用渠道" in message:
+        return "UPSTREAM_NO_CHANNEL"
+    if "model_not_found" in message:
+        return "MODEL_NOT_FOUND"
+    if "invalid model identifier" in message or "does not offer model" in message:
+        return "MODEL_NOT_FOUND"
+    if "model" in message and ("not found" in message or "unavailable" in message):
+        return "MODEL_NOT_FOUND"
     if "timeout" in message or "timed out" in message:
         return "UPSTREAM_TIMEOUT"
     if "connection error" in message or "apiconnectionerror" in message:
@@ -144,18 +153,14 @@ def _classify_eval_error(exc: Exception) -> str:
         return "AUTHENTICATION_FAILED"
     if "quota" in message or "pre_consume_token_quota_failed" in message:
         return "QUOTA_EXCEEDED"
-    if "no available channel" in message or "无可用渠道" in message:
-        return "UPSTREAM_NO_CHANNEL"
     if "429" in message or "rate limit" in message:
         return "RATE_LIMITED"
-    if "model" in message and ("not found" in message or "unavailable" in message):
-        return "MODEL_NOT_FOUND"
-    if "invalid model identifier" in message or "does not offer model" in message:
-        return "MODEL_NOT_FOUND"
     if "400" in message or "badrequesterror" in message:
         return "INVALID_PARAMETER"
     if "token" in message and "usage" in message:
         return "MISSING_USAGE"
+    if "上游失败过多" in message or "skipped=" in message:
+        return "UPSTREAM_ALL_FAILED"
     if "score" in message or "answer" in message:
         return "SCORING_ERROR"
     return "UNKNOWN"
@@ -1500,9 +1505,14 @@ async def _run_domain_eval(
     aggregate = aggregate_scores(evaluations, weights)
     domain_scores = aggregate["domain_scores"]
     if not domain_scores:
+        first_err = next(
+            (item.error for item in evaluations if item.error),
+            None,
+        )
+        hint = f" | 首条上游错误: {first_err}" if first_err else ""
         raise RuntimeError(
             "能力域评测没有可评分样本（缺少 expected_answer、全部未命中，"
-            f"或上游失败过多 skipped={skipped}/{len(evaluations)}）"
+            f"或上游失败过多 skipped={skipped}/{len(evaluations)}）{hint}"
         )
     composite = aggregate["composite_score"]
     if composite is None:

@@ -7,6 +7,7 @@ from x_models.id_x_009.src.services.eval_retry import (
     chat_with_sample_retries,
     classify_sample_error_status,
     continue_on_sample_error,
+    is_permanent_llm_error,
     is_transient_llm_error,
 )
 from x_models.id_x_009.src.services.evaluation_pipeline import (
@@ -48,6 +49,43 @@ class EvalRetryTests(unittest.TestCase):
         )
         self.assertTrue(is_transient_llm_error(exc))
         self.assertEqual(classify_sample_error_status(exc), "timeout")
+
+    def test_no_channel_503_is_permanent(self):
+        exc = LLMProviderError(
+            "模型请求失败（InternalServerError, HTTP 503）：Error code: 503 - "
+            "{'error': {'code': 'model_not_found', "
+            "'message': 'No available channel for model qwen3.8-flash under group auto', "
+            "'type': 'new_api_error'}}"
+        )
+        self.assertTrue(is_permanent_llm_error(exc))
+        self.assertFalse(is_transient_llm_error(exc))
+        self.assertEqual(classify_sample_error_status(exc), "model_unavailable")
+
+    def test_evaluate_samples_aborts_on_permanent_channel_error(self):
+        client = FlakyClient(
+            failures=99,
+            error=LLMProviderError(
+                "模型请求失败（InternalServerError, HTTP 503）："
+                "No available channel for model qwen3.8-flash"
+            ),
+        )
+        sample = EvalSample(
+            sample_id="q1",
+            domain="business",
+            prompt="Capital?",
+            expected_answer="paris",
+        )
+        with mock.patch.dict(
+            "os.environ",
+            {
+                "ID009_EVAL_SAMPLE_MAX_RETRIES": "2",
+                "ID009_EVAL_CONTINUE_ON_SAMPLE_ERROR": "true",
+            },
+            clear=False,
+        ):
+            with self.assertRaises(LLMProviderError):
+                asyncio.run(evaluate_samples(client, model="qwen3.8-flash", samples=[sample]))
+        self.assertEqual(client.calls, 1)
 
     def test_chat_with_sample_retries_recovers(self):
         client = FlakyClient(failures=2)

@@ -15,10 +15,19 @@ class DatasetTaxonomyTests(unittest.TestCase):
         self.assertEqual(normalize_domain_key(domain_key="multimodal"), "multimodal")
 
     def test_resolve_tags_for_business(self):
-        tags = resolve_tags(domain="业务专项", domain_key="business", name="finqa-test-100")
+        tags = resolve_tags(domain="业务专项", domain_key="business", name="other-biz")
         self.assertIn("llm", tags["target"])
         self.assertIn("opensource", tags["source"])
         self.assertIn("science_reason", tags["core"])
+
+    def test_resolve_tags_selfdev_overrides(self):
+        for name in (
+            "finqa-test-100",
+            "mmlu-accounting-test-20",
+            "mmlu-economics-test-60",
+        ):
+            tags = resolve_tags(domain_key="business", name=name)
+            self.assertEqual(tags["source"], ["selfdev"], msg=name)
 
     def test_matches_tag_filter_and_or(self):
         tags = resolve_tags(domain_key="multimodal")

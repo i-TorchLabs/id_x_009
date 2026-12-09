@@ -189,6 +189,7 @@ const zh: MessageTree = {
         official: "官方自建",
         collab: "合作共建",
         opensource: "开源收录",
+        selfdev: "自研",
       },
     },
     capabilityRadar: "能力雷达",

@@ -44,8 +44,22 @@ export const DATASET_TAG_OPTIONS: Record<
     { id: "official", i18nKey: "home.dsTag.source.official" },
     { id: "collab", i18nKey: "home.dsTag.source.collab" },
     { id: "opensource", i18nKey: "home.dsTag.source.opensource" },
+    { id: "selfdev", i18nKey: "home.dsTag.source.selfdev" },
   ],
 };
+
+/** 按数据集名称覆盖来源等标签（优先于能力域默认） */
+const NAME_TAXONOMY_OVERRIDES: { match: RegExp; tags: DatasetTagIds }[] = [
+  {
+    match: /finqa|accounting|economics/i,
+    tags: {
+      target: ["llm"],
+      subject: ["math", "info"],
+      core: ["science_reason", "task_exec"],
+      source: ["selfdev"],
+    },
+  },
+];
 
 export const DATASET_TAG_DIM_I18N: Record<DatasetTagDim, string> = {
   target: "home.dsTag.dimTarget",
@@ -107,6 +121,12 @@ export function resolveDatasetTags(input: {
   domainKey?: string | null;
   tags?: Partial<DatasetTagIds> | null;
 }): DatasetTagIds {
+  const name = (input.name || "").toLowerCase();
+  for (const rule of NAME_TAXONOMY_OVERRIDES) {
+    if (rule.match.test(name)) {
+      return { ...rule.tags };
+    }
+  }
   if (input.tags) {
     const fromApi: DatasetTagIds = {
       target: [...(input.tags.target || [])],
@@ -123,7 +143,6 @@ export function resolveDatasetTags(input: {
   if (key && DOMAIN_TAXONOMY[key]) {
     return DOMAIN_TAXONOMY[key];
   }
-  const name = (input.name || "").toLowerCase();
   if (name.includes("mmmu") || name.includes("mmbench") || name.includes("vision")) {
     return DOMAIN_TAXONOMY.multimodal;
   }

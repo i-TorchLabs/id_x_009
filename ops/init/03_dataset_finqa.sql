@@ -2,14 +2,18 @@
 -- do not hand-edit; regenerate with: python scripts/seed_eval_datasets.py --update-seed-sql
 \c id_x_009
 
--- dataset: finqa-test-100 / finqa@test:100 / samples=100
-INSERT INTO datasets (id, name, version, snapshot, domain, sample_count, description) VALUES
-(1, 'finqa-test-100', '2026.11', 'finqa@test:100', '业务专项', 100, 'FinQA 测试集快照（FinanceBench 真实评测样本，见 data/finqa/finqa_test_100.json）')
+-- dataset: finqa-test-100 / finqa@test:100 / samples=100；来源标签=自研(selfdev)
+INSERT INTO datasets (id, name, version, snapshot, domain, domain_key, tags_json, sample_count, description) VALUES
+(1, 'mmlu-finqa-test-100', '2026.11', 'mmlu-finqa-test-100-a8763f49', 'business', 'business',
+ '{"target":["llm"],"subject":["math","info"],"core":["science_reason","task_exec"],"source":["selfdev"]}',
+ 100, 'FinQA 测试集快照（FinanceBench 真实评测样本，见 data/finqa/finqa_test_100.json）')
 ON CONFLICT (id) DO UPDATE SET
   name = EXCLUDED.name,
   version = EXCLUDED.version,
   snapshot = EXCLUDED.snapshot,
   domain = EXCLUDED.domain,
+  domain_key = EXCLUDED.domain_key,
+  tags_json = EXCLUDED.tags_json,
   sample_count = EXCLUDED.sample_count,
   description = EXCLUDED.description;
 

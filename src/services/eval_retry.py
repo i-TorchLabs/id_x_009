@@ -27,6 +27,20 @@ _TRANSIENT_MARKERS = (
     "504",
 )
 
+# 网关常以 HTTP 503 包一层「无渠道 / model_not_found」——这类不应按瞬时错误重试刷样本。
+_PERMANENT_MARKERS = (
+    "no available channel",
+    "无可用渠道",
+    "model_not_found",
+    "does not offer model",
+    "invalid model identifier",
+    "model not found",
+    "authenticationerror",
+    "invalid api key",
+    "incorrect api key",
+    "401",
+)
+
 
 def _env_int(name: str, default: int) -> int:
     raw = os.getenv(name, "").strip()
@@ -69,7 +83,17 @@ def continue_on_sample_error() -> bool:
     return _env_flag("ID009_EVAL_CONTINUE_ON_SAMPLE_ERROR", True)
 
 
+def is_permanent_llm_error(exc: BaseException) -> bool:
+    """配置/路由类失败：重试无意义，应让任务立即失败。"""
+    message = str(exc).lower()
+    name = type(exc).__name__.lower()
+    haystack = f"{name} {message}"
+    return any(marker in haystack for marker in _PERMANENT_MARKERS)
+
+
 def is_transient_llm_error(exc: BaseException) -> bool:
+    if is_permanent_llm_error(exc):
+        return False
     message = str(exc).lower()
     name = type(exc).__name__.lower()
     haystack = f"{name} {message}"
@@ -78,6 +102,17 @@ def is_transient_llm_error(exc: BaseException) -> bool:
 
 def classify_sample_error_status(exc: BaseException) -> str:
     message = str(exc).lower()
+    if is_permanent_llm_error(exc):
+        if "401" in message or "authentication" in message or "api key" in message:
+            return "auth_error"
+        if (
+            "no available channel" in message
+            or "无可用渠道" in message
+            or "model_not_found" in message
+            or "model not found" in message
+        ):
+            return "model_unavailable"
+        return "error"
     if "timeout" in message or "timed out" in message or "apitimeouterror" in type(exc).__name__.lower():
         return "timeout"
     if "429" in message or "rate limit" in message:
@@ -162,6 +197,7 @@ __all__ = [
     "classify_sample_error_status",
     "continue_on_sample_error",
     "error_chat_placeholder",
+    "is_permanent_llm_error",
     "is_transient_llm_error",
     "sample_max_retries",
     "sample_retry_backoff_seconds",

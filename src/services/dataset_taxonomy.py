@@ -57,6 +57,19 @@ DOMAIN_TAXONOMY: dict[str, dict[str, list[str]]] = {
     },
 }
 
+# 按数据集名称覆盖四维标签（优先于能力域默认；FinQA / 会计 / 经济 → 自研）
+NAME_TAXONOMY_OVERRIDES: tuple[tuple[tuple[str, ...], dict[str, list[str]]], ...] = (
+    (
+        ("finqa", "accounting", "economics"),
+        {
+            "target": ["llm"],
+            "subject": ["math", "info"],
+            "core": ["science_reason", "task_exec"],
+            "source": ["selfdev"],
+        },
+    ),
+)
+
 DOMAIN_LABEL_TO_KEY: dict[str, str] = {
     "客观知识与推理": "reasoning",
     "语言与生成": "language",
@@ -111,6 +124,17 @@ def normalize_domain_key(
     return None
 
 
+def tags_for_name(name: Optional[str]) -> Optional[dict[str, list[str]]]:
+    """按数据集名称返回覆盖标签；无匹配时返回 None。"""
+    if not name:
+        return None
+    lowered = name.lower()
+    for needles, tags in NAME_TAXONOMY_OVERRIDES:
+        if any(needle in lowered for needle in needles):
+            return {d: list(tags[d]) for d in TAG_DIMS}
+    return None
+
+
 def resolve_tags(
     *,
     domain: Optional[str] = None,
@@ -118,7 +142,10 @@ def resolve_tags(
     name: Optional[str] = None,
     tags: Optional[Mapping[str, Any]] = None,
 ) -> dict[str, list[str]]:
-    """优先使用显式 tags，否则按 domain_key / domain / name 推导。"""
+    """名称覆盖优先（FinQA/会计/经济 → 自研），其次显式 tags，再按 domain 推导。"""
+    by_name = tags_for_name(name)
+    if by_name is not None:
+        return by_name
     normalized = normalize_tags(tags)
     if any(normalized[d] for d in TAG_DIMS):
         return normalized

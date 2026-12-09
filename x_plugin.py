@@ -103,6 +103,7 @@ class _Idx009Plugin:
             DOMAIN_LABEL_TO_KEY,
             normalize_domain_key,
             resolve_tags,
+            tags_for_name,
             tags_to_json,
         )
 
@@ -122,15 +123,19 @@ class _Idx009Plugin:
             )
             if not key and row["domain"] in DOMAIN_LABEL_TO_KEY:
                 key = DOMAIN_LABEL_TO_KEY[row["domain"]]
-            # 已有非空 tags_json 时保留；否则写入推导结果
-            tags_json = row["tags_json"]
-            if not tags_json:
-                tags = resolve_tags(
-                    domain=row["domain"],
-                    domain_key=key,
-                    name=row["name"],
-                )
-                tags_json = tags_to_json(tags)
+            # 名称覆盖（如 FinQA/会计/经济 → 自研）优先；否则保留已有 tags，空则推导
+            name_override = tags_for_name(row["name"])
+            if name_override is not None:
+                tags_json = tags_to_json(name_override)
+            else:
+                tags_json = row["tags_json"]
+                if not tags_json:
+                    tags = resolve_tags(
+                        domain=row["domain"],
+                        domain_key=key,
+                        name=row["name"],
+                    )
+                    tags_json = tags_to_json(tags)
             view_count = int(row["view_count"] or 0)
             if view_count <= 0 and row["id"] in seed_views:
                 view_count = seed_views[row["id"]]

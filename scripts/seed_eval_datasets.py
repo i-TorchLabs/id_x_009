@@ -43,6 +43,7 @@ def _spec_tags_json(spec: dict[str, Any]) -> str:
         domain=spec.get("domain_label"),
         domain_key=spec.get("domain_key"),
         name=spec.get("name"),
+        tags=spec.get("tags"),
     )
     return tags_to_json(tags)
 
@@ -113,6 +114,12 @@ BUSINESS_DATASET = {
     "snapshot": "finqa@test:100",
     "domain_label": "业务专项",
     "domain_key": "business",
+    "tags": {
+        "target": ["llm"],
+        "subject": ["math", "info"],
+        "core": ["science_reason", "task_exec"],
+        "source": ["selfdev"],
+    },
     "description": "FinQA 测试集快照（FinanceBench 真实评测样本，见 data/finqa/finqa_test_100.json）",
     "json_name": "finqa_business_eval.json",
     "sql_file": "03_dataset_business.sql",

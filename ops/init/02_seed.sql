@@ -19,7 +19,7 @@ ON CONFLICT (email) DO UPDATE SET
 -- 六能力域数据集元数据（样本明细见 03–08；含四维标签 / 浏览量 / 更新时间）
 INSERT INTO datasets (id, name, version, snapshot, domain, domain_key, tags_json, sample_count, description, view_count, updated_at) VALUES
 (1, 'finqa-test-100', '2026.11', 'finqa@test:100', '业务专项', 'business',
- '{"target":["llm"],"subject":["math","info"],"core":["science_reason","task_exec"],"source":["opensource"]}', 100,
+ '{"target":["llm"],"subject":["math","info"],"core":["science_reason","task_exec"],"source":["selfdev"]}', 100,
  'FinQA 测试集快照（FinanceBench 真实评测样本，见 data/finqa/finqa_test_100.json）', 1280, CURRENT_TIMESTAMP),
 (2, 'mmlu-pro-lite', '2026.11', 'mmlu-pro@lite:20', '客观知识与推理', 'reasoning',
  '{"target":["llm"],"subject":["math","info"],"core":["science_reason"],"source":["opensource"]}', 20,

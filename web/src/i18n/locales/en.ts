@@ -189,6 +189,7 @@ const en: MessageTree = {
         official: "Official",
         collab: "Collaboration",
         opensource: "Open-source",
+        selfdev: "In-house",
       },
     },
     capabilityRadar: "Capability radar",
