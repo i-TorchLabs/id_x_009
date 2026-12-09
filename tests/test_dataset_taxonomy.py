@@ -29,6 +29,12 @@ class DatasetTaxonomyTests(unittest.TestCase):
             tags = resolve_tags(domain_key="business", name=name)
             self.assertEqual(tags["source"], ["selfdev"], msg=name)
 
+    def test_business_suite_subject_filters(self):
+        for subject in ("finance", "economics", "accounting", "marketing", "management"):
+            tags = resolve_tags(name=f"business-suite-{subject}-100")
+            self.assertEqual(tags["subject"], [subject])
+            self.assertTrue(matches_tag_filter(tags, subject=[subject], source=["opensource"]))
+
     def test_reviewed_release_uses_upstream_source(self):
         tags = resolve_tags(name="finqa-reviewed-test-100", tags={"source": ["selfdev"]})
         self.assertEqual(tags["source"], ["opensource"])

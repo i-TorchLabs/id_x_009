@@ -192,6 +192,11 @@ const en: MessageTree = {
         physicsAi: "Physical AI",
       },
       subject: {
+        finance: "Finance",
+        economics: "Economics",
+        accounting: "Accounting",
+        marketing: "Marketing",
+        management: "Management",
         math: "Math",
         stats: "Statistics",
         physics: "Physics",

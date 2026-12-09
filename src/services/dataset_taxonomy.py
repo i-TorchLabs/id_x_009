@@ -124,11 +124,19 @@ def normalize_domain_key(
     return None
 
 
+BUSINESS_SUITE_SUBJECTS = {
+    f"business-suite-{subject}-100": subject
+    for subject in ("finance", "economics", "accounting", "marketing", "management")
+}
+
+
 def tags_for_name(name: Optional[str]) -> Optional[dict[str, list[str]]]:
     """按数据集名称返回覆盖标签；无匹配时返回 None。"""
     if not name:
         return None
     lowered = name.lower()
+    if lowered in BUSINESS_SUITE_SUBJECTS:
+        return {**DOMAIN_TAXONOMY["business"], "subject": [BUSINESS_SUITE_SUBJECTS[lowered]]}
     if lowered == "finqa-reviewed-test-100":
         return {d: list(DOMAIN_TAXONOMY["business"][d]) for d in TAG_DIMS}
     for needles, tags in NAME_TAXONOMY_OVERRIDES:

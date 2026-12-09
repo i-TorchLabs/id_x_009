@@ -192,6 +192,11 @@ const zh: MessageTree = {
         physicsAi: "物理智能",
       },
       subject: {
+        finance: "金融学",
+        economics: "经济学",
+        accounting: "会计学",
+        marketing: "市场营销学",
+        management: "管理学",
         math: "数学",
         stats: "统计学",
         physics: "物理学",

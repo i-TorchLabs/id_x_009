@@ -2,6 +2,8 @@ import { normalizeDomainKey, type DomainKey } from "@/utils/domainLabels";
 
 /** OpenCompass 风格四维标签（评测对象 / 学科领域 / 核心领域 / 来源） */
 
+const BUSINESS_SUBJECTS = ["finance", "economics", "accounting", "marketing", "management"] as const;
+
 export const DATASET_TAG_DIMS = ["target", "subject", "core", "source"] as const;
 export type DatasetTagDim = (typeof DATASET_TAG_DIMS)[number];
 
@@ -19,6 +21,7 @@ export const DATASET_TAG_OPTIONS: Record<
     { id: "physics_ai", i18nKey: "home.dsTag.target.physicsAi" },
   ],
   subject: [
+    ...BUSINESS_SUBJECTS.map(id => ({ id, i18nKey: `home.dsTag.subject.${id}` })),
     { id: "math", i18nKey: "home.dsTag.subject.math" },
     { id: "stats", i18nKey: "home.dsTag.subject.stats" },
     { id: "physics", i18nKey: "home.dsTag.subject.physics" },
@@ -122,6 +125,8 @@ export function resolveDatasetTags(input: {
   tags?: Partial<DatasetTagIds> | null;
 }): DatasetTagIds {
   const name = (input.name || "").toLowerCase();
+  const subject = BUSINESS_SUBJECTS.find(id => name === `business-suite-${id}-100`);
+  if (subject) return { ...DOMAIN_TAXONOMY.business, subject: [subject] };
   if (name === "finqa-reviewed-test-100") return DOMAIN_TAXONOMY.business;
   for (const rule of NAME_TAXONOMY_OVERRIDES) {
     if (rule.match.test(name)) {

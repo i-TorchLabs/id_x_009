@@ -1,0 +1,2102 @@
+[
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0002",
+    "discipline": "economics",
+    "prompt": "At a Nash equilibrium,\nA. the supply curve intersects the demand curve\nB. neither party has an incentive to deviate from his or her strategy\nC. the marginal revenue curve intersects the marginal cost curve\nD. the equilibrium is unstable and each party would like to switch strategies\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 2,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0003",
+    "discipline": "economics",
+    "prompt": "You are told that the cross-price elasticity between goods X and Y is +2.0. This means that\nA. goods X and Y are normal goods.\nB. goods X and Y are inferior goods.\nC. goods X and Y are complementary goods.\nD. goods X and Y are substitute goods.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 3,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0004",
+    "discipline": "economics",
+    "prompt": "An externality\nA. causes the equilibrium price to be artificially high\nB. causes the equilibrium price to be artificially low\nC. exists when markets cannot reach equilibrium\nD. results in an equilibrium that does not maximize the total benefit to society\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 4,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0007",
+    "discipline": "economics",
+    "prompt": "Which of the following is not the basis for a wage differential?\nA. Higher risk job.\nB. Investment in human capital.\nC. Increase in production of SUVs.\nD. Racial discrimination.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 7,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0010",
+    "discipline": "economics",
+    "prompt": "Which of the following is most likely an example of production inputs that can be adjusted in the long run, but not in the short run?\nA. Amount of wood used to make a desk.\nB. Number of pickles put on a sandwich.\nC. The size of a McDonald’s kitchen.\nD. Number of teacher’s assistants in local high schools.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 10,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0012",
+    "discipline": "economics",
+    "prompt": "Which of the following is most likely to result in a shift to the right in the demand curve for orange juice?\nA. A bumper crop of oranges in Florida\nB. A decrease in the price of Tang\nC. Expectations of lower future prices for orange juice\nD. Expectations of higher future income among juice drinkers\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 12,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0013",
+    "discipline": "economics",
+    "prompt": "Which of the following statements is accurate in regard to a perfectly competitive firm?\nA. Demand is downward-sloping.\nB. The demand curve lies above the marginal revenue curve.\nC. Price is determined by the equilibrium in the entire market.\nD. Average revenue differs from price.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 13,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0014",
+    "discipline": "economics",
+    "prompt": "Economists use the term \"capital\" to mean\nA. money.\nB. plant and equipment.\nC. where the central government is located.\nD. the center of the economy.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 14,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0015",
+    "discipline": "economics",
+    "prompt": "Ray and Dorothy can both cook and can both pull weeds in the garden on a Saturday afternoon. For every hour of cooking, Ray can pull 50 weeds and Dorothy can pull 100 weeds. Based on this information,\nA. Ray pulls weeds, since he has absolute advantage in cooking.\nB. Dorothy pulls weeds, since she has absolute advantage in cooking.\nC. Dorothy cooks, since she has comparative advantage in cooking.\nD. Ray cooks, since he has comparative advantage in cooking.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 15,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0016",
+    "discipline": "economics",
+    "prompt": "Your aunt runs a small firm from her home making apple pies. She hires some friends to help her. Which of the following situations would most likely increase her demand for labor?\nA. The price of apple peelers/corers rises.\nB. Your aunt’s friends gossip all day, slowing their dough-making process.\nC. There is a sale on ovens.\nD. A new study reveals that apples increase your risk of cancer.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 16,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0019",
+    "discipline": "economics",
+    "prompt": "Marginal cost (MC) is equal to average variable cost (AVC) and average total cost (ATC) when:\nA. marginal cost (MC) intersects AVC and ATC at their maximum points.\nB. AVC and ATC intersect MC at its maximum point.\nC. MC intersects AVC and ATC at their minimum points.\nD. AVC and ATC intersect MC at its minimum point.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 19,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0022",
+    "discipline": "economics",
+    "prompt": "Which of the following is characteristic of oligopoly? I. Formidable barriers to entry. II. Price (P) = Marginal Revenue (MR). III. Relatively few sellers.\nA. I only.\nB. II only.\nC. III only.\nD. I and III only.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 22,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0043",
+    "discipline": "economics",
+    "prompt": "With capital fixed at one unit with 1, 2, 3 units of labor added in equal successive units, production of the output increases from 300 (1 unit of labor), to 350 (2 units of labor) to 375 (3 units of labor). Which of the following is a correct interpretation?\nA. This is long run increasing returns to scale.\nB. This is long run decreasing returns to scale.\nC. This is long run constant returns to scale.\nD. This is short run diminishing marginal productivity.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 43,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0044",
+    "discipline": "economics",
+    "prompt": "Which of the following is the best example of a public good?\nA. Private violin lessons\nB. The volunteer fire department in your community\nC. A $1 ticket for admission to a museum\nD. A bag of potato chips\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 44,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0053",
+    "discipline": "economics",
+    "prompt": "When price elasticity of demand is greater than 1, demand is\nA. perfectly inelastic.\nB. elastic.\nC. inelastic.\nD. unit elastic.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 53,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0054",
+    "discipline": "economics",
+    "prompt": "Which of the following tax systems is designed to redistribute income from the wealthy to the poor?\nA. A progressive tax system\nB. A regressive tax system\nC. A proportional tax system\nD. An excise tax system\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 54,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0063",
+    "discipline": "economics",
+    "prompt": "Economics is a social science that\nA. is primarily concerned with money.\nB. is primarily concerned with how resources are used.\nC. relies solely on the scientific method for analysis.\nD. is primarily concerned with maximizing spiritual well-being.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 63,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0066",
+    "discipline": "economics",
+    "prompt": "If the price of one good (A) increases and the quantity demanded of another good (B) increases, the two goods are\nA. substitute goods.\nB. complement goods.\nC. inferior goods.\nD. normal goods.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 66,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0067",
+    "discipline": "economics",
+    "prompt": "Which of the following statements is true for a firm in a perfectly competitive industry?\nA. Total revenue increases and then decreases.\nB. Marginal revenue is decreasing.\nC. Average revenue is initially negative and then becomes positive.\nD. Average revenue equals marginal revenue.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 67,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0073",
+    "discipline": "economics",
+    "prompt": "A competitive market for coffee, a normal good, is currently in equilibrium. Which of the following would most likely result in an increase in the demand for coffee?\nA. Consumer income falls.\nB. The price of tea rises.\nC. The wage of coffee plantation workers falls.\nD. Technology in the harvesting of coffee beans improves.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 73,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0098",
+    "discipline": "economics",
+    "prompt": "Which of the following will increase wages for tuba makers?\nA. An increase in the number of graduates at tuba maker training school\nB. An increase in the price of tubas\nC. An increase in the price of tuba lessons\nD. An increase in the tax on tubas\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 98,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0109",
+    "discipline": "economics",
+    "prompt": "Firms with the following market structure(s) maximize profits by producing where marginal cost equals marginal revenue, if at all. I. Perfect competition II. Oligopoly III. Monopoly IV. Monopolistic competition\nA. I only\nB. I and II only\nC. I and III only\nD. I, II, III, and IV\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 109,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0121",
+    "discipline": "economics",
+    "prompt": "A tax imposed on a supplier will more likely be passed on to the consumer in the form of price increase if\nA. price elasticity of demand is highly elastic.\nB. price elasticity of demand is highly inelastic.\nC. price elasticity of demand is unit elastic.\nD. wage elasticity of demand is highly elastic.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 121,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0128",
+    "discipline": "economics",
+    "prompt": "Which of the following is most likely to decrease the demand for kindergarten teachers?\nA. An increase in funding for education\nB. Increased immigration of foreign citizens and their families\nC. A decrease in the average number of children per household\nD. Subsidies given to college students who major in elementary education\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 128,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0132",
+    "discipline": "economics",
+    "prompt": "If there is a positive externality associated with the production of a private good, which of the following is an action of government that would most likely move the market to an efficient outcome?\nA. Close the firm producing the good.\nB. Subsidize the firm or its customers.\nC. Tax the firm.\nD. Appoint a commission.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 132,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0144",
+    "discipline": "economics",
+    "prompt": "If the government subsidizes the production of halogen headlights,\nA. the demand curve will shift to the left.\nB. the demand curve will shift to the right.\nC. the supply curve will shift to the left.\nD. the supply curve will shift to the right.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 144,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0154",
+    "discipline": "economics",
+    "prompt": "Labor, human capital, entrepreneurship, natural resources, and physical capital are all examples of which of the following?\nA. Public goods\nB. Inferior goods\nC. Factors of production\nD. Outputs\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 154,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0157",
+    "discipline": "economics",
+    "prompt": "If a market is organized by a cartel, we can expect\nA. normal profits for all cartel firms.\nB. an incentive for cartel firms to cheat on the cartel agreement.\nC. profit maximization by individual firms in the cartel.\nD. allocative efficiency.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 157,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0162",
+    "discipline": "economics",
+    "prompt": "An industry described as an oligopoly would most likely have\nA. normal profits in the long run.\nB. no opportunities for collusive behavior.\nC. significant barriers to entry.\nD. price-taking behavior.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 162,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0186",
+    "discipline": "economics",
+    "prompt": "Every day Melanie spends her lunch money consuming apples, at $1 each, and oranges, at $2 each. At her current level of consumption, Melanie's marginal utility of apples is 12 and her marginal utility of oranges is 18. If she has already spent all of her lunch money, how should Melanie change her consumption decision to maximize utility?\nA. She should make no changes; she is consuming the utility maximizing combination of apples and oranges.\nB. She should increase her apple consumption and decrease her orange consumption until the marginal utility per dollar is equal for both.\nC. She should decrease her apple consumption and increase her orange consumption until the marginal utility per dollar is equal for both.\nD. She should increase her apple consumption and decrease her orange consumption until the marginal utility is equal for both.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 186,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0189",
+    "discipline": "economics",
+    "prompt": "An effective price ceiling in the market for good X likely results in\nA. a persistent surplus of good X.\nB. a persistent shortage of good X.\nC. an increase in the demand for good Y, a substitute for good X.\nD. a decrease in the demand for good Z, a complement with good X.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 189,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0190",
+    "discipline": "economics",
+    "prompt": "When the production or consumption of a good creates a positive externality, it is deemed a market failure because at the market quantity\nA. the marginal social benefit exceeds the marginal social cost.\nB. the marginal social cost exceeds the marginal social benefit.\nC. society produces too much of the good.\nD. the private benefits from consuming the good exceed the social benefits.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 190,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0223",
+    "discipline": "economics",
+    "prompt": "Assume a firm hires labor for $15 each and sells its products for $3 each. If the MP of the 3rd worker is 10, which of the following statements would be the most true?\nA. The firm should hire more labor so that the MRPL will increase.\nB. The firm should hire more labor so that the MRPL will decrease.\nC. The firm should hire less labor so that the MRPL will increase.\nD. The firm should hire less labor so that the MRPL will decrease.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 223,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_microeconomics-test-0231",
+    "discipline": "economics",
+    "prompt": "In order to hire the least-cost combination of labor and capital, the firm must do which of the following?\nA. Find the combination of labor and capital where the marginal product of labor is equal to the marginal product of capital.\nB. Find the combination of labor and capital where the ratio of the marginal product of labor to the marginal product of capital is equal to one.\nC. Find the combination of labor and capital where the marginal product of labor divided by the price of labor is equal to the marginal product of capital divided by the price of capital.\nD. Find the combination of labor and capital where the price of labor is equal to the price of capital.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_microeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_microeconomics",
+        "source_file": "high_school_microeconomics/test-00000-of-00001.parquet",
+        "source_row": 231,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0027",
+    "discipline": "economics",
+    "prompt": "Required reserves\nA. can be used by banks to make loans or buy investments.\nB. can be held in a bank's vault or its account at the FED.\nC. must be kept in a bank's vault.\nD. must be used to make loans.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 27,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0029",
+    "discipline": "economics",
+    "prompt": "Contractionary monetary policy implies which of the following about the discount rate the nominal interest rate and aggregate demand? Discount rate      Nominal interest rate      Aggregate demand\nA. Decreases            Increases      Decreases\nB. Increases            Increases      Decreases\nC. Decreases            Decreases      Decreases\nD. Increases            Increases      Increases\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 29,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0031",
+    "discipline": "economics",
+    "prompt": "Fisher's Hypothesis states that\nA. the real interest equals the nominal interest rate plus the inflation rate.\nB. the nominal interest rate equals the real interest rate minus the inflation rate.\nC. the nominal interest rate equals the unemployment rate plus the real interest rate.\nD. the nominal interest rate equals the real interest rate plus the inflation rate.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 31,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0049",
+    "discipline": "economics",
+    "prompt": "In what ways is contractionary fiscal policy in the United States likely to affect domestic interest rates and the international value of the dollar?\nA. Interest rates increase and the dollar depreciates.\nB. Interest rates decrease and the dollar appreciates.\nC. Interest rates increase and the dollar appreciates.\nD. Interest rates decrease and the dollar depreciates.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 49,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0066",
+    "discipline": "economics",
+    "prompt": "According to Keynesian theory a decrease in the money supply would\nA. lower interest rates which would encourage borrowing and therefore increase spending.\nB. raise interest rates which would discourage borrowing and therefore increase spending.\nC. raise interest rates which would discourage borrowing and therefore reduce spending.\nD. lower interest rates which would discourage borrowing and therefore reduce spending.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 66,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0084",
+    "discipline": "economics",
+    "prompt": "An American buys an entertainment system that was manufactured in China. How does the U.S. national income accounts treat this transaction?\nA. Net exports and GDP both rise.\nB. Net exports and GDP both fall.\nC. Net exports and GDP go in opposite directions.\nD. Net exports fall and there is no change in GDP.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 84,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0086",
+    "discipline": "economics",
+    "prompt": "All else equal when the United States exports more goods and services\nA. the value of the dollar falls as the supply of dollars increases.\nB. the value of the dollar rises as demand for dollars increases.\nC. the value of the dollar falls as demand for dollars decreases.\nD. the value of the dollar rises as the supply of dollars increases.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 86,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0090",
+    "discipline": "economics",
+    "prompt": "If the Japanese economy suffers a deep prolonged recession in what ways would U.S. net exports and the values of the dollar and yen change? U.S. NET EXPORTS     VALUE OF DOLLAR     VALUE OF YEN\nA. Decreases     Increases     Increases\nB. Decreases     Decreases     Decreases\nC. Decreases     Decreases     Increases\nD. Increases     Decreases     Increases\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 90,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0093",
+    "discipline": "economics",
+    "prompt": "If real GDP per capita was $20000 in 1980 and $21000 in 1990 then we conclude that the standard of living has increased\nA. 0.5 percent.\nB. 5.0 percent.\nC. 50 percent.\nD. 3.3 percent.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 93,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0096",
+    "discipline": "economics",
+    "prompt": "Which of the following is not included in M2?\nA. Currency.\nB. Travelers' checks.\nC. Certificates of deposit.\nD. Credit cards.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 96,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0102",
+    "discipline": "economics",
+    "prompt": "The crowding-out effect from government borrowing is best described as\nA. the rightward shift in AD in response to the decreasing interest rates from contractionary fiscal policy.\nB. the leftward shift in AD in response to the rising interest rates from expansionary fiscal policy.\nC. the effect of the President increasing the money supply which decreases real interest rates and increases AD.\nD. the effect on the economy of hearing the chairperson of the central bank say that he or she believes that the economy is in a recession.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 102,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0121",
+    "discipline": "economics",
+    "prompt": "Automatic stabilizers in the economy serve an important role in\nA. increasing the length of the business cycle.\nB. balancing the budget.\nC. increasing a budget surplus in a recession.\nD. lessening the impact of a recession.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 121,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0131",
+    "discipline": "economics",
+    "prompt": "Which of the following is characteristic of a centrally planned economic system?\nA. Resources are allocated based on relative prices.\nB. The circular flow of goods and services minimizes the role of the federal government.\nC. Private ownership of resources is fundamental to economic growth.\nD. Government planners decide how best to produce goods and services.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 131,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0144",
+    "discipline": "economics",
+    "prompt": "Which of the following best measures changes in the price level of national product?\nA. The consumer price index\nB. The real interest rate\nC. The unemployment rate\nD. The GDP deflator\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 144,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0148",
+    "discipline": "economics",
+    "prompt": "Private industry can promote economic growth by\nA. implementing innovative production techniques.\nB. offering products at artificially low prices.\nC. giving a significant amount of profits to charity.\nD. hiring workers who are not really needed.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 148,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0155",
+    "discipline": "economics",
+    "prompt": "Which of the following is likely to shift the long-run aggregate supply curve to the right?\nA. A nation that devotes more resources to nondurable consumption goods rather than durable capital goods\nB. Research that improves the productivity of labor and capital\nC. More restrictive trade policies\nD. Annual limits to immigration of foreign citizens\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 155,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0160",
+    "discipline": "economics",
+    "prompt": "The aggregate demand curve has a negative slope in part because when the price level increases\nA. the value of cash increases\nB. imports become relatively more expensive\nC. the real quantity of money increases\nD. the interest rate increases\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 160,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0186",
+    "discipline": "economics",
+    "prompt": "Suppose that elected officials and the central bank agree to combine fiscal and monetary policies to lessen the threat of inflation. Which of the following combinations would likely accomplish this goal? FISCAL POLICY     MONETARY POLICY\nA. Decrease taxes     Increase the reserve ratio\nB. Decrease spending     Buy government securities\nC. Decrease taxes     Sell government securities\nD. Increase taxes     Increase the discount ratio\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 186,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0192",
+    "discipline": "economics",
+    "prompt": "At the peak of a typical business cycle which of the following is likely the greatest threat to the macroeconomy?\nA. Unemployment\nB. Bankruptcy\nC. Declining labor productivity\nD. Inflation\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 192,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0200",
+    "discipline": "economics",
+    "prompt": "What will happen to the equilibrium price and the equilibrium quantity of good Z when the price of good X which is a close substitute for Z rises?\nA. The equilibrium price will rise and the equilibrium quantity will fall.\nB. The equilibrium price will fall and the equilibrium quantity will rise.\nC. The equilibrium price and the equilibrium quantity will both rise.\nD. The equilibrium price and the equilibrium quantity will both fall.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 200,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0206",
+    "discipline": "economics",
+    "prompt": "The United States produces rice in a competitive market. With free trade the world price is lower than the domestic price. What must be true?\nA. The United States begins to import rice to make up for a domestic shortage.\nB. The United States begins to export rice to make up for a domestic shortage.\nC. The United States begins to import rice to eliminate a domestic surplus.\nD. The United States begins to export rice to eliminate a domestic surplus.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 206,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0207",
+    "discipline": "economics",
+    "prompt": "Which of the following is NOT a major cost of inflation?\nA. Resources will be misallocated.\nB. Wealth will be redistributed.\nC. Savings will be discouraged.\nD. Real incomes will fall.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 207,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0210",
+    "discipline": "economics",
+    "prompt": "There is a strong demand for welders in California but Bill an unemployed welder lives in New York. Bill is\nA. frictionally unemployed.\nB. cyclically unemployed.\nC. structurally unemployed.\nD. considered to be a hidden worker.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 210,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0244",
+    "discipline": "economics",
+    "prompt": "Which of the following is an example of contractionary monetary policy?\nA. The Fed lowers the reserve ratio.\nB. The Fed lowers the discount rate.\nC. The Fed increases taxes on household income.\nD. The Fed sells Treasury securities to commercial banks.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 244,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0260",
+    "discipline": "economics",
+    "prompt": "Assuming there is no statistical discrepancy a trade surplus must be offset elsewhere in the\nA. current-account balance only\nB. financial-account balance only\nC. merchandise balance of trade only\nD. current-account or financial-account only\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 260,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0275",
+    "discipline": "economics",
+    "prompt": "In the last 20 years firms that produce cameras have begun to produce fewer 35-mm cameras and more digital cameras. This trend is an example of\nA. how central planners dictate which cameras are produced.\nB. the market system answering the question of \"how\" cameras should be produced.\nC. the market system answering the question of \"what\" cameras should be produced.\nD. the market system answering the question of \"who\" should consume the cameras that are produced.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 275,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0286",
+    "discipline": "economics",
+    "prompt": "Which of the following will cause the aggregate demand curve to shift to the left?\nA. Expectations of surpluses of goods in the future\nB. A decrease in income taxes\nC. An increase in government spending\nD. An increase in foreign income\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 286,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0307",
+    "discipline": "economics",
+    "prompt": "If the demand for our exports rises while our tastes for foreign goods falls off then\nA. the value of the dollar will tend to appreciate.\nB. the value of the dollar will tend to depreciate.\nC. exchange rates will be affected but not the value of the dollar.\nD. the exchange rate will not be affected.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 307,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0311",
+    "discipline": "economics",
+    "prompt": "The GDP Deflator I. is used to calculate inflation rates. II. is an alternative to the CPI. III. is more accurate than the CPI.\nA. Only I is true.\nB. I and II are true.\nC. I and III are true.\nD. II and III are true.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 311,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0315",
+    "discipline": "economics",
+    "prompt": "Corn is exchanged in a competitive market. Which of the following definitely increases the equilibrium price of corn?\nA. Both supply and demand shift rightward.\nB. Both supply and demand shift leftward.\nC. Supply shifts to the right; demand shifts to the left.\nD. Supply shifts to the left; demand shifts to the right.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 315,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0323",
+    "discipline": "economics",
+    "prompt": "Suppose taxes are cut in an economy that is in equilibrium at full employment. In the long run the tax cut will\nA. raise real output and raise the price level.\nB. lower real output and raise the price level.\nC. raise real output and lower the price level.\nD. raise the price level.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 323,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0349",
+    "discipline": "economics",
+    "prompt": "Suppose the economy is in long-run equilibrium when a temporary expansionary supply shock is felt in the economy. This changes the short-run Phillips curve the short-run unemployment rate and the long-run unemployment rate in which of the following ways? SHORT-RUN PHILLIPS CURVE     SHORT-RUN UNEMPLOYMENT     LONG-RUN UNEMPLOYMENT\nA. Shifts down     Falls     Rises\nB. Shifts up     Rises     Falls\nC. Shifts down     Falls     Falls\nD. Shifts up     Rises     Rises\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 349,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-high_school_macroeconomics-test-0368",
+    "discipline": "economics",
+    "prompt": "To close a recessionary gap\nA. the aggregate demand curve should be shifted to the right.\nB. the aggregate demand curve should be shifted to the left.\nC. the aggregate supply curve should be shifted to the right.\nD. the aggregate supply curve should be shifted to the left.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "high_school_macroeconomics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "high_school_macroeconomics",
+        "source_file": "high_school_macroeconomics/test-00000-of-00001.parquet",
+        "source_row": 368,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0000",
+    "discipline": "economics",
+    "prompt": "Which one of the following is the most appropriate definition of a 99% confidence interval?\nA. 99% of the time in repeated samples, the interval would contain the true value of the parameter\nB. 99% of the time in repeated samples, the interval would contain the estimated value of the parameter\nC. 99% of the time in repeated samples, the null hypothesis will be rejected\nD. 99% of the time in repeated samples, the null hypothesis will not be rejected when it was false\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 0,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0001",
+    "discipline": "economics",
+    "prompt": "What is the main difference between the Dickey Fuller (DF) and Phillips-Perron (PP) approaches to unit root testing?\nA. ADF is a single equation approach to unit root testing while PP is a systems approach\nB. PP tests reverse the DF null and alternative hypotheses so that there is stationarity under the null hypothesis of the PP test\nC. The PP test incorporates an automatic correction for autocorrelated residuals in the test regression\nD. PP tests have good power in small samples whereas DF tests do not.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 1,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0002",
+    "discipline": "economics",
+    "prompt": "If there were a leverage effect in practice, what would be the shape of the news impact curve for as model that accounted for that leverage?\nA. It would rise more quickly for negative disturbances than for positive ones of the same magnitude\nB. It would be symmetrical about zero\nC. It would rise less quickly for negative disturbances than for positive ones of the same magnitude\nD. It would be zero for all positive disturbances\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 2,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0003",
+    "discipline": "economics",
+    "prompt": "Which of the following statements is false concerning the linear probability model?\nA. There is nothing in the model to ensure that the estimated probabilities lie between zero and one\nB. Even if the probabilities are truncated at zero and one, there will probably be many observations for which the probability is either exactly zero or exactly one\nC. The error terms will be heteroscedastic and not normally distributed\nD. The model is much harder to estimate than a standard regression model with a continuous dependent variable\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 3,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0004",
+    "discipline": "economics",
+    "prompt": "Which of the following statements concerning the regression population and sample is FALSE?\nA. The population is the total collection of all items of interest\nB. The population can be infinite\nC. In theory, the sample could be larger than the population\nD. A random sample is one where each individual item from the population is equally likely to be drawn.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 4,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0005",
+    "discipline": "economics",
+    "prompt": "Which of the following statements is INCORRECT concerning a comparison of the Box-Pierce Q and the Ljung-Box Q* statistics for linear dependence in time series?\nA. Asymptotically, the values of the two test statistics will be equal\nB. The Q test has better small-sample properties than the Q*\nC. The Q test is sometimes over-sized for small samples\nD. As the sample size tends towards infinity, both tests will show a tendency to always reject the null hypothesis of zero autocorrelation coefficients.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 5,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0007",
+    "discipline": "economics",
+    "prompt": "Which of the following is NOT a feature of continuously compounded returns (i.e. log-returns)?\nA. They can be interpreted as continuously compounded changes in the prices\nB. They can be added over time to give returns for longer time periods\nC. They can be added across a portfolio of assets to give portfolio returns\nD. They are usually fat-tailed\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 7,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0008",
+    "discipline": "economics",
+    "prompt": "Which of the following features of financial asset return time-series could be captured using a standard GARCH(1,1) model?\n\ni) Fat tails in the return distribution\n\n\nii) Leverage effects\n\n\niii) Volatility clustering\n\n\niv) Volatility affecting returns\nA. (ii) and (iv) only\nB. (i) and (iii) only\nC. (i), (ii), and (iii) only\nD. (i), (ii), (iii), and (iv)\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 8,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0009",
+    "discipline": "economics",
+    "prompt": "Consider the estimation of a GARCH-M model. If the data employed were a time-series of daily corporate bond percentage returns, which of the following would you expect the value of the GARCH-in-mean parameter estimate to be?\nA. Less than -1\nB. Between -1 and 0\nC. Between 0 and 1\nD. Bigger than 1\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 9,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0010",
+    "discipline": "economics",
+    "prompt": "Under which of the following situations would bootstrapping be preferred to pure simulation?\n\ni) If it is desired that the distributional properties of the data in the experiment\n\nare the same as those of some actual data\n\n\nii) If it is desired that the distributional properties of the data in the experiment\n\nare known exactly\n\n\niii) If the distributional properties of the actual data are unknown\n\n\niv) If the sample of actual data available is very small\nA. (ii) and (iv) only\nB. (i) and (iii) only\nC. (i), (ii), and (iv) only\nD. (i), (ii), (iii), and (iv)\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 10,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0011",
+    "discipline": "economics",
+    "prompt": "Which of the following may be consequences of one or more of the CLRM assumptions being violated?\n\ni) The coefficient estimates are not optimal\n\n\nii) The standard error estimates are not optimal\n\n\niii) The distributions assumed for the test statistics are inappropriate\n\n\niv) Conclusions regarding the strength of relationships between the dependent\n\nand independent variables may be invalid.\nA. (ii) and (iv) only\nB. (i) and (iii) only\nC. (i), (ii), and (iii) only\nD. (i), (ii), (iii), and (iv)\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 11,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0012",
+    "discipline": "economics",
+    "prompt": "Which of the following statements is true concerning forecasting in econometrics?\nA. Forecasts can only be made for time-series data\nB. Mis-specified models are certain to produce inaccurate forecasts\nC. Structural forecasts are simpler to produce than those from time series models\nD. In-sample forecasting ability is a poor test of model adequacy\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 12,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0014",
+    "discipline": "economics",
+    "prompt": "Negative residual autocorrelation is indicated by which one of the following?\nA. A cyclical pattern in the residuals\nB. An alternating pattern in the residuals\nC. A complete randomness in the residuals\nD. Residuals that are all close to zero\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 14,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0016",
+    "discipline": "economics",
+    "prompt": "Which of the following statements are true concerning a triangular or recursive system?\n\ni) The parameters can be validly estimated using separate applications of OLS to\n\neach equation\n\n\nii) The independent variables may be correlated with the error terms in other\n\nequations\n\n\niii) An application of 2SLS would lead to unbiased but inefficient parameter estimates\n\n\niv) The independent variables may be correlated with the error terms in the equations\n\nin which they appear as independent variables\nA. (ii) and (iv) only\nB. (i) and (iii) only\nC. (i), (ii), and (iii) only\nD. (i), (ii), (iii), and (iv)\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 16,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0017",
+    "discipline": "economics",
+    "prompt": "Which one of the following statements best describes the algebraic representation of the fitted regression line?\nA. \\hat{y}_t = \\hat{\\alpha} + \\hat{\\beta}x_t + \\hat{u}_t\nB. \\hat{y}_t = \\hat{\\alpha} + \\hat{\\beta}x_t\nC. \\hat{y}_t = \\hat{\\alpha} + \\hat{\\beta}x_t + u_t\nD. y_t = \\hat{\\alpha} + \\hat{\\beta}x_t + \\hat{u}_t\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 17,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0018",
+    "discipline": "economics",
+    "prompt": "What are the dimensions of $\\hat{u}^t \\hat{u}?\nA. T x k\nB. T x 1\nC. k x 1\nD. 1 x 1\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 18,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0019",
+    "discipline": "economics",
+    "prompt": "The characteristic roots of the MA process\n\n$y_t = -3u_{t-1} + u_{t-2} + u_t$\n\nare\nA. 1 and 2\nB. 1 and 0.5\nC. 2 and -0.5\nD. 1 and -3\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 19,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0023",
+    "discipline": "economics",
+    "prompt": "What will be the properties of the OLS estimator in the presence of multicollinearity?\nA. It will be consistent, unbiased and efficient\nB. It will be consistent and unbiased but not efficient\nC. It will be consistent but not unbiased\nD. It will not be consistent\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 23,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0024",
+    "discipline": "economics",
+    "prompt": "Which one of the following would NOT be a consequence of using non-stationary data in levels form?\nA. The regression $R^2$ may be spuriously high\nB. Test statistics may not follow standard distributions\nC. Statistical inferences may be invalid\nD. Parameter estimates may be biased\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 24,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0025",
+    "discipline": "economics",
+    "prompt": "If a series, y, follows a random walk, what is the optimal one-step ahead forecast of y?\nA. The current value of y\nB. Zero\nC. One\nD. The average value of y over the in-sample period\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 25,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0036",
+    "discipline": "economics",
+    "prompt": "Which of the following statements are true concerning information criteria?\n\n(i) Adjusted R-squared is an information criterion\n\n(ii) If the residual sum of squares falls when an additional term is added, the value of the information criterion will fall\n\n(iii) Akaike's information criterion always leads to model orders that are at least as large as those of Schwarz's information criterion\n\n(iv) Akaike's information criterion is consistent\nA. (ii) and (iv) only\nB. (i) and (iii) only\nC. (i), (ii), and (iii) only\nD. (i), (ii), (iii), and (iv)\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 36,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0037",
+    "discipline": "economics",
+    "prompt": "The \"within transform\" involves\nA. Taking the average values of the variables\nB. Subtracting the mean of each entity away from each observation on that entity\nC. Estimating a panel data model using least squares dummy variables\nD. Using both time dummies and cross-sectional dummies in a fixed effects panel model\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 37,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0044",
+    "discipline": "economics",
+    "prompt": "An ARMA(p,q) (p, q are integers bigger than zero) model will have\nA. An acf and pacf that both decline geometrically\nB. An acf that declines geometrically and a pacf that is zero after p lags\nC. An acf that declines geometrically and a pacf that is zero after q lags\nD. An acf that is zero after p lags and a pacf that is zero after q lags\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 44,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0061",
+    "discipline": "economics",
+    "prompt": "Which of the following is a typical characteristic of financial asset return time-series?\nA. Their distributions are thin-tailed\nB. They are not weakly stationary\nC. They are highly autocorrelated\nD. They have no trend\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 61,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0065",
+    "discipline": "economics",
+    "prompt": "The price of a house is best described as what type of number?\nA. Discrete\nB. Cardinal\nC. Ordinal\nD. Nominal\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 65,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0078",
+    "discipline": "economics",
+    "prompt": "A Hausman test would be used for\nA. Determining whether an equation that is part of a simultaneous system is identified\nB. Determining whether a simultaneous framework is needed for a particular variable\nC. Determining whether 2SLS or ILS is optimal\nD. Determining whether the structural form equations can be obtained via substitution from the reduced forms\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 78,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0084",
+    "discipline": "economics",
+    "prompt": "Consider the following AR(2) process:\n\nyt = 1.5 yt-1 - 0.5 yt-2 + ut\n\nThis is a\nA. Stationary process\nB. Unit root process\nC. Explosive process\nD. Stationary and unit root process\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 84,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0088",
+    "discipline": "economics",
+    "prompt": "Which one of the following is NOT an example of mis-specification of functional form?\nA. Using a linear specification when y scales as a function of the squares of x\nB. Using a linear specification when a double-logarithmic model would be more appropriate\nC. Modelling y as a function of x when in fact it scales as a function of 1/x\nD. Excluding a relevant variable from a linear regression model\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 88,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0091",
+    "discipline": "economics",
+    "prompt": "Which of the following is a disadvantage of the random effects approach to estimating a panel model?\nA. The approach may not be valid if the composite error term is correlated with one or more of the explanatory variables\nB. The number of parameters to estimate may be large, resulting in a loss of degrees of freedom\nC. The random effects approach can only capture cross-sectional heterogeneity and not temporal variation in the dependent variable.\nD. All of (a) to (c) are potential disadvantages of the random effects approach.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 91,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0095",
+    "discipline": "economics",
+    "prompt": "Consider the following equation and determine the class of model that it best represents\n\n$y_{it} = \\alpha + \\beta_{it} + \\mu_i + \\nu_{it}$\nA. An entity fixed effects model\nB. A time fixed effects model\nC. A random effects model\nD. A pure time series model\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 95,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0099",
+    "discipline": "economics",
+    "prompt": "Consider a series that follows an MA(1) with zero mean and a moving average coefficient of 0.4. What is the value of the autocovariance at lag 1?\nA. 0.4\nB. 1\nC. 0.34\nD. It is not possible to determine the value of the autocovariances without knowing the disturbance variance.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 99,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0101",
+    "discipline": "economics",
+    "prompt": "Which one of the following statements best describes a Type II error?\nA. It is the probability of incorrectly rejecting the null hypothesis\nB. It is equivalent to the power of the test\nC. It is equivalent to the size of the test\nD. It is the probability of failing to reject a null hypothesis that was wrong\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 101,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-econometrics-test-0103",
+    "discipline": "economics",
+    "prompt": "Which of the following are characteristics of a stationary process?\n\ni) It crosses its mean value frequently\n\n\nii) It has constant mean and variance\n\n\niii) It contains no trend component\n\n\niv) It will be stationary in first difference form\nA. (ii) and (iv) only\nB. (i) and (iii) only\nC. (i), (ii), and (iii) only\nD. (i), (ii), (iii), and (iv)\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "econometrics",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "econometrics",
+        "source_file": "econometrics/test-00000-of-00001.parquet",
+        "source_row": 103,
+        "license": "MIT"
+      }
+    }
+  }
+]

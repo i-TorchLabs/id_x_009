@@ -1,0 +1,2102 @@
+[
+  {
+    "sample_id": "mmlu-management-test-0000",
+    "discipline": "management",
+    "prompt": "What is the term for a sub-optimal but acceptable outcome of negotiations between parties?\nA. Bargaining\nB. Satisficing\nC. Accepting\nD. Compromising\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 0,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0001",
+    "discipline": "management",
+    "prompt": "What is the term for the 'rule of thumb' type of bias in decision making?\nA. Framing bias\nB. Hindsight bias\nC. Over-confidence bias\nD. Heuristics\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 1,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0002",
+    "discipline": "management",
+    "prompt": "What is a normative perspective?\nA. The way things are.\nB. The way things are going to be.\nC. The way things should be.\nD. The way things were.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 2,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0003",
+    "discipline": "management",
+    "prompt": "In the 'five forces model', what is the type of competitive activity that exists between organisations?\nA. The potential for entry into the industry\nB. The threat of substitute products\nC. The power of customers\nD. The level of rivalry\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 3,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0004",
+    "discipline": "management",
+    "prompt": "Which one of the following political leaders could not be termed a 'transformational' leader?\nA. Margaret Thatcher\nB. Mikhail Gorbachov\nC. Nelson Mandela\nD. Bill Clinton\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 4,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0005",
+    "discipline": "management",
+    "prompt": "What is a Gantt chart a type of?\nA. Work flow design\nB. Work schedule design\nC. Work rate design\nD. Work output design\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 5,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0006",
+    "discipline": "management",
+    "prompt": "Which one of the following is a feature of McGregor's Theory X?\nA. Workers enjoy responsibility.\nB. Workers view physical and mental effort as a natural part of work.\nC. Workers like to show initiative.\nD. Workers like to be directed.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 6,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0007",
+    "discipline": "management",
+    "prompt": "What is the term for power derived from status or position in an organisation?\nA. Referent\nB. Expert\nC. Reward\nD. Legitimate\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 7,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0008",
+    "discipline": "management",
+    "prompt": "Which writer is most associated with bureaucratic structures?\nA. Henry Fayol\nB. Max Weber\nC. Adam Smith\nD. Mary Parker Follett\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 8,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0009",
+    "discipline": "management",
+    "prompt": "Who of the following is the industrial philanthropist?\nA. Frederick Taylor\nB. Seebohm Rowntree\nC. Henry Ford\nD. Max Weber\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 9,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0010",
+    "discipline": "management",
+    "prompt": "Individualism as a guiding moral philosophy was advocated by which economist?\nA. John Kenneth Galbraith\nB. John Maynard Keynes\nC. Milton Friedman\nD. Alfred Marshall\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 10,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0011",
+    "discipline": "management",
+    "prompt": "The Hawthorn Studies are most associated with which writer?\nA. Mary Parker Follett\nB. Elton Mayo\nC. Lillian Gilbreth\nD. Frederick Taylor\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 11,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0012",
+    "discipline": "management",
+    "prompt": "How can you describe the thinking and outlook of transformational leaders?\nA. Strategic\nB. Operational\nC. Functional\nD. Developmental\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 12,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0013",
+    "discipline": "management",
+    "prompt": "What are the key characteristics of transactional leaders?\nA. Guiding, mentoring and motivating\nB. Guiding, commanding and motivating\nC. Guiding, demonstrating and motivating\nD. Guiding, mentoring and demonstrating\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 13,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0014",
+    "discipline": "management",
+    "prompt": "What is not an assumption underpinning the rational decision making model?\nA. Incomplete information\nB. An agreed goal\nC. A structured problem\nD. High level of certainty regarding the environment\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 14,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0015",
+    "discipline": "management",
+    "prompt": "Which one of the following is not one of Drucker's five guiding principles of management?\nA. Making people's strengths effective and their weaknesses irrelevant.\nB. Enhancing the ability of people to contribute.\nC. To operate the organisation's status system.\nD. Integrating people in a common venture by thinking through, setting and exemplifying the organisational objectives, values and goals.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 15,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0016",
+    "discipline": "management",
+    "prompt": "What is a paradigm?\nA. A theoretical assumption\nB. An illustration\nC. A theoretical model\nD. An example serving as a model\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 16,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0017",
+    "discipline": "management",
+    "prompt": "What one of the following is not a key management skill in planning?\nA. Conceptual skills\nB. Analytical skills\nC. IT and computing skills\nD. Communication skills\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 17,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0018",
+    "discipline": "management",
+    "prompt": "According to Belbin (1981) an extroverted and enthusiastic person fits with what role?\nA. Co-ordinator\nB. Shaper\nC. Resource investigator\nD. Implementer\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 18,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0019",
+    "discipline": "management",
+    "prompt": "Which is not a recognised form of business continuity planning?\nA. Contingency planning\nB. Scenario planning\nC. Financial planning\nD. Building planning\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 19,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0020",
+    "discipline": "management",
+    "prompt": "What is the term for an organisation that adapts to changes in the environment by quickly responding to shifts in supply and demand conditions?\nA. Opportunistic organisation\nB. Enterprising organisation\nC. International organisation\nD. Agile organisation\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 20,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0021",
+    "discipline": "management",
+    "prompt": "Which of these is not part of the recognised challenges for modern managers?\nA. Micro-managing the workforce\nB. Managing communications\nC. Managing change\nD. Managing the learning organisation\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 21,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0022",
+    "discipline": "management",
+    "prompt": "To what does emotional intelligence refer?\nA. How people view and understand the world.\nB. How people view and understand themselves.\nC. How people view and understand others.\nD. How people view and understand themselves and others.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 22,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0023",
+    "discipline": "management",
+    "prompt": "Of what is individual freedom to schedule work an example?\nA. Job design\nB. Job enrichment\nC. Job rate\nD. Job planning\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 23,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0024",
+    "discipline": "management",
+    "prompt": "What are workers primarily motivated by according to the instrumental approach?\nA. Peer recognition\nB. Promotion\nC. Greater freedom\nD. Economic reward\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 24,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0025",
+    "discipline": "management",
+    "prompt": "Which is not a characteristic of corporate social responsibility?\nA. Product safety\nB. Consumer rights\nC. Environmental policies\nD. Price-fixing\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 25,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0026",
+    "discipline": "management",
+    "prompt": "Who was a major protagonist of utilitarianism?\nA. John Stuart Mill\nB. Thomas Hobbes\nC. Karl Marx\nD. Adam Smith\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 26,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0027",
+    "discipline": "management",
+    "prompt": "As what is ensuring that one individual does not carry the burden of a whole work task referred to?\nA. Work specialisation\nB. Work design\nC. Work schedule\nD. Work shift\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 27,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0028",
+    "discipline": "management",
+    "prompt": "How do you describe a work group that comprises workers with demarcated tasks and distant line managers?\nA. Dependent\nB. Independent\nC. Interdependent\nD. Collaborative\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 28,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0029",
+    "discipline": "management",
+    "prompt": "Specialisation is a feature of which organisational structure?\nA. Matrix\nB. Divisional\nC. Multi-divisional\nD. Functional\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 29,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0030",
+    "discipline": "management",
+    "prompt": "Which one is not an element in the primary activities of a value chain?\nA. Procurement\nB. Inbound logistics\nC. Outbound logistics\nD. Service\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 30,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0031",
+    "discipline": "management",
+    "prompt": "What is the term for the act of getting individuals to behave in ways that are acceptable to a group?\nA. Indoctrination\nB. Brainwashing\nC. Propaganda\nD. Socialisation\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 31,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0032",
+    "discipline": "management",
+    "prompt": "When does an acquisition take place?\nA. Two equal partners decide to work together.\nB. Two equal partners share resources.\nC. Two unequal partners join together.\nD. Two unequal partners become one after a buyout.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 32,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0033",
+    "discipline": "management",
+    "prompt": "Who of these is the entrepreneur?\nA. Barack Obama\nB. James Dyson\nC. Damien Hirst\nD. Mo Farah\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 33,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0034",
+    "discipline": "management",
+    "prompt": "Which of these is not an advantage of a virtual team?\nA. Team members can be recruited for their specific skills or experience.\nB. No overhead costs associated with physical buildings.\nC. Conflict can be resolved easily using face-to-face meetings.\nD. Low transport or commuting costs.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 34,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0035",
+    "discipline": "management",
+    "prompt": "What is the richest form of information?\nA. Telephone\nB. Face-to-face\nC. E-mail\nD. Video conference\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 35,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0036",
+    "discipline": "management",
+    "prompt": "What is the purpose of a 'quality circle'?\nA. Bring together managers and workers to find improvements.\nB. Bring together managers and workers to discuss output.\nC. Bring together managers and workers to review quality of work.\nD. Bring together managers and workers to review targets.\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 36,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0037",
+    "discipline": "management",
+    "prompt": "What is the guiding principle behind New Public Management?\nA. Profit maximisation\nB. Introducing private sector business principles into the public sector\nC. Replacing public management with private sector management\nD. Restructuring public organisations\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 37,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0038",
+    "discipline": "management",
+    "prompt": "Profitability stemming from how well a firm positions itself in the market is a key feature of which writer's view on strategy?\nA. Peter Drucker\nB. Jay Barney\nC. Michael Porter\nD. Henry Mintzberg\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 38,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0039",
+    "discipline": "management",
+    "prompt": "Functional structures help to create...\nA. teamwork\nB. specialisation\nC. project work groups\nD. multi-skilled employees\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 39,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0040",
+    "discipline": "management",
+    "prompt": "What is a succession plan?\nA. Dismissing an employee for a more favourable employee\nB. A formal process of planning to fill a role that will become vacant\nC. A vote of no confidence in a board member\nD. The formal process of acquiring a new staff member\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 40,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0041",
+    "discipline": "management",
+    "prompt": "What is the definition of a scenario in scenario planning?\nA. An imagined sequence of future events\nB. An unpredictable event\nC. A planned for event\nD. An unplanned for event\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 41,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0042",
+    "discipline": "management",
+    "prompt": "What assumption is the garbage can model of decision making based on?\nA. Limited knowledge and great insight\nB. Limited knowledge but high level of experience\nC. Limited knowledge and uncertainty\nD. Limited knowledge and high risk\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 42,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0043",
+    "discipline": "management",
+    "prompt": "By which principle is utilitarianism defined?\nA. Equality for everyone\nB. Maximisation of outcomes for individuals\nC. The best outcome for the majority of people\nD. The least worst outcome for everybody\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 43,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0044",
+    "discipline": "management",
+    "prompt": "What is the term for the set of behaviours and tasks that a member of the group is expected to perform because he or she is a member of the group?\nA. Group roles\nB. Virtual teamwork\nC. Synergy\nD. Role making\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 44,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0045",
+    "discipline": "management",
+    "prompt": "What is the term for a process that enables an organisation to assess and demonstrate its social, economic, and environmental benefits and limitation?\nA. Social plan\nB. Social strategy\nC. Social audit\nD. Social account\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 45,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0046",
+    "discipline": "management",
+    "prompt": "What type of organisational culture is most likely to deliver stability and efficiency?\nA. Task culture\nB. Role culture\nC. Power culture\nD. People culture\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 46,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0047",
+    "discipline": "management",
+    "prompt": "Who of the following is a leading writer on contingency theory of leadership?\nA. Rosabeth Kanter\nB. Joan Woodward\nC. Rensis Likert\nD. Fred Fiedler\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 47,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0048",
+    "discipline": "management",
+    "prompt": "What are characteristics of a programmed decision?\nA. Complex and risky\nB. Uncertain and non-routine\nC. Low risk and certain\nD. Routine and non-complex\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 48,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0049",
+    "discipline": "management",
+    "prompt": "What is not an advantage of a hierarchical structure?\nA. Clear chain of command\nB. Quick response to change\nC. Discipline and stability\nD. Small span of control\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 49,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0050",
+    "discipline": "management",
+    "prompt": "What is a strategic alliance?\nA. Any form of partnership between one firm and another\nB. Formal agreement committing two or more firms to exchange resources to produce products or services\nC. Formal agreement to share profits from a shared investment\nD. Formal agreement to share knowledge\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 50,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0051",
+    "discipline": "management",
+    "prompt": "What are group norms?\nA. Modes of behaviour that are acceptable to and shared by group members\nB. Modes of behaviour that are shared by some members of the group\nC. Modes of behaviour that challenge group values and beliefs\nD. Modes of behaviour that are different of those of the other group members\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 51,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0052",
+    "discipline": "management",
+    "prompt": "Which of the following is not a recognised type of plan?\nA. Business\nB. Succession\nC. Ad hoc\nD. Financial\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 52,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0053",
+    "discipline": "management",
+    "prompt": "What is the term for the extent to which competition in one country is influenced by competition in other countries?\nA. International trade\nB. Global economics\nC. Global competition\nD. Globalisation\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 53,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0054",
+    "discipline": "management",
+    "prompt": "As what are key factors that reflect the situation of an organisation referred to?\nA. Administrations\nB. Processes\nC. Activities\nD. Contingencies\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 54,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0055",
+    "discipline": "management",
+    "prompt": "Which of these does not form part of the key streams identified by March (1988) in decision making in highly ambiguous environments?\nA. Expectations\nB. Choice opportunities\nC. Problems\nD. Solutions\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 55,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0056",
+    "discipline": "management",
+    "prompt": "What does PEST stand for?\nA. Political, environmental, strategic, testing\nB. Political, environmental, strategic, technological\nC. Political, economic, strategic, technological\nD. Political, economic, social, technological\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 56,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0057",
+    "discipline": "management",
+    "prompt": "What does the acronym SMART stand for?\nA. Suitable, measurable, actionable, rewarded and timely\nB. Specific, measurable, actionable, resourced and timely\nC. Standardised, measurable, achievable, rewarded, and timely\nD. Specific, measurable, achievable, rewarded and timely\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 57,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0058",
+    "discipline": "management",
+    "prompt": "Which writer was concerned with the reaction of workers to key characteristics of bureaucracies?\nA. Merton\nB. Weber\nC. Gouldner\nD. Mayo\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 58,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0059",
+    "discipline": "management",
+    "prompt": "What is the optimal span of control?\nA. 2\nB. 5\nC. 7\nD. None of the above\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 59,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0060",
+    "discipline": "management",
+    "prompt": "What one of these is not a recognised type of authority?\nA. Executive\nB. Functional\nC. Line management\nD. Supplier\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 60,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0061",
+    "discipline": "management",
+    "prompt": "Which one of the following is not a characteristic of a team?\nA. Minimal and formal knowledge sharing\nB. Collective output\nC. Individual and collective responsibility\nD. Fluid dimension to roles and tasks\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 61,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0062",
+    "discipline": "management",
+    "prompt": "Which of these factors is not one of the competing responsibilities that influence corporate social responsibility?\nA. Ethical\nB. Economic\nC. Discretionary\nD. Technical\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 62,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0063",
+    "discipline": "management",
+    "prompt": "What is the term used in Ansoff's matrix for increasing market share with existing products in existing markets?\nA. Product development\nB. Market penetration\nC. Diversification\nD. Market development\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 63,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0064",
+    "discipline": "management",
+    "prompt": "What is characteristic for the location of a virtual team?\nA. In the same building\nB. In the same industry\nC. In the same country\nD. remotely\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 64,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0065",
+    "discipline": "management",
+    "prompt": "According to the Five Factor model, 'extraversion' as a personality type is characterised by what type of people?\nA. Good natured\nB. Calm and self-confident\nC. Sensitive and curious\nD. Assertive and sociable\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 65,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0066",
+    "discipline": "management",
+    "prompt": "What is the overriding philosophy underpinning the strategic direction of an organisation?\nA. Vision statement\nB. Mission statement\nC. Strategy statement\nD. Business statement\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 66,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0068",
+    "discipline": "management",
+    "prompt": "What is Frank Gilbreth`s work most noted for?\nA. Working conditions\nB. Time and motion studies\nC. Work psychology\nD. Work as a social setting\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 68,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0069",
+    "discipline": "management",
+    "prompt": "What is another name for contingency planning?\nA. Synergy planning\nB. Ad hoc planning\nC. Business level planning\nD. Scenario planning\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 69,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0070",
+    "discipline": "management",
+    "prompt": "Which feature does not form one of Fayol's 14 principles of management?\nA. Esprit de corps\nB. Initiative\nC. Order\nD. Individualism\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 70,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0071",
+    "discipline": "management",
+    "prompt": "What one of the following is not a characteristic of the job characteristics model?\nA. Task identity\nB. Autonomy\nC. Reward\nD. Feedback\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 71,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0072",
+    "discipline": "management",
+    "prompt": "Workers' acceptance of change is characteristic of what type of culture?\nA. Team culture\nB. Collaborative culture\nC. Group culture\nD. Collective culture\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 72,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0073",
+    "discipline": "management",
+    "prompt": "What is a virtual organisation?\nA. An organisation that uses information and communications technologies (ICT's) to coordinate activities without physical boundaries between different functions\nB. An organisation that uses internet technologies to sell products to customers\nC. An organisation that manages the supply chain using digital technologies\nD. An organisation that coordinates the workforce via video conferencing\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 73,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0074",
+    "discipline": "management",
+    "prompt": "From what does a chain of command extend?\nA. Bottom to top\nB. Top to bottom\nC. Diagonally\nD. Laterally\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 74,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0075",
+    "discipline": "management",
+    "prompt": "What do you call a style of leadership that takes account of others' views, opinions and ideas?\nA. Laissez-faire\nB. People-oriented\nC. Democratic\nD. Autocratic\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 75,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0076",
+    "discipline": "management",
+    "prompt": "What is the guiding principle of scientific management?\nA. Experimentation\nB. Fluid working relationships\nC. Freedom of association\nD. One best way to do a job\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 76,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0077",
+    "discipline": "management",
+    "prompt": "What is the term Tuckman uses for reaching consensus as a group?\nA. Storming\nB. Performing\nC. Forming\nD. Norming\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 77,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0078",
+    "discipline": "management",
+    "prompt": "What theory is built around the principle that 'people make choices regarding how to behave based on values and beliefs'?\nA. Expectancy\nB. Instrumental\nC. Classical\nD. Contingency\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 78,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0079",
+    "discipline": "management",
+    "prompt": "What is the term for decisions limited by human capacity to absorb and analyse information?\nA. Cognitive rationality\nB. Conscious rationality\nC. Bounded rationality\nD. Restricted rationality\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 79,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0080",
+    "discipline": "management",
+    "prompt": "What is a definition of an objective?\nA. A defined specified outcome to be achieved in the long-term\nB. A clear set of goals to be attained given a set number of resources\nC. A clearly defined and measurable outcome to be achieved over a specified timeframe\nD. A set standard of performance agreed by workers and managers\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 80,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0081",
+    "discipline": "management",
+    "prompt": "What is not a purpose of an organisational structure?\nA. To coordinate people and resources\nB. To organise lines of communication\nC. To formalise authority\nD. To limit workers' rights\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 81,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0082",
+    "discipline": "management",
+    "prompt": "To what time-frame do strategic plans relate?\nA. Long-term\nB. Medium-term\nC. Short-term\nD. Unspecified time it takes to achieve an aim\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 82,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0083",
+    "discipline": "management",
+    "prompt": "What is the term for organisational development through a formally designed organisational structure?\nA. Organic\nB. Mechanistic\nC. Formal\nD. Structured\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 83,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0084",
+    "discipline": "management",
+    "prompt": "'There is no discernible link between planning and performance'. Who is this position held by?\nA. Michael Porter\nB. Milton Friedman\nC. Gary Hamel\nD. Henry Mintzberg\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 84,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0085",
+    "discipline": "management",
+    "prompt": "What does situational theory of leadership emphasise?\nA. Personality traits\nB. Events\nC. Environment\nD. Political situation\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 85,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0086",
+    "discipline": "management",
+    "prompt": "What is intuitive decision making based on?\nA. Guesswork\nB. Gambling\nC. Instinct\nD. Rationality\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 86,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0087",
+    "discipline": "management",
+    "prompt": "Enhancement of job satisfaction and productivity are key characteristics of which theoretical perspective of work design?\nA. Process improvement\nB. Techno-structural change model\nC. Job characteristics model\nD. Socio-technical systems\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 87,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0088",
+    "discipline": "management",
+    "prompt": "Which 18th century writer produced a famous book called 'The Wealth of Nations'?\nA. Frederick Taylor\nB. Henry Mintzberg\nC. Adam Smith\nD. Dr Samuel Johnson\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 88,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0089",
+    "discipline": "management",
+    "prompt": "Which one of these characteristics is most commonly associated with the 'rational goal' model of management?\nA. Worker welfare\nB. Health and safety\nC. Interpersonal relationships\nD. Productivity\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 89,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0090",
+    "discipline": "management",
+    "prompt": "In what order do managers typically perform the managerial functions?\nA. organising, planning, controlling, leading\nB. organising, leading, planning, controlling\nC. planning, organising, leading, controlling\nD. planning, organising, controlling, leading\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 90,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0093",
+    "discipline": "management",
+    "prompt": "What is not a component of an agile organisation?\nA. Market focus and position\nB. Human resources: multi-skilling\nC. Organisational structure\nD. Project-based culture\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 93,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0094",
+    "discipline": "management",
+    "prompt": "Of what is worker autonomy in decision making an example?\nA. Worker freedom\nB. Greater worker negotiation\nC. Worker empowerment\nD. Increased worker power\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "C",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 94,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0095",
+    "discipline": "management",
+    "prompt": "Vertical integration forwards is when a firm mergers or acquires another\nA. Towards the source of supply\nB. Towards the consumer\nC. At the same stage of the supply chain\nD. In another industry\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 95,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0096",
+    "discipline": "management",
+    "prompt": "What is the term for an autonomous business entity within an overall corporate enterprise which is set apart from other areas of the business?\nA. Subsidiary\nB. Strategic partnership\nC. Strategic alliance\nD. Strategic business unit\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 96,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0097",
+    "discipline": "management",
+    "prompt": "What is not a characteristic of a corporate social responsibility framework?\nA. Retaining the status quo\nB. Understanding society\nC. Harnessing diversity\nD. Building capacity\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 97,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0098",
+    "discipline": "management",
+    "prompt": "What is a whistleblower?\nA. Someone who reports illegal or unethical acts\nB. Someone who commits illegal or unethical acts\nC. Someone who benefits from illegal or unethical acts\nD. Someone who devises illegal or unethical acts\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "A",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 98,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0099",
+    "discipline": "management",
+    "prompt": "What is T-group training?\nA. A group whose aim is transformational change\nB. A group brought together to deliver training programmes\nC. Team training for the purposes of advancing technology\nD. Team building activities involving learning\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 99,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0100",
+    "discipline": "management",
+    "prompt": "What is a social enterprise concerned with?\nA. Profit maximisation\nB. Maximising market share\nC. Providing public service\nD. Running a business to create social benefits\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 100,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0101",
+    "discipline": "management",
+    "prompt": "Which of the following is not part of Schein's model of the formation of culture?\nA. Shared values\nB. Pre-conceptions\nC. Shared beliefs\nD. Norms\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "B",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "ok",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 101,
+        "license": "MIT"
+      }
+    }
+  },
+  {
+    "sample_id": "mmlu-management-test-0102",
+    "discipline": "management",
+    "prompt": "What is not one of the layers of cultural influence?\nA. Social\nB. Business\nC. Organisational\nD. Company\nReturn only the answer letter (A, B, C, or D).",
+    "expected_answer": "D",
+    "metadata": {
+      "scorer": "choice_exact_match",
+      "subject": "management",
+      "redux_review": "not_annotated",
+      "source_dataset": {
+        "name": "MMLU",
+        "repository": "https://huggingface.co/datasets/cais/mmlu",
+        "revision": "c30699e8356da336a370243923dbaf21066bb9fe",
+        "split": "test",
+        "subject": "management",
+        "source_file": "management/test-00000-of-00001.parquet",
+        "source_row": 102,
+        "license": "MIT"
+      }
+    }
+  }
+]
