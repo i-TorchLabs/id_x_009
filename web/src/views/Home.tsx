@@ -24,7 +24,6 @@ import {
   type TaskReport,
 } from "@/api/graphql";
 import { AUTH_BASE } from "@/components/auth/constants";
-import ComparisonBoard from "@/components/leaderboard/ComparisonBoard";
 import LeaderboardPanel, {
   AccessBadge,
   type LeaderboardSort,
@@ -1166,13 +1165,8 @@ export default function Home() {
   const [ctDatasets, setCtDatasets] = useState<DatasetItem[]>([]);
   const [ctLoadingData, setCtLoadingData] = useState(false);
 
-  const ctLoadRequest = useRef(0);
-
   const openCreateTask = useCallback(async (pref?: { datasetId?: number; modelId?: number | string }) => {
-    const request = ++ctLoadRequest.current;
     setShowCreateTask(true);
-    setCtModels([]);
-    setCtDatasets([]);
     setCtError("");
     setCtName("");
     setCtModelId(pref?.modelId != null && pref.modelId !== "" ? Number(pref.modelId) : "");
@@ -1186,7 +1180,6 @@ export default function Home() {
         evalGraphqlApi.listModels({ page: 1, pageSize: 500 }),
         evalGraphqlApi.listDatasets({ page: 1, pageSize: 500 }),
       ]);
-      if (request !== ctLoadRequest.current) return;
       setCtModels(m.models.items);
       setCtDatasets(d.datasets.items);
       if (pref?.modelId != null && pref.modelId !== "") {
@@ -1198,9 +1191,9 @@ export default function Home() {
         setCtDatasetIds([Number(pref.datasetId)]);
       }
     } catch (e: any) {
-      if (request === ctLoadRequest.current) setCtError(e.message || tx("home.loadModelsDatasetsFailed"));
+      setCtError(e.message || tx("home.loadModelsDatasetsFailed"));
     } finally {
-      if (request === ctLoadRequest.current) setCtLoadingData(false);
+      setCtLoadingData(false);
     }
   }, [tx]);
 
@@ -1218,13 +1211,13 @@ export default function Home() {
       setCtError(tx("home.needDataset"));
       return;
     }
-    const temp = Number(ctTemperature);
-    const mt = Number(ctMaxTokens);
-    if (!ctTemperature.trim() || !Number.isFinite(temp) || temp < 0 || temp > 2) {
+    const temp = parseFloat(ctTemperature);
+    const mt = parseInt(ctMaxTokens, 10);
+    if (isNaN(temp) || temp < 0 || temp > 2) {
       setCtError(tx("home.tempRange"));
       return;
     }
-    if (!Number.isInteger(mt) || mt <= 0 || mt > 2147483647) {
+    if (isNaN(mt) || mt <= 0) {
       setCtError(tx("home.maxTokensPositive"));
       return;
     }
@@ -1243,18 +1236,15 @@ export default function Home() {
         return;
       }
       setShowCreateTask(false);
-      setActiveTab("tasks");
-      setTaskStatusFilter("");
-      setTasksPage(1);
-      setActionMessage([tx("home.taskCreated"), r.createTask.task?.taskUid].filter(Boolean).join(" · "));
+      setActionMessage(tx("home.taskCreated"));
       setTimeout(() => setActionMessage(""), 4000);
-      if (activeTab === "tasks" && !taskStatusFilter && tasksPage === 1) void loadTasks(undefined, 1);
+      void loadTasks(taskStatusFilter || undefined);
     } catch (e: any) {
       setCtError(e.message || tx("home.createFailed"));
     } finally {
       setCtSubmitting(false);
     }
-  }, [ctName, ctModelId, ctDatasetIds, ctBackend, ctTemperature, ctMaxTokens, loadTasks, taskStatusFilter, activeTab, tasksPage, tx]);
+  }, [ctName, ctModelId, ctDatasetIds, ctBackend, ctTemperature, ctMaxTokens, loadTasks, taskStatusFilter]);
 
   const [reportTaskUid, setReportTaskUid] = useState<string | null>(null);
   const [report, setReport] = useState<TaskReport | null>(null);
@@ -2323,7 +2313,7 @@ export default function Home() {
             ))}
           </select>
           {actionMessage && (
-            <span role="status" style={{ fontFamily: SF_TEXT, fontSize: "14px", color: fg2, letterSpacing: "-0.22px" }}>{actionMessage}</span>
+            <span style={{ fontFamily: SF_TEXT, fontSize: "14px", color: fg2, letterSpacing: "-0.22px" }}>{actionMessage}</span>
           )}
         </div>
         <PillButton primary fg={fg} fg3={fg3} accent={accent} accentFg={accentFg} divider={divider} onClick={() => void openCreateTask()}>{tx("home.newEvalTask")}</PillButton>
@@ -3321,7 +3311,6 @@ export default function Home() {
                             maxWidth: "100%",
                           }}
                         >
-                          <ComparisonBoard tokens={t} />
                           <div
                             style={{
                               display: "grid",
@@ -3735,7 +3724,6 @@ export default function Home() {
                       <FieldLabel color={fg3}>{tx("home.taskName")}</FieldLabel>
                       <input
                         type="text"
-                        aria-label={tx("home.taskName")}
                         value={ctName}
                         onChange={(e) => setCtName(e.target.value)}
                         placeholder={tx("home.taskNamePlaceholder")}
@@ -3747,7 +3735,6 @@ export default function Home() {
                     <div>
                       <FieldLabel color={fg3}>{tx("home.model")}</FieldLabel>
                       <select
-                        aria-label={tx("home.model")}
                         value={ctModelId === "" ? "" : String(ctModelId)}
                         onChange={(e) => {
                           const v = e.target.value;
@@ -3756,7 +3743,6 @@ export default function Home() {
                         className={inputClassName}
             style={{ ...inputBaseStyle(fg, inputBg, inputBorder), appearance: "none" }}
                       >
-                        {ctModels.length === 0 && <option value="">{tx("home.needModel")}</option>}
                         {modelVendorGroups.map(([vendor, ms]) => (
                           <optgroup key={vendor} label={vendor}>
                             {ms.map((m) => (
@@ -3846,7 +3832,7 @@ export default function Home() {
                             <span>
                               {d.name}
                               <span style={{ color: fg4, fontSize: "11px", marginLeft: "6px" }}>
-                                {d.domain} · {d.snapshot} · {tx("home.samples", { count: formatCount(d.sampleCount) })}
+                                {d.domain} · {d.snapshot}
                               </span>
                             </span>
                           </label>
@@ -3900,7 +3886,6 @@ export default function Home() {
 
                     {ctError && (
                       <div
-                        role="alert"
                         style={{
                           background: errorBg,
                           border: `1px solid ${errorBorder}`,
@@ -3919,7 +3904,7 @@ export default function Home() {
               </Modal.Body>
               <Modal.Footer style={{ marginTop: "16px", paddingTop: "14px", borderTop: `1px solid ${divider}`, display: "flex", gap: "10px", justifyContent: "flex-end" }}>
                 <PillButton fg={fg} fg3={fg3} accent={accent} accentFg={accentFg} divider={divider} onClick={() => setShowCreateTask(false)}>{tx("home.cancel")}</PillButton>
-                <PillButton primary fg={fg} fg3={fg3} accent={accent} accentFg={accentFg} divider={divider} onClick={() => void submitCreateTask()} disabled={ctSubmitting || ctLoadingData || !ctModels.length || !ctDatasets.length}>
+                <PillButton primary fg={fg} fg3={fg3} accent={accent} accentFg={accentFg} divider={divider} onClick={() => void submitCreateTask()} disabled={ctSubmitting || ctLoadingData}>
                   {ctSubmitting ? tx("home.creating") : tx("home.createTask")}
                 </PillButton>
               </Modal.Footer>

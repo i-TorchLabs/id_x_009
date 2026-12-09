@@ -9,7 +9,6 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { LocaleToggle } from "@/components/LocaleToggle";
 import { LoadingDots } from "@/components/ui/LoadingDots";
 import { evalGraphqlApi, PAGE_SIZE, type DatasetItem, type ScorePoint } from "@/api/graphql";
-import ComparisonBoard from "@/components/leaderboard/ComparisonBoard";
 import LeaderboardPanel, {
   type LeaderboardSort,
 } from "@/components/leaderboard/LeaderboardPanel";
@@ -664,7 +663,6 @@ export default function Dashboard() {
                 overflow: "auto",
               }}
             >
-              <ComparisonBoard tokens={tokens} />
               <div
                 style={{
                   display: "grid",

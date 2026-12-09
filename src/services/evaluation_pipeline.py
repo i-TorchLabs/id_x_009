@@ -5,9 +5,7 @@ adapter or a fake client in tests without making network requests itself.
 """
 from __future__ import annotations
 
-import json
 import logging
-import math
 import time
 from dataclasses import dataclass
 from typing import Any, Mapping, Optional, Sequence
@@ -19,8 +17,6 @@ from .eval_retry import (
     error_chat_placeholder,
     is_transient_llm_error,
 )
-from .economics import score_economics_choice
-from .financebench import FinanceBenchSample, score_financebench_numeric
 from .llm_client import LLMChatResult
 
 logger = logging.getLogger("uvicorn.error")
@@ -32,33 +28,6 @@ class EvalSample:
     domain: str
     prompt: str
     expected_answer: Optional[str] = None
-    scorer: str = "exact_match"
-    numeric_reference: Optional[FinanceBenchSample] = None
-
-    @classmethod
-    def from_dataset_row(cls, row: Any, domain: str) -> "EvalSample":
-        try:
-            metadata = json.loads(row.metadata_json or "{}")
-        except ValueError:
-            metadata = {}
-        metadata = metadata if isinstance(metadata, dict) else {}
-        scorer = metadata.get("scorer", "exact_match")
-        answer = None if row.expected_answer is None else str(row.expected_answer)
-        reference = None
-        if scorer == "finqa_numeric":
-            try:
-                value = float((answer or "").strip().replace(",", "").rstrip("%"))
-                tolerance = float(metadata["absolute_tolerance"])
-                if not math.isfinite(value) or not math.isfinite(tolerance) or tolerance < 0:
-                    raise ValueError
-            except (KeyError, TypeError, ValueError) as exc:
-                raise ValueError(f"Invalid FinQA numeric reference for {row.sample_id}") from exc
-            reference = FinanceBenchSample(
-                sample_id=str(row.sample_id), prompt=str(row.prompt or ""), context=(),
-                expected_answer=answer, expected_value=value, absolute_tolerance=tolerance,
-                unit=str(metadata.get("unit", "")), business_module=domain,
-            )
-        return cls(str(row.sample_id), domain, str(row.prompt or ""), answer, scorer, reference)
 
 
 @dataclass(frozen=True)
@@ -170,14 +139,7 @@ async def evaluate_samples(
                 max_tokens=max_tokens,
                 sample_id=sample.sample_id,
             )
-            if sample.numeric_reference is not None:
-                scored = score_financebench_numeric(result.answer, sample.numeric_reference)
-                score, score_status = scored["score"], scored["status"]
-            elif sample.scorer == "choice_exact_match" and sample.expected_answer:
-                scored = score_economics_choice(result.answer, sample.expected_answer)
-                score, score_status = scored["score"], scored["status"]
-            else:
-                score = score_exact_match(result.answer, sample.expected_answer)
+            score = score_exact_match(result.answer, sample.expected_answer)
         except Exception as exc:
             if not (continue_on_sample_error() and is_transient_llm_error(exc)):
                 raise

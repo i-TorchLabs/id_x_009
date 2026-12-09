@@ -1321,7 +1321,18 @@ async def _load_task_dataset_samples(
         domain = _normalize_domain_key(row.domain)
         if domain not in _REAL_EVAL_DOMAINS:
             continue
-        samples.append(EvalSample.from_dataset_row(row, domain))
+        samples.append(
+            EvalSample(
+                sample_id=str(row.sample_id),
+                domain=domain,
+                prompt=str(row.prompt or ""),
+                expected_answer=(
+                    str(row.expected_answer)
+                    if row.expected_answer is not None
+                    else None
+                ),
+            )
+        )
     return samples
 
 
@@ -1744,19 +1755,6 @@ async def _run_real_task(maker: async_sessionmaker, task_id: int) -> None:
 
         # 1) 优先：任务勾选的数据集 → dataset_samples（六域真实评分）
         db_samples = await _load_task_dataset_samples(session, dataset_ids)
-        try:
-            fingerprint = json.loads(task.fingerprint or "{}")
-        except (ValueError, TypeError):
-            fingerprint = None
-        if isinstance(fingerprint, dict):
-            if db_samples:
-                fingerprint["scoring_protocol"] = "dataset-v2"
-            elif evaluation_format == "financebench":
-                fingerprint["scoring_protocol"] = "financebench-file-v1"
-            else:
-                fingerprint["scoring_protocol"] = "domain-file-v1"
-            task.fingerprint = json.dumps(fingerprint, ensure_ascii=False)
-
         if db_samples:
             await _run_domain_eval(
                 session=session,

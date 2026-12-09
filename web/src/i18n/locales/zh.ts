@@ -1,34 +1,6 @@
 import type { MessageTree } from "@/i18n/types";
 
 const zh: MessageTree = {
-  comparison: {
-    "legacy": "历史评分版本未记录",
-    "unknownVendor": "未标注",
-    "vendors": "按厂商分布的模型数",
-    "bands": "按评分区间分布的模型数",
-    "title": "模型表现与性价比",
-    "loading": "正在读取可比评测结果…",
-    "retry": "重新加载",
-    "empty": "暂无具有完整逐题评分的可比评测。",
-    "group": "评测样本组",
-    "samples": "{n} 题",
-    "scope": "同组使用相同快照和题目，每个模型取最近一次完整结果。共 {n} 个模型，其中 {p} 个有正数估算费用。",
-    "rating": "评分",
-    "score": "最高评分",
-    "value": "最高性价比",
-    "noCost": "暂无可用费用",
-    "perUsd": "{n} 分 / 美元",
-    "distribution": "查看模型分布",
-    "view": "比较视角",
-    "user": "用户 · 评分与预算",
-    "technical": "技术 · 延迟与吞吐",
-    "model": "模型",
-    "backend": "厂商 / 后端",
-    "latency": "P50 延迟 (ms)",
-    "throughput": "生成吞吐 (tokens/s)",
-    "cost": "整组估算费用 (USD)",
-    "efficiency": "评分 / USD"
-  },
   common: {
     productName: "OpenProbe",
     email: "邮箱",
@@ -192,11 +164,6 @@ const zh: MessageTree = {
         physicsAi: "物理智能",
       },
       subject: {
-        finance: "金融学",
-        economics: "经济学",
-        accounting: "会计学",
-        marketing: "市场营销学",
-        management: "管理学",
         math: "数学",
         stats: "统计学",
         physics: "物理学",

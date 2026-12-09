@@ -27,16 +27,8 @@
 
 复核状态存于每题的 `metadata.redux_review`。从上游提取的行号映射、输入 SHA-256 及版本在 [MMLU 来源清单](mmlu_sources.json) 中。复核标注适用 CC BY 4.0。[MMLU-Redux 2.0 数据卡](https://huggingface.co/datasets/edinburgh-dawg/mmlu-redux-2.0) · [标注研究](https://aclanthology.org/2025.naacl-long.262/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-金融题的筛选、计算单位、适用范围、许可与生成命令见[金融来源说明](FINANCE_SOURCES.md)。这五组成绩适用于本平台的选题及评分口径，公开测试题可能已进入模型训练语料。
+金融题的筛选、计算单位、适用范围、许可与来源校验值见[金融来源说明](FINANCE_SOURCES.md)。这五组成绩适用于本平台的选题及评分口径，公开测试题可能已进入模型训练语料。
 
-## 复现与部署
-
-从插件根目录运行。重建 MMLU 输入需要 Python 的 pyarrow；只从已有 JSON 生成导入 SQL 时仅使用标准库。
-
-```sh
-python scripts/build_mmlu_business_suite.py --cache-dir /tmp/id009-mmlu-cache
-python scripts/build_business_suite.py
-python scripts/build_business_suite.py --check
-```
+## 数据导入
 
 新库初始化自动执行 `ops/init/12_business_suite.sql`。已有库可通过已配置的本地 psql 连接使用 `-v ON_ERROR_STOP=1 -f ops/init/12_business_suite.sql` 执行。同一快照重复导入会核对已存题目，内容冲突时整个事务回滚。旧任务仍关联各自的原快照。
