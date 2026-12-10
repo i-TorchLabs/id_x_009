@@ -3,7 +3,7 @@
 import React, { useMemo } from "react";
 import type { ScorePoint } from "@/api/graphql";
 import type { DesignTokens } from "@/utils/tokens";
-import { SF_DISPLAY, SF_MONO, SF_TEXT } from "@/utils/tokens";
+import { SF_MONO, SF_TEXT } from "@/utils/tokens";
 import { domainScoreOf } from "@/utils/domainLabels";
 import { vendorFlagSrc, vendorLogoSrc } from "@/utils/vendorLogos";
 
@@ -152,7 +152,7 @@ function VerticalBarChart({
   tokens: DesignTokens;
   t: (key: string, params?: Record<string, string | number>) => string;
 }) {
-  const { fg, fg2, fg3, accent, inputBg, surface3, isDark } = tokens;
+  const { fg2, fg3, accent, inputBg, surface3, isDark } = tokens;
   const nestBg = isDark ? surface3 : inputBg;
   const rows = useMemo(() => buildRows(points, dim, t), [points, dim, t]);
   const maxVal = rows.reduce((m, r) => Math.max(m, r.value), 0) || 1;
@@ -174,29 +174,8 @@ function VerticalBarChart({
       }}
     >
       <div>
-        <div
-          style={{
-            fontFamily: SF_DISPLAY,
-            fontSize: 17,
-            fontWeight: 600,
-            color: fg,
-            letterSpacing: "-0.3px",
-            lineHeight: 1.2,
-          }}
-        >
-          {dimLabel(dim, t)}
-        </div>
-        <div
-          style={{
-            fontFamily: SF_TEXT,
-            fontSize: 13,
-            color: fg3,
-            letterSpacing: "-0.16px",
-            marginTop: 4,
-          }}
-        >
-          {dimCaption(dim, t)}
-        </div>
+        <div className="workspace-section-title">{dimLabel(dim, t)}</div>
+        <div className="workspace-section-caption">{dimCaption(dim, t)}</div>
       </div>
 
       {rows.length === 0 ? (
@@ -387,36 +366,13 @@ export default function LeaderboardRankCharts({
   tokens,
   t,
 }: LeaderboardRankChartsProps) {
-  const { fg, fg3 } = tokens;
-
   if (points.length === 0) return null;
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
       <div>
-        <div
-          style={{
-            fontFamily: SF_DISPLAY,
-            fontSize: 17,
-            fontWeight: 600,
-            color: fg,
-            letterSpacing: "-0.3px",
-            lineHeight: 1.2,
-          }}
-        >
-          {t("home.rankChartsTitle")}
-        </div>
-        <div
-          style={{
-            fontFamily: SF_TEXT,
-            fontSize: 13,
-            color: fg3,
-            letterSpacing: "-0.16px",
-            marginTop: 4,
-          }}
-        >
-          {t("home.rankChartsSubtitle")}
-        </div>
+        <div className="workspace-panel-title">{t("home.rankChartsTitle")}</div>
+        <div className="workspace-panel-caption">{t("home.rankChartsSubtitle")}</div>
       </div>
 
       {DIMS.map((dim) => (

@@ -124,6 +124,8 @@ const en: MessageTree = {
     rankChartsEmpty: "No data for this dimension yet",
     rankUnitTokensPerSec: "Tokens/S",
     tasksCaption: "Create, track, and manage evaluation runs",
+    graphCaption: "Cost–capability scatter, series trails, and Pareto front",
+    tasksListCaption: "Filter, sort, and manage evaluation runs",
     modelsCaption: "Register models and maintain prices and endpoints",
     datasetsCaption: "Browse datasets by target, subject, and core capability",
     datasetsSearchPlaceholder: "Search dataset name or description",

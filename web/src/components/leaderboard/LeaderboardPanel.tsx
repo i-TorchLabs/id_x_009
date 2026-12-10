@@ -323,15 +323,15 @@ export default function LeaderboardPanel({
       className="workspace-focusable workspace-pill"
       style={{
         fontFamily: SF_TEXT,
-        fontSize: "13px",
+        fontSize: "12px",
         fontWeight: active ? 600 : 400,
-        letterSpacing: "-0.16px",
+        letterSpacing: "-0.12px",
         color: active ? accentFg : fg2,
         background: active ? accent : badgeBg,
         border: "none",
         borderRadius: "980px",
-        padding: "7px 16px",
-        minHeight: 34,
+        padding: "5px 12px",
+        minHeight: 28,
         cursor: "pointer",
         whiteSpace: "nowrap",
       }}
@@ -350,7 +350,7 @@ export default function LeaderboardPanel({
   );
 
   return (
-    <div className="workspace-panel-stack" style={{ gap: 16 }}>
+    <div className="workspace-panel-stack">
       <div className="flex items-start justify-between flex-wrap gap-3 workspace-panel-header" style={{ marginBottom: 0 }}>
         <div>
           <div className="workspace-panel-title">{t("home.tabLeaderboard")}</div>
@@ -364,15 +364,15 @@ export default function LeaderboardPanel({
               onClick={() => exportCsv(ranked.length ? ranked : points, t)}
               style={{
                 fontFamily: SF_TEXT,
-                fontSize: 13,
+                fontSize: 14,
                 fontWeight: 500,
-                letterSpacing: "-0.16px",
+                letterSpacing: "-0.22px",
                 color: fg,
                 background: "transparent",
                 border: `1px solid ${accent}`,
                 borderRadius: 980,
                 padding: "7px 16px",
-                minHeight: 34,
+                minHeight: 36,
                 cursor: "pointer",
               }}
             >
@@ -384,12 +384,12 @@ export default function LeaderboardPanel({
 
       <LeaderboardHero points={points} tokens={tokens} t={t} />
 
-      {/* 顶部统计：放大 + 今日最佳；数值/标签跨卡片横向对齐 */}
+      {/* 顶部统计：今日最佳；数值/标签跨卡片横向对齐 */}
       <div
         className="leaderboard-stat-grid"
         style={{
           display: "grid",
-          gap: 16,
+          gap: 12,
           width: "100%",
           margin: "0",
         }}
@@ -411,31 +411,23 @@ export default function LeaderboardPanel({
             className="workspace-nested-tile"
             style={{
               background: nestBg,
-              padding: "clamp(20px, 3.2vw, 40px) clamp(12px, 2vw, 28px) clamp(18px, 2.8vw, 34px)",
-              minHeight: 200,
               minWidth: 0,
               width: "100%",
               maxWidth: "100%",
               overflow: "hidden",
-              display: "grid",
-              gridTemplateRows: "minmax(64px, 88px) 28px",
-              alignItems: "center",
-              justifyItems: "stretch",
-              gap: 12,
-              boxSizing: "border-box",
             }}
           >
-            <StatFitValue text={s.value} color={fg} maxPx={52} minPx={16} />
+            <StatFitValue text={s.value} color={fg} maxPx={40} minPx={16} />
             <div
               title={s.label}
               style={{
                 fontFamily: SF_TEXT,
-                fontSize: "clamp(12px, 1.4vw, 16px)",
+                fontSize: 12,
                 fontWeight: 500,
                 color: fg3,
-                letterSpacing: "-0.16px",
-                lineHeight: 1.3,
-                height: 28,
+                letterSpacing: "-0.12px",
+                lineHeight: 1.33,
+                height: 24,
                 width: "100%",
                 minWidth: 0,
                 display: "block",
@@ -465,11 +457,11 @@ export default function LeaderboardPanel({
             color: fg,
             background: inputBg,
             border: `1px solid ${inputBorder}`,
-            borderRadius: 12,
-            padding: "10px 16px",
-            minHeight: 40,
+            borderRadius: 11,
+            padding: "8px 14px",
+            minHeight: 36,
             width: "100%",
-            maxWidth: 420,
+            maxWidth: 400,
             boxSizing: "border-box",
             textAlign: "center",
           }}
@@ -518,11 +510,20 @@ export default function LeaderboardPanel({
       ) : ranked.length === 0 ? (
         <div className="workspace-empty">{t("home.emptyLeaderboard")}</div>
       ) : (
-        <div style={{ overflowX: "auto", minHeight: 0, minWidth: 0, width: "100%", maxWidth: "100%" }}>
+        <div
+          className="leaderboard-score-records workspace-nested-tile"
+          style={
+            {
+              background: nestBg,
+              padding: "0 12px",
+              ["--lb-score-records-bg" as string]: nestBg,
+            } as React.CSSProperties
+          }
+        >
           <table
             className="workspace-table"
             style={{
-              /* 宽表在容器内横滚；不撑破页面 */
+              /* 宽表在容器内横滚；纵向由外层框体限制为最多 16 行 */
               minWidth: compact ? 720 : 960,
               width: "100%",
             }}

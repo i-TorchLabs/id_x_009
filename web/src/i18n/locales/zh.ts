@@ -124,6 +124,8 @@ const zh: MessageTree = {
     rankChartsEmpty: "当前维度暂无可用数据",
     rankUnitTokensPerSec: "Tokens/S",
     tasksCaption: "创建、跟踪并管理模型评测任务",
+    graphCaption: "成本–能力散点、系列轨迹与 Pareto 前沿",
+    tasksListCaption: "按状态筛选、排序并管理评测运行",
     modelsCaption: "注册接入模型并维护单价与端点",
     datasetsCaption: "按评测对象、学科与核心领域浏览评测集",
     datasetsSearchPlaceholder: "搜索评测集名称或描述",

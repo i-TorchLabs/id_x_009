@@ -3,7 +3,7 @@
 import React, { useMemo } from "react";
 import type { DatasetItem } from "@/api/graphql";
 import type { DesignTokens } from "@/utils/tokens";
-import { SF_DISPLAY, SF_MONO, SF_TEXT } from "@/utils/tokens";
+import { SF_MONO, SF_TEXT } from "@/utils/tokens";
 import { domainI18nKey } from "@/utils/domainLabels";
 import {
   DATASET_TAG_OPTIONS,
@@ -120,7 +120,6 @@ export default function DatasetCard({
   const { fg, fg2, fg3, badgeBg, card, surface1, shadow, isDark } = tokens;
   const panelBg = isDark ? surface1 : card;
   const newColor = isDark ? "#f87171" : "#dc2626";
-  const sourceColor = isDark ? "#4ade80" : "#16a34a";
 
   const { tagChips, sourceLabel } = useMemo(() => {
     const tags = resolveDatasetTags({
@@ -238,14 +237,14 @@ export default function DatasetCard({
           display: "flex",
           flexDirection: "column",
           flex: 1,
-          minHeight: 220,
+          minHeight: 200,
           boxSizing: "border-box",
           gap: 0,
         }}
       >
         <div
           className="flex items-start gap-2"
-          style={{ marginBottom: 10, minHeight: 24 }}
+          style={{ marginBottom: 12, minHeight: 22 }}
         >
           <div
             style={{
@@ -259,7 +258,7 @@ export default function DatasetCard({
           >
             <span
               style={{
-                fontFamily: SF_DISPLAY,
+                fontFamily: SF_TEXT,
                 fontSize: TYPE.title.fontSize,
                 fontWeight: 600,
                 color: fg,
@@ -274,7 +273,7 @@ export default function DatasetCard({
                 style={{
                   fontFamily: SF_TEXT,
                   fontSize: TYPE.label.fontSize,
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: newColor,
                   letterSpacing: "0.02em",
                   lineHeight: TYPE.title.lineHeight,
@@ -290,8 +289,8 @@ export default function DatasetCard({
               style={{
                 fontFamily: SF_TEXT,
                 fontSize: TYPE.label.fontSize,
-                fontWeight: 700,
-                color: sourceColor,
+                fontWeight: 600,
+                color: fg3,
                 letterSpacing: "0.02em",
                 lineHeight: TYPE.title.lineHeight,
                 whiteSpace: "nowrap",
@@ -305,7 +304,7 @@ export default function DatasetCard({
 
         <div
           className="flex items-center gap-2 flex-wrap"
-          style={{ marginBottom: 10, minHeight: 28 }}
+          style={{ marginBottom: 12, minHeight: 28 }}
         >
           {tagChips.map((chip) => (
             <TagChip key={chip.id} bg={badgeBg} color={fg2} mono={chip.mono}>
@@ -319,7 +318,7 @@ export default function DatasetCard({
             fontFamily: SF_MONO,
             fontSize: TYPE.micro.fontSize,
             color: fg3,
-            marginBottom: 10,
+            marginBottom: 8,
             letterSpacing: TYPE.micro.letterSpacing,
           }}
         >
@@ -331,7 +330,7 @@ export default function DatasetCard({
             fontSize: TYPE.body.fontSize,
             color: fg2,
             letterSpacing: TYPE.body.letterSpacing,
-            marginBottom: 12,
+            marginBottom: 16,
             lineHeight: TYPE.body.lineHeight,
             display: "-webkit-box",
             WebkitLineClamp: 3,

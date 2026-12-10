@@ -31,15 +31,15 @@ export default function LeaderboardHero({ points, tokens, t }: LeaderboardHeroPr
         position: "relative",
         overflow: "hidden",
         borderRadius: 12,
-        padding: "clamp(16px, 2.4vw, 24px)",
+        padding: "clamp(18px, 2.2vw, 22px) clamp(18px, 2.4vw, 24px)",
         background: isDark
           ? "linear-gradient(135deg, #141416 0%, #1c1c1e 48%, #0a0a0a 100%)"
           : "linear-gradient(135deg, #1d1d1f 0%, #2c2c2e 45%, #111113 100%)",
         color: "#ffffff",
-        minHeight: "clamp(140px, 22vw, 160px)",
+        minHeight: "clamp(128px, 18vw, 148px)",
         display: "grid",
         gridTemplateColumns: "minmax(0, 1fr) auto",
-        gap: "clamp(12px, 2vw, 20px)",
+        gap: "clamp(14px, 2vw, 20px)",
         alignItems: "center",
         width: "100%",
         maxWidth: "100%",
@@ -52,11 +52,11 @@ export default function LeaderboardHero({ points, tokens, t }: LeaderboardHeroPr
           position: "absolute",
           inset: 0,
           backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-          maskImage: "radial-gradient(ellipse at 30% 40%, #000 20%, transparent 70%)",
+            "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)",
+          backgroundSize: "32px 32px",
+          maskImage: "radial-gradient(ellipse at 28% 42%, #000 18%, transparent 72%)",
           WebkitMaskImage:
-            "radial-gradient(ellipse at 30% 40%, #000 20%, transparent 70%)",
+            "radial-gradient(ellipse at 28% 42%, #000 18%, transparent 72%)",
           pointerEvents: "none",
         }}
       />
@@ -65,12 +65,12 @@ export default function LeaderboardHero({ points, tokens, t }: LeaderboardHeroPr
         <div
           style={{
             fontFamily: SF_TEXT,
-            fontSize: 12,
+            fontSize: 11,
             fontWeight: 600,
-            letterSpacing: "0.04em",
+            letterSpacing: "0.06em",
             textTransform: "uppercase",
             color: "rgba(255,255,255,0.48)",
-            marginBottom: 8,
+            marginBottom: 6,
           }}
         >
           {t("home.heroEyebrow")}
@@ -78,11 +78,11 @@ export default function LeaderboardHero({ points, tokens, t }: LeaderboardHeroPr
         <div
           style={{
             fontFamily: SF_DISPLAY,
-            fontSize: "clamp(26px, 3.2vw, 34px)",
+            fontSize: "clamp(24px, 2.8vw, 30px)",
             fontWeight: 600,
-            letterSpacing: "-0.5px",
+            letterSpacing: "-0.45px",
             lineHeight: 1.12,
-            marginBottom: 10,
+            marginBottom: 8,
           }}
         >
           {t("home.heroTitle")}
@@ -90,11 +90,11 @@ export default function LeaderboardHero({ points, tokens, t }: LeaderboardHeroPr
         <div
           style={{
             fontFamily: SF_TEXT,
-            fontSize: 14,
-            letterSpacing: "-0.22px",
-            lineHeight: 1.5,
-            color: "rgba(255,255,255,0.72)",
-            maxWidth: 560,
+            fontSize: 13,
+            letterSpacing: "-0.16px",
+            lineHeight: 1.45,
+            color: "rgba(255,255,255,0.68)",
+            maxWidth: 520,
           }}
         >
           {t("home.heroBody")}
@@ -108,23 +108,23 @@ export default function LeaderboardHero({ points, tokens, t }: LeaderboardHeroPr
           background: isDark ? "rgba(255,255,255,0.08)" : "#ffffff",
           color: isDark ? "#ffffff" : fg,
           borderRadius: 12,
-          padding: "18px 20px",
-          minWidth: 168,
+          padding: "16px 18px",
+          minWidth: 156,
           boxShadow: isDark
-            ? "0 12px 40px rgba(0,0,0,0.35)"
-            : "0 16px 40px rgba(0,0,0,0.22)",
+            ? "0 12px 36px rgba(0,0,0,0.32)"
+            : "0 14px 36px rgba(0,0,0,0.2)",
           display: "flex",
           flexDirection: "column",
-          gap: 6,
+          gap: 4,
         }}
       >
         <div
           style={{
             fontFamily: SF_TEXT,
-            fontSize: 12,
+            fontSize: 11,
             fontWeight: 600,
             color: isDark ? "rgba(255,255,255,0.55)" : fg3,
-            letterSpacing: "-0.12px",
+            letterSpacing: "-0.08px",
           }}
         >
           {t("home.heroModelCountLabel")}
@@ -132,9 +132,9 @@ export default function LeaderboardHero({ points, tokens, t }: LeaderboardHeroPr
         <div
           style={{
             fontFamily: SF_DISPLAY,
-            fontSize: 40,
+            fontSize: 36,
             fontWeight: 600,
-            letterSpacing: "-0.8px",
+            letterSpacing: "-0.7px",
             lineHeight: 1,
             color: isDark ? "#ffffff" : fg,
           }}
@@ -144,11 +144,11 @@ export default function LeaderboardHero({ points, tokens, t }: LeaderboardHeroPr
         <div
           style={{
             fontFamily: SF_TEXT,
-            fontSize: 12,
+            fontSize: 11,
             color: isDark ? "rgba(255,255,255,0.48)" : fg3,
-            letterSpacing: "-0.12px",
-            lineHeight: 1.4,
-            maxWidth: 200,
+            letterSpacing: "-0.08px",
+            lineHeight: 1.35,
+            maxWidth: 180,
           }}
         >
           {vendorLine}
@@ -160,8 +160,8 @@ export default function LeaderboardHero({ points, tokens, t }: LeaderboardHeroPr
             fontFamily: SF_TEXT,
             fontSize: 11,
             fontWeight: 600,
-            color: isDark ? accentFg : accentFg,
-            background: isDark ? accent : accent,
+            color: accentFg,
+            background: accent,
             borderRadius: 980,
             padding: "4px 10px",
           }}

@@ -71,7 +71,7 @@ export default function TagFilterSidebar({
         minHeight: 0,
       }}
     >
-      <div className="workspace-panel-header" style={{ marginBottom: 12, flexShrink: 0 }}>
+      <div className="workspace-panel-header" style={{ marginBottom: 16, flexShrink: 0 }}>
         <div className="workspace-panel-title">{title}</div>
       </div>
 
@@ -82,7 +82,7 @@ export default function TagFilterSidebar({
           minHeight: 0,
           display: "flex",
           flexDirection: "column",
-          gap: 16,
+          gap: 20,
         }}
       >
         {groups.map((g) => {

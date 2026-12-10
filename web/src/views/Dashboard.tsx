@@ -89,6 +89,7 @@ export default function Dashboard() {
     bg,
     card,
     surface1,
+    surface3,
     fg,
     fg2,
     fg3,
@@ -103,6 +104,7 @@ export default function Dashboard() {
     inputBorder,
   } = tokens;
   const panelBg = isDark ? surface1 : card;
+  const nestBg = isDark ? surface3 : inputBg;
   const bubbleRing = isDark ? BUBBLE_RING_DARK : BUBBLE_RING_LIGHT;
 
   const [view, setView] = useState<DashView>("leaderboard");
@@ -458,14 +460,15 @@ export default function Dashboard() {
           onClick={() => setDatasetTagSel(emptyDatasetTagSelection())}
           style={{
             fontFamily: SF_TEXT,
-            fontSize: 13,
+            fontSize: 14,
             fontWeight: 500,
+            letterSpacing: "-0.22px",
             color: fg,
             background: "transparent",
             border: `1px solid ${accent}`,
             borderRadius: 980,
             padding: "7px 16px",
-            minHeight: 34,
+            minHeight: 36,
             cursor: "pointer",
             width: "100%",
           }}
@@ -539,7 +542,7 @@ export default function Dashboard() {
                   style={{
                     fontFamily: SF_TEXT,
                     fontSize: 14,
-                    fontWeight: 700,
+                    fontWeight: active ? 600 : 400,
                     letterSpacing: "-0.22px",
                     color: active ? fg : fg2,
                     background: active ? badgeBg : "transparent",
@@ -748,23 +751,28 @@ export default function Dashboard() {
             background: panelBg,
             borderRadius: 12,
             boxShadow: cardShadow,
-            padding: "14px",
+            padding: 24,
             display: "flex",
             flexDirection: "column",
+            gap: 16,
             position: "relative",
           }}
         >
+          <div className="workspace-panel-header" style={{ marginBottom: 0, flexShrink: 0 }}>
+            <div className="workspace-panel-title">{tx("home.tabGraph")}</div>
+            <div className="workspace-panel-caption">{tx("home.graphCaption")}</div>
+          </div>
+
+          <div
+            className="score-graph-stage workspace-nested-tile"
+            style={{
+              background: nestBg,
+              flex: 1,
+              minHeight: 360,
+            }}
+          >
           {graphData.vendors.length > 0 && (
-            <div
-              className="flex flex-wrap items-center"
-              style={{
-                gap: "8px",
-                padding: "2px 2px 12px",
-                borderBottom: `1px solid ${divider}`,
-                marginBottom: "10px",
-                flexShrink: 0,
-              }}
-            >
+            <div className="score-graph-stage__legend">
               {[...graphData.vendors].sort().map((v) => (
                 <span key={v} className="workspace-legend-chip">
                   <VendorLegendDot vendor={v} size={16} />
@@ -793,7 +801,7 @@ export default function Dashboard() {
 
           <div
             ref={observeCanvas}
-            style={{ position: "relative", width: "100%", flex: 1, minHeight: 0 }}
+            className="score-graph-stage__canvas"
           >
             {graphLoading && graphData.points.length === 0 ? (
               <div
@@ -1157,16 +1165,22 @@ export default function Dashboard() {
               <div
                 style={{
                   position: "absolute",
-                  top: "10px",
-                  left: "10px",
+                  top: 12,
+                  right: 12,
                   fontFamily: SF_TEXT,
-                  fontSize: "13px",
+                  fontSize: 12,
                   color: error,
+                  background: isDark ? "rgba(28,28,30,0.92)" : "rgba(255,255,255,0.92)",
+                  borderRadius: 8,
+                  padding: "6px 10px",
+                  boxShadow: cardShadow,
+                  zIndex: 5,
                 }}
               >
                 {graphError}
               </div>
             )}
+          </div>
           </div>
         </motion.div>
         ) : (

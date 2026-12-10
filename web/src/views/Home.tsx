@@ -147,12 +147,13 @@ function SampleResultsScrollTable({
   return (
     <div
       ref={scrollRef}
+      className="workspace-nested-tile"
       style={{
         overflowX: "auto",
         overflowY: "hidden",
         maxWidth: "100%",
-        border: `1px solid ${divider}`,
-        borderRadius: "10px",
+        borderRadius: 12,
+        background: inputBg,
         WebkitOverflowScrolling: "touch",
         overscrollBehaviorX: "contain",
       }}
@@ -163,42 +164,44 @@ function SampleResultsScrollTable({
           minWidth: "100%",
           borderCollapse: "collapse",
           fontFamily: SF_TEXT,
-          fontSize: "11px",
+          fontSize: "12px",
+          letterSpacing: "-0.12px",
         }}
       >
         <thead>
           <tr style={{ color: fg3, textAlign: "left", background: inputBg }}>
-            <th style={{ padding: "8px 10px", whiteSpace: "nowrap" }}>样本</th>
-            <th style={{ padding: "8px 10px", whiteSpace: "nowrap" }}>业务模块</th>
-            <th style={{ padding: "8px 10px", whiteSpace: "nowrap" }}>得分</th>
-            <th style={{ padding: "8px 10px", whiteSpace: "nowrap" }}>状态</th>
-            <th style={{ padding: "8px 10px", whiteSpace: "nowrap", minWidth: "280px" }}>回答</th>
-            <th style={{ padding: "8px 10px", whiteSpace: "nowrap" }}>延迟</th>
-            <th style={{ padding: "8px 10px", whiteSpace: "nowrap" }}>Tokens</th>
+            <th style={{ padding: "10px 12px", whiteSpace: "nowrap", fontWeight: 600 }}>样本</th>
+            <th style={{ padding: "10px 12px", whiteSpace: "nowrap", fontWeight: 600 }}>业务模块</th>
+            <th style={{ padding: "10px 12px", whiteSpace: "nowrap", fontWeight: 600 }}>得分</th>
+            <th style={{ padding: "10px 12px", whiteSpace: "nowrap", fontWeight: 600 }}>状态</th>
+            <th style={{ padding: "10px 12px", whiteSpace: "nowrap", fontWeight: 600, minWidth: "280px" }}>回答</th>
+            <th style={{ padding: "10px 12px", whiteSpace: "nowrap", fontWeight: 600 }}>延迟</th>
+            <th style={{ padding: "10px 12px", whiteSpace: "nowrap", fontWeight: 600 }}>Tokens</th>
           </tr>
         </thead>
         <tbody>
           {samples.map((sample) => (
             <tr key={sample.sampleId} style={{ borderTop: `1px solid ${divider}`, color: fg2 }}>
-              <td style={{ padding: "8px 10px", whiteSpace: "nowrap", fontFamily: SF_MONO }}>
+              <td style={{ padding: "10px 12px", whiteSpace: "nowrap", fontFamily: SF_MONO }}>
                 {sample.sampleId}
               </td>
-              <td style={{ padding: "8px 10px", whiteSpace: "nowrap" }}>
+              <td style={{ padding: "10px 12px", whiteSpace: "nowrap" }}>
                 {sample.businessModule || "—"}
               </td>
               <td
                 style={{
-                  padding: "8px 10px",
+                  padding: "10px 12px",
                   whiteSpace: "nowrap",
                   color: sample.scoreStatus === "pass" ? fg : error,
+                  fontWeight: 600,
                 }}
               >
                 {sample.score.toFixed(1)}
               </td>
-              <td style={{ padding: "8px 10px", whiteSpace: "nowrap" }}>{sample.scoreStatus}</td>
+              <td style={{ padding: "10px 12px", whiteSpace: "nowrap" }}>{sample.scoreStatus}</td>
               <td
                 style={{
-                  padding: "8px 10px",
+                  padding: "10px 12px",
                   whiteSpace: "nowrap",
                   maxWidth: "480px",
                   overflow: "hidden",
@@ -208,10 +211,10 @@ function SampleResultsScrollTable({
               >
                 {sample.answer}
               </td>
-              <td style={{ padding: "8px 10px", whiteSpace: "nowrap", fontFamily: SF_MONO }}>
+              <td style={{ padding: "10px 12px", whiteSpace: "nowrap", fontFamily: SF_MONO }}>
                 {sample.latencyMs == null ? "—" : `${sample.latencyMs.toFixed(0)}ms`}
               </td>
-              <td style={{ padding: "8px 10px", whiteSpace: "nowrap", fontFamily: SF_MONO }}>
+              <td style={{ padding: "10px 12px", whiteSpace: "nowrap", fontFamily: SF_MONO }}>
                 {sample.totalTokens == null ? "—" : sample.totalTokens}
               </td>
             </tr>
@@ -234,10 +237,10 @@ const SPACE = {
   7: 28,
   8: 32,
 } as const;
-/** 面板内边距（卡片 / 侧栏内容） */
-const PANEL_PAD = `${SPACE[5]}px`;
+/** 面板内边距（卡片 / 侧栏内容）— STANDARD-UI 工作台 24px */
+const PANEL_PAD = `${SPACE[6]}px`;
 /** 模块纵向间距 */
-const SECTION_GAP = SPACE[4];
+const SECTION_GAP = SPACE[5];
 /** 卡片网格间距 */
 const GRID_GAP = SPACE[4];
 const PANEL_RADIUS = 12;
@@ -528,17 +531,19 @@ const PaginationBar = ({
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
   if (total <= pageSize) {
     return total > 0 ? (
-      <div style={{ marginTop: "16px", fontFamily: SF_TEXT, fontSize: "13px", color: fg3 }}>
+      <div
+        className="workspace-pagination"
+        style={{ fontFamily: SF_TEXT, fontSize: 13, color: fg3, letterSpacing: "-0.16px" }}
+      >
         {summary}
       </div>
     ) : null;
   }
   return (
-    <div
-      className="flex items-center justify-between flex-wrap gap-3"
-      style={{ marginTop: "16px" }}
-    >
-      <span style={{ fontFamily: SF_TEXT, fontSize: "13px", color: fg3 }}>{summary}</span>
+    <div className="workspace-pagination flex items-center justify-between flex-wrap gap-3">
+      <span style={{ fontFamily: SF_TEXT, fontSize: 13, color: fg3, letterSpacing: "-0.16px" }}>
+        {summary}
+      </span>
       <div className="flex items-center gap-2">
         <PillButton
           small
@@ -552,7 +557,7 @@ const PaginationBar = ({
         >
           {prevLabel}
         </PillButton>
-        <span style={{ fontFamily: SF_MONO, fontSize: "12px", color: fg }}>
+        <span style={{ fontFamily: SF_MONO, fontSize: 12, color: fg, letterSpacing: "-0.12px" }}>
           {page} / {totalPages}
         </span>
         <PillButton
@@ -584,7 +589,7 @@ const inputBaseStyle = (
   color: fg,
   backgroundColor: inputBg,
   border: `1px solid ${inputBorder}`,
-  borderRadius: PANEL_RADIUS,
+  borderRadius: 11,
   padding: "8px 12px",
   outline: "none",
   width: "100%",
@@ -1577,21 +1582,24 @@ export default function Home() {
 
   const filterPanel = (
     <div style={{ display: "flex", flexDirection: "column", height: "100%", minHeight: 0 }}>
-      <div className="workspace-panel-header" style={{ flexShrink: 0, marginBottom: SPACE[3] }}>
+      <div className="workspace-panel-header" style={{ flexShrink: 0, marginBottom: 16 }}>
         <div className="workspace-panel-title">{tx("home.panelFilters")}</div>
       </div>
-      <div style={{ flex: 1, overflowY: "auto", minHeight: 0, display: "flex", flexDirection: "column", gap: SECTION_GAP }}>
-        <div>
+      <div style={{ flex: 1, overflowY: "auto", minHeight: 0, display: "flex", flexDirection: "column", gap: 16 }}>
+        <div
+          className="workspace-nested-tile"
+          style={{ background: nestBg, padding: "14px 14px 12px" }}
+        >
           <FieldLabel color={fg3}>{tx("home.vendor")}</FieldLabel>
-          <div style={{ display: "flex", flexDirection: "column", gap: SPACE[1] + 2 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 6, marginTop: 4 }}>
             {graphData.vendors.length === 0 && (
-              <span style={{ fontFamily: SF_TEXT, fontSize: "12px", color: fg4 }}>{tx("home.loading")}</span>
+              <span style={{ fontFamily: SF_TEXT, fontSize: 12, color: fg4 }}>{tx("home.loading")}</span>
             )}
             {[...graphData.vendors].sort().map((v) => (
               <label
                 key={v}
                 className="flex items-center gap-2 cursor-pointer"
-                style={{ fontFamily: SF_TEXT, fontSize: "13px", color: fg2, minHeight: "28px" }}
+                style={{ fontFamily: SF_TEXT, fontSize: 13, color: fg2, minHeight: 28, letterSpacing: "-0.16px" }}
               >
                 <input
                   type="checkbox"
@@ -1600,7 +1608,7 @@ export default function Home() {
                     if (e.target.checked) setFilterVendors((prev) => [...prev, v]);
                     else setFilterVendors((prev) => prev.filter((x) => x !== v));
                   }}
-                  style={{ accentColor: fg, width: "14px", height: "14px", cursor: "pointer" }}
+                  style={{ accentColor: fg, width: 14, height: 14, cursor: "pointer" }}
                 />
                 {v}
               </label>
@@ -1608,75 +1616,80 @@ export default function Home() {
           </div>
         </div>
 
-        <div>
-          <FieldLabel color={fg3}>{tx("home.accessType")}</FieldLabel>
-          <select
-            value={filterAccessType}
-            onChange={(e) => setFilterAccessType(e.target.value)}
-            className={inputClassName}
-            style={{ ...inputBaseStyle(fg, inputBg, inputBorder), appearance: "none" }}
-          >
-            <option value="">{tx("home.all")}</option>
-            {ACCESS_TYPES.map((a) => (
-              <option key={a} value={a}>
-                {a}
-              </option>
-            ))}
-          </select>
-        </div>
+        <div
+          className="workspace-nested-tile"
+          style={{ background: nestBg, padding: 14, display: "flex", flexDirection: "column", gap: 14 }}
+        >
+          <div>
+            <FieldLabel color={fg3}>{tx("home.accessType")}</FieldLabel>
+            <select
+              value={filterAccessType}
+              onChange={(e) => setFilterAccessType(e.target.value)}
+              className={inputClassName}
+              style={{ ...inputBaseStyle(fg, inputBg, inputBorder), appearance: "none" }}
+            >
+              <option value="">{tx("home.all")}</option>
+              {ACCESS_TYPES.map((a) => (
+                <option key={a} value={a}>
+                  {a}
+                </option>
+              ))}
+            </select>
+          </div>
 
-        <div>
-          <FieldLabel color={fg3}>{tx("home.inferenceBackend")}</FieldLabel>
-          <select
-            value={filterBackend}
-            onChange={(e) => setFilterBackend(e.target.value)}
-            className={inputClassName}
-            style={{ ...inputBaseStyle(fg, inputBg, inputBorder), appearance: "none" }}
-          >
-            <option value="">{tx("home.all")}</option>
-            {BACKENDS.map((b) => (
-              <option key={b} value={b}>
-                {b}
-              </option>
-            ))}
-          </select>
-        </div>
+          <div>
+            <FieldLabel color={fg3}>{tx("home.inferenceBackend")}</FieldLabel>
+            <select
+              value={filterBackend}
+              onChange={(e) => setFilterBackend(e.target.value)}
+              className={inputClassName}
+              style={{ ...inputBaseStyle(fg, inputBg, inputBorder), appearance: "none" }}
+            >
+              <option value="">{tx("home.all")}</option>
+              {BACKENDS.map((b) => (
+                <option key={b} value={b}>
+                  {b}
+                </option>
+              ))}
+            </select>
+          </div>
 
-        <div>
-          <FieldLabel color={fg3}>{tx("home.minScore")}</FieldLabel>
-          <input
-            type="number"
-            value={filterMinScore}
-            onChange={(e) => setFilterMinScore(e.target.value)}
-            placeholder="如 60"
-            min={0}
-            max={100}
-            className={inputClassName}
-            style={inputBaseStyle(fg, inputBg, inputBorder)}
-          />
-        </div>
+          <div>
+            <FieldLabel color={fg3}>{tx("home.minScore")}</FieldLabel>
+            <input
+              type="number"
+              value={filterMinScore}
+              onChange={(e) => setFilterMinScore(e.target.value)}
+              placeholder="如 60"
+              min={0}
+              max={100}
+              className={inputClassName}
+              style={inputBaseStyle(fg, inputBg, inputBorder)}
+            />
+          </div>
 
-        <div>
-          <FieldLabel color={fg3}>{tx("home.maxCostUsd")}</FieldLabel>
-          <input
-            type="number"
-            value={filterMaxCost}
-            onChange={(e) => setFilterMaxCost(e.target.value)}
-            placeholder="如 10"
-            min={0}
-            step="any"
-            className={inputClassName}
-            style={inputBaseStyle(fg, inputBg, inputBorder)}
-          />
+          <div>
+            <FieldLabel color={fg3}>{tx("home.maxCostUsd")}</FieldLabel>
+            <input
+              type="number"
+              value={filterMaxCost}
+              onChange={(e) => setFilterMaxCost(e.target.value)}
+              placeholder="如 10"
+              min={0}
+              step="any"
+              className={inputClassName}
+              style={inputBaseStyle(fg, inputBg, inputBorder)}
+            />
+          </div>
         </div>
       </div>
 
       <div
         style={{
           display: "flex",
-          gap: "10px",
-          paddingTop: "16px",
-          marginTop: "16px",
+          gap: 10,
+          paddingTop: 16,
+          marginTop: 16,
           borderTop: `1px solid ${divider}`,
           flexShrink: 0,
         }}
@@ -1685,17 +1698,17 @@ export default function Home() {
           type="button"
           onClick={applyFilter}
           disabled={graphLoading}
-          className="workspace-focusable transition-opacity duration-200 hover:opacity-80 disabled:opacity-40 disabled:cursor-not-allowed"
+          className="workspace-pill workspace-focusable transition-opacity duration-200 hover:opacity-80 disabled:opacity-40 disabled:cursor-not-allowed"
           style={{
             flex: 1,
             fontFamily: SF_TEXT,
             fontSize: TYPE.body.fontSize,
-            fontWeight: 500,
+            fontWeight: 600,
             letterSpacing: TYPE.body.letterSpacing,
             color: accentFg,
             background: accent,
             border: "none",
-            borderRadius: "11px",
+            borderRadius: 980,
             padding: "8px 12px",
             minHeight: 36,
             cursor: graphLoading ? "not-allowed" : "pointer",
@@ -1707,17 +1720,17 @@ export default function Home() {
           type="button"
           onClick={resetFilter}
           disabled={graphLoading}
-          className="workspace-focusable transition-opacity duration-200 hover:opacity-80 disabled:opacity-40 disabled:cursor-not-allowed"
+          className="workspace-pill workspace-focusable transition-opacity duration-200 hover:opacity-80 disabled:opacity-40 disabled:cursor-not-allowed"
           style={{
             flex: 1,
             fontFamily: SF_TEXT,
             fontSize: TYPE.body.fontSize,
             fontWeight: 500,
             letterSpacing: TYPE.body.letterSpacing,
-            color: fg2,
-            background: inputBg,
-            border: `3px solid ${isDark ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.04)"}`,
-            borderRadius: "11px",
+            color: fg,
+            background: "transparent",
+            border: `1px solid ${accent}`,
+            borderRadius: 980,
             padding: "8px 12px",
             minHeight: 36,
             cursor: graphLoading ? "not-allowed" : "pointer",
@@ -1789,7 +1802,7 @@ export default function Home() {
             <div style={{ fontFamily: SF_TEXT, fontSize: TYPE.label.fontSize, color: fg3, marginTop: "4px", letterSpacing: TYPE.label.letterSpacing }}>{tx("home.compositeScore")}</div>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "8px" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 8 }}>
             {[
               { label: tx("home.costPerTask"), value: formatCost(selectedPoint.costPerTask) },
               { label: tx("home.colInputPrice"), value: formatPrice(selectedPoint.inputPricePer1m, tx("home.pendingPrice")) },
@@ -1802,13 +1815,39 @@ export default function Home() {
                 className="workspace-nested-tile"
                 style={{
                   background: nestBg,
-                  padding: "8px 10px",
+                  padding: "10px 10px",
+                  minWidth: 0,
                 }}
               >
-                <div style={{ fontFamily: SF_MONO, fontSize: "13px", fontWeight: 600, color: fg, letterSpacing: "-0.2px" }}>
+                <div
+                  style={{
+                    fontFamily: SF_MONO,
+                    fontSize: 12,
+                    fontWeight: 600,
+                    color: fg,
+                    letterSpacing: "-0.12px",
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                  }}
+                  title={s.value}
+                >
                   {s.value}
                 </div>
-                <div style={{ fontFamily: SF_TEXT, fontSize: "10px", color: fg3, marginTop: "2px", letterSpacing: "-0.08px" }}>
+                <div
+                  style={{
+                    fontFamily: SF_TEXT,
+                    fontSize: TYPE.micro.fontSize,
+                    color: fg3,
+                    marginTop: 4,
+                    letterSpacing: TYPE.micro.letterSpacing,
+                    lineHeight: TYPE.micro.lineHeight,
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                  }}
+                  title={s.label}
+                >
                   {s.label}
                 </div>
               </div>
@@ -1924,18 +1963,31 @@ export default function Home() {
 
 
   const canvasPanel = (
-    <div style={{ display: "flex", flexDirection: "column", width: "100%", height: "100%", minHeight: "420px" }}>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        width: "100%",
+        height: "100%",
+        minHeight: 0,
+        gap: 16,
+      }}
+    >
+      <div className="workspace-panel-header" style={{ marginBottom: 0, flexShrink: 0 }}>
+        <div className="workspace-panel-title">{tx("home.tabGraph")}</div>
+        <div className="workspace-panel-caption">{tx("home.graphCaption")}</div>
+      </div>
+
+      <div
+        className="score-graph-stage workspace-nested-tile"
+        style={{
+          background: nestBg,
+          flex: 1,
+          minHeight: isNarrow ? "min(400px, 58dvh)" : 360,
+        }}
+      >
       {graphData.vendors.length > 0 && (
-        <div
-          className="flex flex-wrap items-center"
-          style={{
-            gap: "8px",
-            padding: "2px 2px 12px",
-            borderBottom: `1px solid ${divider}`,
-            marginBottom: "10px",
-            flexShrink: 0,
-          }}
-        >
+        <div className="score-graph-stage__legend">
           {[...graphData.vendors].sort().map((v) => (
             <span key={v} className="workspace-legend-chip">
               <VendorLegendDot vendor={v} size={16} />
@@ -1952,7 +2004,7 @@ export default function Home() {
           )}
         </div>
       )}
-      <div ref={observeCanvas} style={{ position: "relative", width: "100%", flex: 1, minHeight: 0 }}>
+      <div ref={observeCanvas} className="score-graph-stage__canvas">
       {graphData.points.length === 0 && !graphLoading ? (
         <EmptyState
           style={{ position: "absolute", inset: 0 }}
@@ -2237,6 +2289,7 @@ export default function Home() {
       )}
 
       </div>
+      </div>
     </div>
   );
 
@@ -2288,12 +2341,13 @@ export default function Home() {
   };
 
   const tasksPanel = (
-    <div>
-      <div className="workspace-panel-header">
+    <div className="workspace-panel-stack">
+      <div className="workspace-panel-header" style={{ marginBottom: 0 }}>
         <div className="workspace-panel-title">{tx("home.tabTasks")}</div>
         <div className="workspace-panel-caption">{tx("home.tasksCaption")}</div>
       </div>
-      <div className="flex items-center justify-between flex-wrap gap-3" style={{ marginBottom: SECTION_GAP }}>
+
+      <div className="flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-3 flex-wrap">
           <select
             value={taskStatusFilter}
@@ -2302,7 +2356,14 @@ export default function Home() {
               setTasksPage(1);
             }}
             className={inputClassName}
-            style={{ ...inputBaseStyle(fg, inputBg, inputBorder), width: "auto", minWidth: "130px", appearance: "none" }}
+            style={{
+              ...inputBaseStyle(fg, inputBg, inputBorder),
+              width: "auto",
+              minWidth: 130,
+              appearance: "none",
+              borderRadius: 11,
+              minHeight: 36,
+            }}
             aria-label={tx("a11y.statusFilter")}
           >
             <option value="">{tx("home.allStatuses")}</option>
@@ -2313,13 +2374,15 @@ export default function Home() {
             ))}
           </select>
           {actionMessage && (
-            <span style={{ fontFamily: SF_TEXT, fontSize: "14px", color: fg2, letterSpacing: "-0.22px" }}>{actionMessage}</span>
+            <span style={{ fontFamily: SF_TEXT, fontSize: 14, color: fg2, letterSpacing: "-0.22px" }}>{actionMessage}</span>
           )}
         </div>
-        <PillButton primary fg={fg} fg3={fg3} accent={accent} accentFg={accentFg} divider={divider} onClick={() => void openCreateTask()}>{tx("home.newEvalTask")}</PillButton>
+        <PillButton primary fg={fg} fg3={fg3} accent={accent} accentFg={accentFg} divider={divider} onClick={() => void openCreateTask()}>
+          {tx("home.newEvalTask")}
+        </PillButton>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2" style={{ marginBottom: SECTION_GAP }}>
+      <div className="flex flex-wrap items-center gap-2">
         {(
           [
             ["taskUid", tx("home.tasksSortById")],
@@ -2341,12 +2404,13 @@ export default function Home() {
                 fontFamily: SF_TEXT,
                 fontSize: 12,
                 fontWeight: active ? 600 : 400,
+                letterSpacing: "-0.12px",
                 color: active ? accentFg : fg2,
                 background: active ? accent : badgeBg,
                 border: "none",
                 borderRadius: 980,
                 padding: "5px 12px",
-                minHeight: 30,
+                minHeight: 28,
                 cursor: "pointer",
               }}
             >
@@ -2358,8 +2422,9 @@ export default function Home() {
       </div>
 
       {tasksError && (
-        <div style={{ fontFamily: SF_TEXT, fontSize: "14px", color: error, marginBottom: "12px" }}>{tasksError}</div>
+        <div style={{ fontFamily: SF_TEXT, fontSize: 14, color: error }}>{tasksError}</div>
       )}
+
       {tasks.length === 0 && !tasksLoading ? (
         <EmptyState
           icon={
@@ -2372,8 +2437,17 @@ export default function Home() {
           {tx("home.noTasks")}
         </EmptyState>
       ) : (
-        <div style={{ overflowX: "auto" }}>
-          <table className="workspace-table">
+        <div
+          className="tasks-list-frame workspace-nested-tile"
+          style={
+            {
+              background: nestBg,
+              padding: "0 14px",
+              ["--tasks-list-bg" as string]: nestBg,
+            } as React.CSSProperties
+          }
+        >
+          <table className="workspace-table" style={{ minWidth: 720 }}>
             <thead>
               <tr>
                 {(
@@ -2422,60 +2496,89 @@ export default function Home() {
             <tbody>
               {tasks.map((tk) => (
                 <tr key={tk.taskUid} data-row>
-                  <td style={{ padding: "11px 14px 11px 0", borderBottom: `1px solid ${divider}`, fontFamily: SF_MONO, fontSize: "11px", color: fg3, whiteSpace: "nowrap" }}>
+                  <td style={{ fontFamily: SF_MONO, fontSize: 11, color: fg3, whiteSpace: "nowrap" }}>
                     {tk.taskUid}
                   </td>
-                  <td style={{ padding: "11px 14px 11px 0", borderBottom: `1px solid ${divider}`, color: fg, fontWeight: 500, letterSpacing: "-0.1px", maxWidth: "160px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                  <td
+                    style={{
+                      color: fg,
+                      fontWeight: 500,
+                      letterSpacing: "-0.1px",
+                      maxWidth: 180,
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      whiteSpace: "nowrap",
+                    }}
+                    title={tk.name}
+                  >
                     {tk.name}
                   </td>
-                  <td style={{ padding: "11px 14px 11px 0", borderBottom: `1px solid ${divider}`, color: fg2, letterSpacing: "-0.1px", whiteSpace: "nowrap" }}>
+                  <td style={{ color: fg2, letterSpacing: "-0.1px", whiteSpace: "nowrap" }}>
                     {tk.modelName}
-                    <span style={{ color: fg4, marginLeft: "6px", fontSize: "11px" }}>{tk.modelVendor}</span>
+                    <span style={{ color: fg4, marginLeft: 6, fontSize: 11 }}>{tk.modelVendor}</span>
                   </td>
-                  <td style={{ padding: "11px 14px 11px 0", borderBottom: `1px solid ${divider}`, color: fg2, fontFamily: SF_MONO, fontSize: "12px", whiteSpace: "nowrap" }}>
+                  <td style={{ color: fg2, fontFamily: SF_MONO, fontSize: 12, whiteSpace: "nowrap" }}>
                     {tk.backend}
                   </td>
-                  <td style={{ padding: "11px 14px 11px 0", borderBottom: `1px solid ${divider}`, whiteSpace: "nowrap" }}>
+                  <td style={{ whiteSpace: "nowrap" }}>
                     {statusBadge(tk.status)}
                     {tk.status === "Failed" && (tk.errorType || tk.error) && (
-                      <div title={tk.error || ""} style={{ color: error, fontSize: "10px", marginTop: "4px", maxWidth: "140px", overflow: "hidden", textOverflow: "ellipsis" }}>
+                      <div
+                        title={tk.error || ""}
+                        style={{
+                          color: error,
+                          fontSize: 11,
+                          marginTop: 4,
+                          maxWidth: 140,
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                        }}
+                      >
                         {tk.errorType || "UNKNOWN"}
                       </div>
                     )}
                   </td>
-                  <td style={{ padding: "11px 14px 11px 0", borderBottom: `1px solid ${divider}`, minWidth: "90px" }}>
+                  <td style={{ minWidth: 100 }}>
                     {tk.status === "Running" || tk.status === "Paused" ? (
                       <div className="flex items-center gap-2">
-                        <div style={{ flex: 1, height: "3px", borderRadius: "2px", background: divider, overflow: "hidden" }}>
+                        <div style={{ flex: 1, height: 3, borderRadius: 2, background: divider, overflow: "hidden" }}>
                           <div
                             style={{
                               height: "100%",
                               width: `${Math.max(0, Math.min(100, tk.progress))}%`,
                               background: fg,
-                              borderRadius: "2px",
+                              borderRadius: 2,
                               transition: "width 0.4s cubic-bezier(0.25,0.4,0.25,1)",
                             }}
                           />
                         </div>
-                        <span style={{ fontFamily: SF_MONO, fontSize: "11px", color: fg2 }}>{tk.progress.toFixed(0)}%</span>
+                        <span style={{ fontFamily: SF_MONO, fontSize: 11, color: fg2 }}>{tk.progress.toFixed(0)}%</span>
                       </div>
                     ) : (
-                      <span style={{ color: fg4, fontSize: "12px" }}>—</span>
+                      <span style={{ color: fg4, fontSize: 12 }}>—</span>
                     )}
                   </td>
-                  <td style={{ padding: "10px 0", borderBottom: `1px solid ${divider}`, whiteSpace: "nowrap" }}>
+                  <td style={{ whiteSpace: "nowrap" }}>
                     <div className="flex items-center gap-1.5 flex-wrap">
                       {tk.status === "Running" && (
-                        <PillButton small fg={fg} fg3={fg3} accent={accent} accentFg={accentFg} divider={divider} onClick={() => void taskAction(tk.taskUid, "pause")}>{tx("home.pause")}</PillButton>
+                        <PillButton small fg={fg} fg3={fg3} accent={accent} accentFg={accentFg} divider={divider} onClick={() => void taskAction(tk.taskUid, "pause")}>
+                          {tx("home.pause")}
+                        </PillButton>
                       )}
                       {tk.status === "Paused" && (
-                        <PillButton small fg={fg} fg3={fg3} accent={accent} accentFg={accentFg} divider={divider} onClick={() => void taskAction(tk.taskUid, "resume")}>{tx("home.resume")}</PillButton>
+                        <PillButton small fg={fg} fg3={fg3} accent={accent} accentFg={accentFg} divider={divider} onClick={() => void taskAction(tk.taskUid, "resume")}>
+                          {tx("home.resume")}
+                        </PillButton>
                       )}
                       {tk.status === "Failed" && (
-                        <PillButton small fg={fg} fg3={fg3} accent={accent} accentFg={accentFg} divider={divider} onClick={() => void taskAction(tk.taskUid, "resume")}>{tx("home.rerun")}</PillButton>
+                        <PillButton small fg={fg} fg3={fg3} accent={accent} accentFg={accentFg} divider={divider} onClick={() => void taskAction(tk.taskUid, "resume")}>
+                          {tx("home.rerun")}
+                        </PillButton>
                       )}
                       {tk.status === "Done" && (
-                        <PillButton small fg={fg} fg3={fg3} accent={accent} accentFg={accentFg} divider={divider} onClick={() => void openReport(tk.taskUid)}>{tx("home.report")}</PillButton>
+                        <PillButton small fg={fg} fg3={fg3} accent={accent} accentFg={accentFg} divider={divider} onClick={() => void openReport(tk.taskUid)}>
+                          {tx("home.report")}
+                        </PillButton>
                       )}
                       <PillButton
                         small
@@ -2500,11 +2603,13 @@ export default function Home() {
           </table>
         </div>
       )}
+
       {tasksLoading && tasks.length === 0 && (
-        <div style={{ display: "flex", justifyContent: "center", padding: "24px" }}>
+        <div style={{ display: "flex", justifyContent: "center", padding: 28 }}>
           <LoadingDots color="bg-current" />
         </div>
       )}
+
       <PaginationBar
         page={tasksPage}
         pageSize={PAGE_SIZE}
@@ -2524,20 +2629,22 @@ export default function Home() {
 
 
   const modelsPanel = (
-    <div>
-      <div className="workspace-panel-header">
+    <div className="workspace-panel-stack">
+      <div className="workspace-panel-header" style={{ marginBottom: 0 }}>
         <div className="workspace-panel-title">{tx("home.tabModels")}</div>
         <div className="workspace-panel-caption">{tx("home.modelsCaption")}</div>
       </div>
-      <div className="flex items-center justify-between flex-wrap gap-3" style={{ marginBottom: SECTION_GAP }}>
+      <div className="flex items-center justify-between flex-wrap gap-3">
         {modelsNotice ? (
-          <span style={{ fontFamily: SF_TEXT, fontSize: "14px", color: fg2, letterSpacing: "-0.22px" }}>{modelsNotice}</span>
+          <span style={{ fontFamily: SF_TEXT, fontSize: 14, color: fg2, letterSpacing: "-0.22px" }}>{modelsNotice}</span>
         ) : (
           <span className="workspace-panel-caption" style={{ marginTop: 0 }}>
             {tx("home.modelFilterResult", { n: modelsTotal })}
           </span>
         )}
-        <PillButton primary fg={fg} fg3={fg3} accent={accent} accentFg={accentFg} divider={divider} onClick={openRegisterModel}>{tx("home.registerModel")}</PillButton>
+        <PillButton primary fg={fg} fg3={fg3} accent={accent} accentFg={accentFg} divider={divider} onClick={openRegisterModel}>
+          {tx("home.registerModel")}
+        </PillButton>
       </div>
 
       <form
@@ -2545,12 +2652,14 @@ export default function Home() {
           e.preventDefault();
           applyModelsFilter();
         }}
+        className="workspace-nested-tile"
         style={{
           display: "grid",
           gridTemplateColumns: isNarrow ? "1fr" : "1.2fr 1fr 1fr 1.2fr auto",
           gap: SPACE[3],
           alignItems: "end",
-          marginBottom: SECTION_GAP,
+          background: nestBg,
+          padding: 16,
         }}
       >
         <div>
@@ -2622,7 +2731,7 @@ export default function Home() {
       </form>
 
       {modelsError && (
-        <div style={{ fontFamily: SF_TEXT, fontSize: "14px", color: error, marginBottom: "12px" }}>{modelsError}</div>
+        <div style={{ fontFamily: SF_TEXT, fontSize: 14, color: error }}>{modelsError}</div>
       )}
       {models.length === 0 && !modelsLoading ? (
         <EmptyState
@@ -2636,8 +2745,17 @@ export default function Home() {
           {modelsFilterActive ? tx("home.noModelsMatched") : tx("home.noModels")}
         </EmptyState>
       ) : (
-        <div style={{ overflowX: "auto" }}>
-          <table className="workspace-table">
+        <div
+          className="tasks-list-frame workspace-nested-tile"
+          style={
+            {
+              background: nestBg,
+              padding: "0 14px",
+              ["--tasks-list-bg" as string]: nestBg,
+            } as React.CSSProperties
+          }
+        >
+          <table className="workspace-table" style={{ minWidth: 760 }}>
             <thead>
               <tr>
                 {[tx("home.tableName"), tx("home.tableVendor"), tx("home.tableSeries"), tx("home.colAccess"), tx("home.colModelName"), tx("home.colInputPrice"), tx("home.colOutputPrice"), tx("home.colActions")].map((h) => (
@@ -2648,28 +2766,38 @@ export default function Home() {
             <tbody>
               {models.map((m) => (
                 <tr key={m.id} data-row>
-                  <td style={{ padding: "11px 14px 11px 0", borderBottom: `1px solid ${divider}`, color: fg, fontWeight: 500, letterSpacing: "-0.1px", whiteSpace: "nowrap" }}>
+                  <td style={{ color: fg, fontWeight: 500, letterSpacing: "-0.1px", whiteSpace: "nowrap" }}>
                     {m.name}
                   </td>
-                  <td style={{ padding: "11px 14px 11px 0", borderBottom: `1px solid ${divider}`, color: fg2, whiteSpace: "nowrap" }}>
-                    {m.vendor}
-                  </td>
-                  <td style={{ padding: "11px 14px 11px 0", borderBottom: `1px solid ${divider}`, color: fg2, whiteSpace: "nowrap" }}>
-                    {m.series}
-                  </td>
-                  <td style={{ padding: "11px 14px 11px 0", borderBottom: `1px solid ${divider}`, whiteSpace: "nowrap" }}>
+                  <td style={{ color: fg2, whiteSpace: "nowrap" }}>{m.vendor}</td>
+                  <td style={{ color: fg2, whiteSpace: "nowrap" }}>{m.series}</td>
+                  <td style={{ whiteSpace: "nowrap" }}>
                     <AccessBadge access={m.accessType || "api"} tokens={t} t={tx} />
                   </td>
-                  <td style={{ padding: "11px 14px 11px 0", borderBottom: `1px solid ${divider}`, color: fg2, fontFamily: SF_MONO, fontSize: "12px", whiteSpace: "nowrap" }}>
+                  <td style={{ color: fg2, fontFamily: SF_MONO, fontSize: 12, whiteSpace: "nowrap" }}>
                     {m.modelName || "—"}
                   </td>
-                  <td style={{ padding: "11px 14px 11px 0", borderBottom: `1px solid ${divider}`, color: m.inputPricePer1m == null ? error : fg2, fontFamily: SF_MONO, fontSize: "12px", whiteSpace: "nowrap" }}>
+                  <td
+                    style={{
+                      color: m.inputPricePer1m == null ? error : fg2,
+                      fontFamily: SF_MONO,
+                      fontSize: 12,
+                      whiteSpace: "nowrap",
+                    }}
+                  >
                     {formatPrice(m.inputPricePer1m, tx("home.pendingPrice"))}
                   </td>
-                  <td style={{ padding: "11px 14px 11px 0", borderBottom: `1px solid ${divider}`, color: m.outputPricePer1m == null ? error : fg2, fontFamily: SF_MONO, fontSize: "12px", whiteSpace: "nowrap" }}>
+                  <td
+                    style={{
+                      color: m.outputPricePer1m == null ? error : fg2,
+                      fontFamily: SF_MONO,
+                      fontSize: 12,
+                      whiteSpace: "nowrap",
+                    }}
+                  >
                     {formatPrice(m.outputPricePer1m, tx("home.pendingPrice"))}
                   </td>
-                  <td style={{ padding: "10px 0", borderBottom: `1px solid ${divider}`, whiteSpace: "nowrap" }}>
+                  <td style={{ whiteSpace: "nowrap" }}>
                     <div className="flex items-center gap-1.5 flex-wrap">
                       <PillButton
                         small
@@ -2712,7 +2840,7 @@ export default function Home() {
         </div>
       )}
       {modelsLoading && models.length === 0 && (
-        <div style={{ display: "flex", justifyContent: "center", padding: "24px" }}>
+        <div style={{ display: "flex", justifyContent: "center", padding: 28 }}>
           <LoadingDots color="bg-current" />
         </div>
       )}
@@ -3072,7 +3200,7 @@ export default function Home() {
                       position: "relative",
                       fontFamily: SF_TEXT,
                       fontSize: TYPE.body.fontSize,
-                      fontWeight: 700,
+                      fontWeight: active ? 600 : 400,
                       letterSpacing: TYPE.body.letterSpacing,
                       color: active ? fg : fg2,
                       background: "transparent",
@@ -3433,23 +3561,41 @@ export default function Home() {
                       >
                         <div
                           style={{
-                            padding: "12px",
+                            padding: PANEL_PAD,
                             height: isNarrow ? undefined : "100%",
                             boxSizing: "border-box",
                             minHeight: isNarrow ? "min(440px, 70dvh)" : 0,
                             minWidth: 0,
                             position: "relative",
+                            display: "flex",
+                            flexDirection: "column",
                           }}
                         >
                           {graphLoading && graphData.points.length === 0 ? (
-                            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%", minHeight: "min(400px, 60dvh)" }}>
+                            <div style={{ display: "flex", alignItems: "center", justifyContent: "center", flex: 1, minHeight: "min(400px, 60dvh)" }}>
                               <LoadingDots color="bg-current" />
                             </div>
                           ) : (
                             canvasPanel
                           )}
                           {graphError && (
-                            <div style={{ position: "absolute", top: "10px", left: "10px", fontFamily: SF_TEXT, fontSize: "12px", color: error }}>{graphError}</div>
+                            <div
+                              style={{
+                                position: "absolute",
+                                top: 16,
+                                right: 16,
+                                fontFamily: SF_TEXT,
+                                fontSize: 12,
+                                color: error,
+                                background: isDark ? "rgba(28,28,30,0.92)" : "rgba(255,255,255,0.92)",
+                                borderRadius: 8,
+                                padding: "6px 10px",
+                                boxShadow: shadow,
+                                zIndex: 5,
+                              }}
+                            >
+                              {graphError}
+                            </div>
                           )}
                         </div>
                       </Card>
