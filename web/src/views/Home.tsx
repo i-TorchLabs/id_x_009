@@ -122,99 +122,85 @@ function SampleResultsScrollTable({
   fg3: string;
   error: string;
 }) {
-  const scrollRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-    const onWheel = (event: WheelEvent) => {
-      const canScrollX = el.scrollWidth > el.clientWidth + 1;
-      if (!canScrollX) return;
-      const delta =
-        Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
-      if (delta === 0) return;
-      const next = el.scrollLeft + delta;
-      const max = el.scrollWidth - el.clientWidth;
-      if (next <= 0 && el.scrollLeft <= 0) return;
-      if (next >= max && el.scrollLeft >= max - 1) return;
-      event.preventDefault();
-      el.scrollLeft = Math.max(0, Math.min(max, next));
-    };
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
-  }, [samples.length]);
+  const thStyle: React.CSSProperties = {
+    padding: "10px 8px",
+    fontWeight: 600,
+    verticalAlign: "bottom",
+    wordBreak: "break-word",
+  };
+  const tdStyle: React.CSSProperties = {
+    padding: "10px 8px",
+    verticalAlign: "top",
+    wordBreak: "break-word",
+    overflowWrap: "anywhere",
+  };
 
   return (
     <div
-      ref={scrollRef}
       className="workspace-nested-tile"
       style={{
-        overflowX: "auto",
-        overflowY: "hidden",
+        overflowX: "hidden",
+        overflowY: "auto",
         maxWidth: "100%",
+        width: "100%",
+        maxHeight: "min(360px, 42vh)",
         borderRadius: 12,
         background: inputBg,
-        WebkitOverflowScrolling: "touch",
-        overscrollBehaviorX: "contain",
       }}
     >
       <table
         style={{
-          width: "max-content",
-          minWidth: "100%",
+          width: "100%",
+          tableLayout: "fixed",
           borderCollapse: "collapse",
           fontFamily: SF_TEXT,
           fontSize: "12px",
           letterSpacing: "-0.12px",
         }}
       >
+        <colgroup>
+          <col style={{ width: "11%" }} />
+          <col style={{ width: "14%" }} />
+          <col style={{ width: "8%" }} />
+          <col style={{ width: "9%" }} />
+          <col style={{ width: "36%" }} />
+          <col style={{ width: "11%" }} />
+          <col style={{ width: "11%" }} />
+        </colgroup>
         <thead>
           <tr style={{ color: fg3, textAlign: "left", background: inputBg }}>
-            <th style={{ padding: "10px 12px", whiteSpace: "nowrap", fontWeight: 600 }}>样本</th>
-            <th style={{ padding: "10px 12px", whiteSpace: "nowrap", fontWeight: 600 }}>业务模块</th>
-            <th style={{ padding: "10px 12px", whiteSpace: "nowrap", fontWeight: 600 }}>得分</th>
-            <th style={{ padding: "10px 12px", whiteSpace: "nowrap", fontWeight: 600 }}>状态</th>
-            <th style={{ padding: "10px 12px", whiteSpace: "nowrap", fontWeight: 600, minWidth: "280px" }}>回答</th>
-            <th style={{ padding: "10px 12px", whiteSpace: "nowrap", fontWeight: 600 }}>延迟</th>
-            <th style={{ padding: "10px 12px", whiteSpace: "nowrap", fontWeight: 600 }}>Tokens</th>
+            <th style={thStyle}>样本</th>
+            <th style={thStyle}>业务模块</th>
+            <th style={thStyle}>得分</th>
+            <th style={thStyle}>状态</th>
+            <th style={thStyle}>回答</th>
+            <th style={thStyle}>延迟</th>
+            <th style={thStyle}>Tokens</th>
           </tr>
         </thead>
         <tbody>
           {samples.map((sample) => (
             <tr key={sample.sampleId} style={{ borderTop: `1px solid ${divider}`, color: fg2 }}>
-              <td style={{ padding: "10px 12px", whiteSpace: "nowrap", fontFamily: SF_MONO }}>
-                {sample.sampleId}
-              </td>
-              <td style={{ padding: "10px 12px", whiteSpace: "nowrap" }}>
-                {sample.businessModule || "—"}
-              </td>
+              <td style={{ ...tdStyle, fontFamily: SF_MONO }}>{sample.sampleId}</td>
+              <td style={tdStyle}>{sample.businessModule || "—"}</td>
               <td
                 style={{
-                  padding: "10px 12px",
-                  whiteSpace: "nowrap",
+                  ...tdStyle,
                   color: sample.scoreStatus === "pass" ? fg : error,
                   fontWeight: 600,
+                  fontFamily: SF_MONO,
                 }}
               >
                 {sample.score.toFixed(1)}
               </td>
-              <td style={{ padding: "10px 12px", whiteSpace: "nowrap" }}>{sample.scoreStatus}</td>
-              <td
-                style={{
-                  padding: "10px 12px",
-                  whiteSpace: "nowrap",
-                  maxWidth: "480px",
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                }}
-                title={sample.answer}
-              >
+              <td style={tdStyle}>{sample.scoreStatus}</td>
+              <td style={tdStyle} title={sample.answer}>
                 {sample.answer}
               </td>
-              <td style={{ padding: "10px 12px", whiteSpace: "nowrap", fontFamily: SF_MONO }}>
+              <td style={{ ...tdStyle, fontFamily: SF_MONO }}>
                 {sample.latencyMs == null ? "—" : `${sample.latencyMs.toFixed(0)}ms`}
               </td>
-              <td style={{ padding: "10px 12px", whiteSpace: "nowrap", fontFamily: SF_MONO }}>
+              <td style={{ ...tdStyle, fontFamily: SF_MONO }}>
                 {sample.totalTokens == null ? "—" : sample.totalTokens}
               </td>
             </tr>
@@ -4157,6 +4143,8 @@ export default function Home() {
                 padding: "16px 20px 18px",
                 width: "min(960px, 94vw)",
                 maxWidth: "min(960px, 94vw)",
+                overflowX: "hidden",
+                boxSizing: "border-box",
               }}
             >
               <Modal.Header style={{ marginBottom: "16px" }}>
@@ -4171,7 +4159,7 @@ export default function Home() {
                   }}
                 >{tx("home.evalReport")}</Modal.Heading>
               </Modal.Header>
-              <Modal.Body style={{ padding: 0 }}>
+              <Modal.Body style={{ padding: 0, overflowX: "hidden", minWidth: 0, maxWidth: "100%" }}>
                 {reportLoading ? (
                   <div style={{ display: "flex", justifyContent: "center", padding: "32px" }}>
                     <LoadingDots color="bg-current" />
@@ -4179,7 +4167,7 @@ export default function Home() {
                 ) : reportError ? (
                   <div style={{ fontFamily: SF_TEXT, fontSize: "13px", color: error }}>{reportError}</div>
                 ) : report ? (
-                  <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+                  <div style={{ display: "flex", flexDirection: "column", gap: "16px", minWidth: 0, maxWidth: "100%", overflowX: "hidden" }}>
                     <div>
                       <div style={{ fontFamily: SF_TEXT, fontSize: "13px", color: fg3, letterSpacing: "-0.1px", marginBottom: "4px" }}>
                         {report.taskName} · {report.modelName}
@@ -4275,10 +4263,12 @@ export default function Home() {
                             border: `1px solid ${divider}`,
                             borderRadius: "10px",
                             padding: "12px",
-                            overflowX: "auto",
+                            overflowX: "hidden",
                             margin: 0,
                             whiteSpace: "pre-wrap",
-                            wordBreak: "break-all",
+                            wordBreak: "break-word",
+                            overflowWrap: "anywhere",
+                            maxWidth: "100%",
                           }}
                         >
                           {(() => {
