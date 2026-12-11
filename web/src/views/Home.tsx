@@ -123,16 +123,18 @@ function SampleResultsScrollTable({
   error: string;
 }) {
   const thStyle: React.CSSProperties = {
-    padding: "10px 8px",
+    padding: "12px 12px",
     fontWeight: 600,
     verticalAlign: "bottom",
     wordBreak: "break-word",
+    lineHeight: 1.35,
   };
   const tdStyle: React.CSSProperties = {
-    padding: "10px 8px",
+    padding: "12px 12px",
     verticalAlign: "top",
     wordBreak: "break-word",
     overflowWrap: "anywhere",
+    lineHeight: 1.5,
   };
 
   return (
@@ -143,7 +145,7 @@ function SampleResultsScrollTable({
         overflowY: "auto",
         maxWidth: "100%",
         width: "100%",
-        maxHeight: "min(360px, 42vh)",
+        maxHeight: "min(420px, 46vh)",
         borderRadius: 12,
         background: inputBg,
       }}
@@ -154,18 +156,18 @@ function SampleResultsScrollTable({
           tableLayout: "fixed",
           borderCollapse: "collapse",
           fontFamily: SF_TEXT,
-          fontSize: "12px",
-          letterSpacing: "-0.12px",
+          fontSize: "13px",
+          letterSpacing: "-0.1px",
         }}
       >
         <colgroup>
-          <col style={{ width: "11%" }} />
-          <col style={{ width: "14%" }} />
+          <col style={{ width: "10%" }} />
+          <col style={{ width: "13%" }} />
+          <col style={{ width: "7%" }} />
           <col style={{ width: "8%" }} />
-          <col style={{ width: "9%" }} />
-          <col style={{ width: "36%" }} />
-          <col style={{ width: "11%" }} />
-          <col style={{ width: "11%" }} />
+          <col style={{ width: "42%" }} />
+          <col style={{ width: "10%" }} />
+          <col style={{ width: "10%" }} />
         </colgroup>
         <thead>
           <tr style={{ color: fg3, textAlign: "left", background: inputBg }}>
@@ -4135,59 +4137,59 @@ export default function Home() {
         <Modal.Backdrop variant="blur">
           <Modal.Container placement="center" size="lg" scroll="inside" className="flex items-center justify-center">
             <Modal.Dialog
-              className="!max-w-[min(960px,94vw)] w-[min(960px,94vw)]"
+              className="!max-w-[min(1280px,96vw)] w-[min(1280px,96vw)]"
               style={{
                 background: card,
-                borderRadius: "12px",
+                borderRadius: "14px",
                 boxShadow: shadow,
-                padding: "16px 20px 18px",
-                width: "min(960px, 94vw)",
-                maxWidth: "min(960px, 94vw)",
+                padding: "22px 28px 20px",
+                width: "min(1280px, 96vw)",
+                maxWidth: "min(1280px, 96vw)",
                 overflowX: "hidden",
                 boxSizing: "border-box",
               }}
             >
-              <Modal.Header style={{ marginBottom: "16px" }}>
+              <Modal.Header style={{ marginBottom: "18px" }}>
                 <Modal.Heading
                   style={{
                     fontFamily: SF_DISPLAY,
-                    fontSize: "21px",
+                    fontSize: "24px",
                     fontWeight: 600,
                     color: fg,
-                    letterSpacing: "0.23px",
-                    lineHeight: 1.19,
+                    letterSpacing: "-0.3px",
+                    lineHeight: 1.2,
                   }}
                 >{tx("home.evalReport")}</Modal.Heading>
               </Modal.Header>
               <Modal.Body style={{ padding: 0, overflowX: "hidden", minWidth: 0, maxWidth: "100%" }}>
                 {reportLoading ? (
-                  <div style={{ display: "flex", justifyContent: "center", padding: "32px" }}>
+                  <div style={{ display: "flex", justifyContent: "center", padding: "40px" }}>
                     <LoadingDots color="bg-current" />
                   </div>
                 ) : reportError ? (
                   <div style={{ fontFamily: SF_TEXT, fontSize: "13px", color: error }}>{reportError}</div>
                 ) : report ? (
-                  <div style={{ display: "flex", flexDirection: "column", gap: "16px", minWidth: 0, maxWidth: "100%", overflowX: "hidden" }}>
+                  <div style={{ display: "flex", flexDirection: "column", gap: "20px", minWidth: 0, maxWidth: "100%", overflowX: "hidden" }}>
                     <div>
-                      <div style={{ fontFamily: SF_TEXT, fontSize: "13px", color: fg3, letterSpacing: "-0.1px", marginBottom: "4px" }}>
+                      <div style={{ fontFamily: SF_TEXT, fontSize: "14px", color: fg3, letterSpacing: "-0.1px", marginBottom: "6px" }}>
                         {report.taskName} · {report.modelName}
                       </div>
                       <div
                         style={{
                           fontFamily: SF_DISPLAY,
-                          fontSize: "40px",
+                          fontSize: "44px",
                           fontWeight: 600,
                           color: fg,
-                          letterSpacing: "-1px",
+                          letterSpacing: "-1.2px",
                           lineHeight: 1,
                         }}
                       >
                         {report.compositeScore.toFixed(1)}
                       </div>
-                      <div style={{ fontFamily: SF_TEXT, fontSize: "12px", color: fg3, marginTop: "4px" }}>{tx("home.compositeScore")}</div>
+                      <div style={{ fontFamily: SF_TEXT, fontSize: "13px", color: fg3, marginTop: "6px" }}>{tx("home.compositeScore")}</div>
                     </div>
 
-                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "8px" }}>
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "12px" }}>
                       {[
                         { label: tx("home.costPerTask"), value: formatCost(report.costPerTask) },
                         { label: tx("home.latencyP50"), value: report.latencyP50 == null ? "—" : `${report.latencyP50.toFixed(0)}ms` },
@@ -4198,19 +4200,28 @@ export default function Home() {
                           className="workspace-nested-tile"
                           style={{
                             background: nestBg,
-                            padding: "8px 10px",
+                            padding: "14px 16px",
                           }}
                         >
-                          <div style={{ fontFamily: SF_MONO, fontSize: "13px", fontWeight: 600, color: fg, letterSpacing: "-0.2px" }}>
+                          <div style={{ fontFamily: SF_MONO, fontSize: "16px", fontWeight: 600, color: fg, letterSpacing: "-0.2px" }}>
                             {s.value}
                           </div>
-                          <div style={{ fontFamily: SF_TEXT, fontSize: "10px", color: fg3, marginTop: "2px" }}>{s.label}</div>
+                          <div style={{ fontFamily: SF_TEXT, fontSize: "12px", color: fg3, marginTop: "4px" }}>{s.label}</div>
                         </div>
                       ))}
                     </div>
 
-                    <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                      <div>
+                    <div
+                      style={{
+                        display: "grid",
+                        gridTemplateColumns: isNarrow
+                          ? "1fr"
+                          : "minmax(240px, 320px) minmax(0, 1fr)",
+                        gap: isNarrow ? "18px" : "28px",
+                        alignItems: "start",
+                      }}
+                    >
+                      <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                         <FieldLabel color={fg3}>{tx("home.capabilityRadar")}</FieldLabel>
                         <CapabilityRadar
                           domainScores={report.domainScores}
@@ -4218,26 +4229,27 @@ export default function Home() {
                           fg3={fg3}
                           accent={accent}
                           t={tx}
-                          size={200}
+                          size={240}
                         />
                       </div>
-
-                      <FieldLabel color={fg3}>{tx("home.domainScores")}</FieldLabel>
-                      {report.domainScores.map((ds) => (
-                        <DomainScoreBar
-                          key={ds.domain}
-                          ds={ds}
-                          fg={fg}
-                          fg2={fg2}
-                          fg3={fg3}
-                          divider={divider}
-                          label={tx(domainI18nKey(ds.domain)) === tx("home.domain.unknown") ? ds.domain : tx(domainI18nKey(ds.domain))}
-                        />
-                      ))}
+                      <div style={{ display: "flex", flexDirection: "column", gap: "12px", minWidth: 0 }}>
+                        <FieldLabel color={fg3}>{tx("home.domainScores")}</FieldLabel>
+                        {report.domainScores.map((ds) => (
+                          <DomainScoreBar
+                            key={ds.domain}
+                            ds={ds}
+                            fg={fg}
+                            fg2={fg2}
+                            fg3={fg3}
+                            divider={divider}
+                            label={tx(domainI18nKey(ds.domain)) === tx("home.domain.unknown") ? ds.domain : tx(domainI18nKey(ds.domain))}
+                          />
+                        ))}
+                      </div>
                     </div>
 
                     {report.sampleResults?.length > 0 && (
-                      <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                      <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                         <FieldLabel color={fg3}>{tx("home.financeSamples")}</FieldLabel>
                         <SampleResultsScrollTable
                           samples={report.sampleResults}
@@ -4257,18 +4269,19 @@ export default function Home() {
                         <pre
                           style={{
                             fontFamily: SF_MONO,
-                            fontSize: "11px",
+                            fontSize: "12px",
                             color: fg2,
                             background: inputBg,
                             border: `1px solid ${divider}`,
                             borderRadius: "10px",
-                            padding: "12px",
+                            padding: "14px 16px",
                             overflowX: "hidden",
                             margin: 0,
                             whiteSpace: "pre-wrap",
                             wordBreak: "break-word",
                             overflowWrap: "anywhere",
                             maxWidth: "100%",
+                            lineHeight: 1.55,
                           }}
                         >
                           {(() => {
@@ -4284,7 +4297,7 @@ export default function Home() {
                   </div>
                 ) : null}
               </Modal.Body>
-              <Modal.Footer style={{ marginTop: "16px", paddingTop: "14px", borderTop: `1px solid ${divider}`, display: "flex", justifyContent: "flex-end" }}>
+              <Modal.Footer style={{ marginTop: "20px", paddingTop: "16px", borderTop: `1px solid ${divider}`, display: "flex", justifyContent: "flex-end" }}>
                 <PillButton fg={fg} fg3={fg3} accent={accent} accentFg={accentFg} divider={divider} onClick={() => setReportTaskUid(null)}>{tx("common.close")}</PillButton>
               </Modal.Footer>
             </Modal.Dialog>
