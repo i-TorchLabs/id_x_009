@@ -78,6 +78,7 @@ const en: MessageTree = {
     statusFilter: "Filter by status",
     openMenu: "Open navigation menu",
     closeMenu: "Close navigation menu",
+    closeDetail: "Close model detail",
   },
   dashboard: {
     subtitle: "Leaderboard & score graph · public display",

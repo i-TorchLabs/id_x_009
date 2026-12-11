@@ -23,7 +23,8 @@ export interface LeaderboardPanelProps {
   tokens: DesignTokens;
   t: (key: string, params?: Record<string, string | number>) => string;
   selectedModelId?: string | number | null;
-  onSelect?: (point: ScorePoint) => void;
+  /** 传入 null 表示取消选中（再次点击同一行也会触发） */
+  onSelect?: (point: ScorePoint | null) => void;
   /** 对比清单中的 modelId */
   compareIds?: Array<string | number>;
   onToggleCompare?: (point: ScorePoint) => void;
@@ -555,7 +556,7 @@ export default function LeaderboardPanel({
                   <tr
                     key={String(p.modelId)}
                     data-row
-                    onClick={() => onSelect?.(p)}
+                    onClick={() => onSelect?.(selected ? null : p)}
                     style={{
                       cursor: onSelect ? "pointer" : "default",
                       background: selected ? inputBg : "transparent",

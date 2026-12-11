@@ -2,11 +2,12 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useTheme } from "@/context/ThemeContext";
 import { useI18n } from "@/context/LocaleContext";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { LocaleToggle } from "@/components/LocaleToggle";
+import { TOGGLE_ICON_BOX, toggleButtonClass } from "@/components/toggleStyles";
 import { LoadingDots } from "@/components/ui/LoadingDots";
 import { evalGraphqlApi, PAGE_SIZE, type DatasetItem, type ScorePoint } from "@/api/graphql";
 import LeaderboardPanel, {
@@ -122,6 +123,17 @@ export default function Dashboard() {
     cy: number;
   } | null>(null);
   const [selectedPoint, setSelectedPoint] = useState<ScorePoint | null>(null);
+  useEffect(() => {
+    if (!selectedPoint) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      const target = e.target as HTMLElement | null;
+      if (target?.closest?.("input, textarea, select, [contenteditable='true']")) return;
+      setSelectedPoint(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selectedPoint]);
   const [canvasSize, setCanvasSize] = useState({ w: 960, h: 640 });
   const [updatedAt, setUpdatedAt] = useState<Date | null>(null);
   const canvasResizeRef = useRef<ResizeObserver | null>(null);
@@ -603,6 +615,7 @@ export default function Dashboard() {
               gridTemplateColumns: isNarrow ? "1fr" : undefined,
               gap: isNarrow ? 16 : 0,
               alignItems: "stretch",
+              position: "relative",
             }}
           >
             {isNarrow && (
@@ -666,58 +679,137 @@ export default function Dashboard() {
                 overflow: "auto",
               }}
             >
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns:
-                    isNarrow || !selectedPoint ? "1fr" : "minmax(0,1fr) 240px",
-                  gap: 20,
-                  alignItems: "start",
-                }}
-              >
-                <LeaderboardPanel
-                  points={graphData.points}
-                  tokens={tokens}
-                  t={tx}
-                  loading={graphLoading}
-                  compact
-                  showInlineFilters={false}
-                  sort={lbSort}
-                  onSortChange={setLbSort}
-                  vendorFilter={lbVendor}
-                  onVendorFilterChange={setLbVendor}
-                  accessFilter={lbAccess}
-                  onAccessFilterChange={setLbAccess}
-                  frontierFilter={lbFrontier}
-                  onFrontierFilterChange={setLbFrontier}
-                  query={lbQuery}
-                  onQueryChange={setLbQuery}
-                  todayBestName={graphData.todayBestName}
-                  selectedModelId={selectedPoint?.modelId}
-                  onSelect={setSelectedPoint}
-                />
-                {selectedPoint && (
-                  <div
+              <LeaderboardPanel
+                points={graphData.points}
+                tokens={tokens}
+                t={tx}
+                loading={graphLoading}
+                compact
+                showInlineFilters={false}
+                sort={lbSort}
+                onSortChange={setLbSort}
+                vendorFilter={lbVendor}
+                onVendorFilterChange={setLbVendor}
+                accessFilter={lbAccess}
+                onAccessFilterChange={setLbAccess}
+                frontierFilter={lbFrontier}
+                onFrontierFilterChange={setLbFrontier}
+                query={lbQuery}
+                onQueryChange={setLbQuery}
+                todayBestName={graphData.todayBestName}
+                selectedModelId={selectedPoint?.modelId}
+                onSelect={setSelectedPoint}
+              />
+              {graphError && (
+                <div style={{ fontFamily: SF_TEXT, fontSize: 13, color: error, marginTop: 12 }}>
+                  {graphError}
+                </div>
+              )}
+            </motion.div>
+
+            <AnimatePresence>
+              {selectedPoint && (
+                <>
+                  <motion.button
+                    type="button"
+                    aria-label={tx("a11y.closeDetail")}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.18 }}
+                    onClick={() => setSelectedPoint(null)}
                     style={{
-                      borderLeft: isNarrow ? "none" : `1px solid ${divider}`,
-                      paddingLeft: isNarrow ? 0 : 16,
+                      position: "absolute",
+                      inset: 0,
+                      border: "none",
+                      padding: 0,
+                      margin: 0,
+                      background: isDark ? "rgba(0,0,0,0.35)" : "rgba(15,15,15,0.18)",
+                      cursor: "pointer",
+                      zIndex: 30,
+                    }}
+                  />
+                  <motion.aside
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={tx("home.panelDetail")}
+                    initial={{ x: "100%" }}
+                    animate={{ x: 0 }}
+                    exit={{ x: "100%" }}
+                    transition={{ duration: 0.28, ease }}
+                    style={{
+                      position: "absolute",
+                      top: 0,
+                      right: 0,
+                      bottom: 0,
+                      width: "min(360px, 92%)",
+                      background: panelBg,
+                      boxShadow: cardShadow,
+                      zIndex: 31,
                       display: "flex",
                       flexDirection: "column",
-                      gap: 12,
+                      gap: 16,
+                      padding: 20,
+                      overflowY: "auto",
+                      borderRadius: "12px 0 0 12px",
                     }}
                   >
                     <div
                       style={{
-                        fontFamily: SF_DISPLAY,
-                        fontSize: 16,
-                        fontWeight: 600,
-                        color: fg,
-                        letterSpacing: "-0.3px",
+                        display: "flex",
+                        alignItems: "flex-start",
+                        justifyContent: "space-between",
+                        gap: 8,
                       }}
                     >
-                      {selectedPoint.name}
+                      <div>
+                        <div className="workspace-panel-title" style={{ marginBottom: 4 }}>
+                          {tx("home.panelDetail")}
+                        </div>
+                        <div
+                          style={{
+                            fontFamily: SF_DISPLAY,
+                            fontSize: 18,
+                            fontWeight: 600,
+                            color: fg,
+                            letterSpacing: "-0.3px",
+                          }}
+                        >
+                          {selectedPoint.name}
+                        </div>
+                        <div style={{ fontFamily: SF_TEXT, fontSize: 12, color: fg3, marginTop: 4 }}>
+                          {selectedPoint.vendor}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        className={`workspace-focusable ${toggleButtonClass(isDark)}`}
+                        style={{
+                          background: "transparent",
+                          border: "none",
+                          cursor: "pointer",
+                          color: fg2,
+                          flexShrink: 0,
+                        }}
+                        aria-label={tx("a11y.closeDetail")}
+                        title={tx("common.close")}
+                        onClick={() => setSelectedPoint(null)}
+                      >
+                        <svg
+                          className={TOGGLE_ICON_BOX}
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          strokeWidth={1.5}
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden
+                        >
+                          <path d="M18 6L6 18M6 6l12 12" />
+                        </svg>
+                      </button>
                     </div>
-                    <div style={{ fontFamily: SF_MONO, fontSize: 28, fontWeight: 600, color: fg }}>
+                    <div style={{ fontFamily: SF_MONO, fontSize: 32, fontWeight: 600, color: fg }}>
                       {selectedPoint.compositeScore.toFixed(1)}
                     </div>
                     <CapabilityRadar
@@ -728,15 +820,10 @@ export default function Dashboard() {
                       t={tx}
                       size={200}
                     />
-                  </div>
-                )}
-              </div>
-              {graphError && (
-                <div style={{ fontFamily: SF_TEXT, fontSize: 13, color: error, marginTop: 12 }}>
-                  {graphError}
-                </div>
+                  </motion.aside>
+                </>
               )}
-            </motion.div>
+            </AnimatePresence>
           </div>
         ) : view === "graph" ? (
         <motion.div
@@ -1046,7 +1133,8 @@ export default function Dashboard() {
                   const cx = geom.toX(p.costPerTask);
                   const cy = geom.toY(p.compositeScore);
                   const isHovered = hoverPoint?.point.modelId === p.modelId;
-                  const r = isHovered ? 20 : 16;
+                  const isSelected = selectedPoint?.modelId === p.modelId;
+                  const r = isHovered ? 20 : isSelected ? 18 : 16;
                   return (
                     <GraphVendorMark
                       key={p.modelId}
@@ -1056,6 +1144,7 @@ export default function Dashboard() {
                       cx={cx}
                       cy={cy}
                       r={r}
+                      selected={isSelected}
                       hovered={isHovered}
                       onFrontier={p.onFrontier}
                       accent={accent}
@@ -1065,6 +1154,7 @@ export default function Dashboard() {
                       ease={ease}
                       onEnter={() => setHoverPoint({ point: p, cx, cy })}
                       onLeave={() => setHoverPoint(null)}
+                      onClick={() => setSelectedPoint(isSelected ? null : p)}
                     />
                   );
                 })}
@@ -1182,6 +1272,124 @@ export default function Dashboard() {
             )}
           </div>
           </div>
+
+          <AnimatePresence>
+            {selectedPoint && view === "graph" && (
+              <>
+                <motion.button
+                  type="button"
+                  aria-label={tx("a11y.closeDetail")}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.18 }}
+                  onClick={() => setSelectedPoint(null)}
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    border: "none",
+                    padding: 0,
+                    margin: 0,
+                    background: isDark ? "rgba(0,0,0,0.35)" : "rgba(15,15,15,0.18)",
+                    cursor: "pointer",
+                    zIndex: 20,
+                  }}
+                />
+                <motion.aside
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label={tx("home.panelDetail")}
+                  initial={{ x: "100%" }}
+                  animate={{ x: 0 }}
+                  exit={{ x: "100%" }}
+                  transition={{ duration: 0.28, ease }}
+                  style={{
+                    position: "absolute",
+                    top: 0,
+                    right: 0,
+                    bottom: 0,
+                    width: "min(360px, 92%)",
+                    background: panelBg,
+                    boxShadow: cardShadow,
+                    zIndex: 21,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 16,
+                    padding: 20,
+                    overflowY: "auto",
+                    borderRadius: "12px 0 0 12px",
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "flex-start",
+                      justifyContent: "space-between",
+                      gap: 8,
+                    }}
+                  >
+                    <div>
+                      <div className="workspace-panel-title" style={{ marginBottom: 4 }}>
+                        {tx("home.panelDetail")}
+                      </div>
+                      <div
+                        style={{
+                          fontFamily: SF_DISPLAY,
+                          fontSize: 18,
+                          fontWeight: 600,
+                          color: fg,
+                          letterSpacing: "-0.3px",
+                        }}
+                      >
+                        {selectedPoint.name}
+                      </div>
+                      <div style={{ fontFamily: SF_TEXT, fontSize: 12, color: fg3, marginTop: 4 }}>
+                        {selectedPoint.vendor}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      className={`workspace-focusable ${toggleButtonClass(isDark)}`}
+                      style={{
+                        background: "transparent",
+                        border: "none",
+                        cursor: "pointer",
+                        color: fg2,
+                        flexShrink: 0,
+                      }}
+                      aria-label={tx("a11y.closeDetail")}
+                      title={tx("common.close")}
+                      onClick={() => setSelectedPoint(null)}
+                    >
+                      <svg
+                        className={TOGGLE_ICON_BOX}
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={1.5}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden
+                      >
+                        <path d="M18 6L6 18M6 6l12 12" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div style={{ fontFamily: SF_MONO, fontSize: 32, fontWeight: 600, color: fg }}>
+                    {selectedPoint.compositeScore.toFixed(1)}
+                  </div>
+                  <CapabilityRadar
+                    domainScores={selectedPoint.domainScores}
+                    fg={fg}
+                    fg3={fg3}
+                    accent={tokens.accent}
+                    t={tx}
+                    size={200}
+                  />
+                </motion.aside>
+              </>
+            )}
+          </AnimatePresence>
         </motion.div>
         ) : (
           <div

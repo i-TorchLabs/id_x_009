@@ -78,6 +78,7 @@ const zh: MessageTree = {
     statusFilter: "状态筛选",
     openMenu: "打开导航菜单",
     closeMenu: "关闭导航菜单",
+    closeDetail: "关闭模型详情",
   },
   dashboard: {
     subtitle: "评测榜单与评分图谱 · 对外展示",

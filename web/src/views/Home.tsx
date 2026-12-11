@@ -907,6 +907,17 @@ export default function Home() {
   const [filterMinScore, setFilterMinScore] = useState("");
   const [filterMaxCost, setFilterMaxCost] = useState("");
   const [selectedPoint, setSelectedPoint] = useState<ScorePoint | null>(null);
+  useEffect(() => {
+    if (!selectedPoint) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      const target = e.target as HTMLElement | null;
+      if (target?.closest?.("input, textarea, select, [contenteditable='true']")) return;
+      setSelectedPoint(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selectedPoint]);
   const [hoverPoint, setHoverPoint] = useState<{ point: ScorePoint; cx: number; cy: number } | null>(null);
   const [compareList, setCompareList] = useState<ScorePoint[]>([]);
   const [compareNotice, setCompareNotice] = useState("");
@@ -1745,8 +1756,31 @@ export default function Home() {
 
   const detailPanel = (
     <div className="workspace-panel-stack">
-      <div className="workspace-panel-header" style={{ marginBottom: 0 }}>
+      <div
+        className="workspace-panel-header"
+        style={{
+          marginBottom: 0,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 8,
+        }}
+      >
         <div className="workspace-panel-title">{tx("home.panelDetail")}</div>
+        {selectedPoint && (
+          <button
+            type="button"
+            className={`workspace-focusable ${toggleButtonClass(isDark)}`}
+            style={{ background: "transparent", border: "none", cursor: "pointer", color: fg2, flexShrink: 0 }}
+            aria-label={tx("a11y.closeDetail")}
+            title={tx("common.close")}
+            onClick={() => setSelectedPoint(null)}
+          >
+            <svg className={TOGGLE_ICON_BOX} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        )}
       </div>
       {!selectedPoint ? (
         <EmptyState
@@ -2020,7 +2054,24 @@ export default function Home() {
           {tx("home.emptyEvalData")}
         </EmptyState>
       ) : (
-        <svg width={geom.W} height={geom.H} style={{ display: "block" }}>
+        <svg
+          width={geom.W}
+          height={geom.H}
+          style={{ display: "block" }}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSelectedPoint(null);
+          }}
+        >
+          {/* 空白画布点击取消选中（点位命中区会 stopPropagation） */}
+          <rect
+            x={0}
+            y={0}
+            width={geom.W}
+            height={geom.H}
+            fill="transparent"
+            style={{ cursor: selectedPoint ? "default" : undefined }}
+            onClick={() => setSelectedPoint(null)}
+          />
           {geom.yTicks.map((v) => (
             <line
               key={`gy-${v}`}
@@ -2031,6 +2082,7 @@ export default function Home() {
               stroke={fg}
               strokeOpacity={isDark ? 0.08 : 0.055}
               strokeWidth={1}
+              style={{ pointerEvents: "none" }}
             />
           ))}
           {geom.xTicks.map((e) => (
@@ -2043,11 +2095,12 @@ export default function Home() {
               stroke={fg}
               strokeOpacity={isDark ? 0.08 : 0.055}
               strokeWidth={1}
+              style={{ pointerEvents: "none" }}
             />
           ))}
 
-          <line x1={geom.ML} x2={geom.W - geom.MR} y1={geom.H - geom.MB} y2={geom.H - geom.MB} stroke={fg} strokeOpacity={isDark ? 0.28 : 0.22} strokeWidth={1} />
-          <line x1={geom.ML} x2={geom.ML} y1={geom.MT} y2={geom.H - geom.MB} stroke={fg} strokeOpacity={isDark ? 0.28 : 0.22} strokeWidth={1} />
+          <line x1={geom.ML} x2={geom.W - geom.MR} y1={geom.H - geom.MB} y2={geom.H - geom.MB} stroke={fg} strokeOpacity={isDark ? 0.28 : 0.22} strokeWidth={1} style={{ pointerEvents: "none" }} />
+          <line x1={geom.ML} x2={geom.ML} y1={geom.MT} y2={geom.H - geom.MB} stroke={fg} strokeOpacity={isDark ? 0.28 : 0.22} strokeWidth={1} style={{ pointerEvents: "none" }} />
 
           {geom.xTicks.map((e) => {
             const v = Math.pow(10, e);
@@ -2061,7 +2114,7 @@ export default function Home() {
                 x={x}
                 y={geom.H - geom.MB + 18}
                 textAnchor="middle"
-                style={{ fontFamily: SF_MONO, fontSize: "10px", fill: fg3 }}
+                style={{ fontFamily: SF_MONO, fontSize: "10px", fill: fg3, pointerEvents: "none" }}
               >
                 {label}
               </text>
@@ -2073,7 +2126,7 @@ export default function Home() {
               x={geom.ML - 8}
               y={geom.toY(v) + 3}
               textAnchor="end"
-              style={{ fontFamily: SF_MONO, fontSize: "10px", fill: fg3 }}
+              style={{ fontFamily: SF_MONO, fontSize: "10px", fill: fg3, pointerEvents: "none" }}
             >
               {v}
             </text>
@@ -2083,7 +2136,7 @@ export default function Home() {
             x={geom.ML + geom.plotW / 2}
             y={geom.H - 8}
             textAnchor="middle"
-            style={{ fontFamily: SF_TEXT, fontSize: "11px", fill: fg3, letterSpacing: "-0.08px" }}
+            style={{ fontFamily: SF_TEXT, fontSize: "11px", fill: fg3, letterSpacing: "-0.08px", pointerEvents: "none" }}
           >
             {tx("home.axisCostLog")}
           </text>
@@ -2092,7 +2145,7 @@ export default function Home() {
             y={geom.MT + geom.plotH / 2}
             textAnchor="middle"
             transform={`rotate(-90, 14, ${geom.MT + geom.plotH / 2})`}
-            style={{ fontFamily: SF_TEXT, fontSize: "11px", fill: fg3, letterSpacing: "0.02em" }}
+            style={{ fontFamily: SF_TEXT, fontSize: "11px", fill: fg3, letterSpacing: "0.02em", pointerEvents: "none" }}
           >{tx("home.compositeScore")}</text>
 
           {geom.seriesLines.map((line, i) => (
@@ -2103,6 +2156,7 @@ export default function Home() {
               stroke={vendorColor(line.vendor, graphData.vendors)}
               strokeOpacity={SERIES_STROKE_OPACITY}
               strokeWidth={1.2}
+              style={{ pointerEvents: "none" }}
             />
           ))}
 
@@ -2134,6 +2188,7 @@ export default function Home() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.8, delay: 0.3, ease }}
+                  style={{ pointerEvents: "none" }}
                 />
                 {pts.map((p, i) => (
                   <circle
@@ -2150,7 +2205,7 @@ export default function Home() {
                   x={Math.min(last.x + 4, right)}
                   y={last.y - 10}
                   textAnchor="end"
-                  style={{ fontFamily: SF_TEXT, fontSize: "10px", fill: pareto, letterSpacing: "0.02em", fontWeight: 600 }}
+                  style={{ fontFamily: SF_TEXT, fontSize: "10px", fill: pareto, letterSpacing: "0.02em", fontWeight: 600, pointerEvents: "none" }}
                 >
                   {tx("home.paretoBest")}
                 </text>
@@ -2158,7 +2213,7 @@ export default function Home() {
                   x={right - 6}
                   y={bottom - 8}
                   textAnchor="end"
-                  style={{ fontFamily: SF_TEXT, fontSize: "10px", fill: pareto, opacity: 0.45, letterSpacing: "0.02em" }}
+                  style={{ fontFamily: SF_TEXT, fontSize: "10px", fill: pareto, opacity: 0.45, letterSpacing: "0.02em", pointerEvents: "none" }}
                 >
                   {tx("home.dominatedHint")}
                 </text>
@@ -2232,7 +2287,7 @@ export default function Home() {
                 ease={ease}
                 onEnter={() => setHoverPoint({ point: p, cx, cy })}
                 onLeave={() => setHoverPoint(null)}
-                onClick={() => setSelectedPoint(p)}
+                onClick={() => setSelectedPoint(isSelected ? null : p)}
               />
             );
           })}
@@ -3346,7 +3401,10 @@ export default function Home() {
             style={{ height: "100%", minHeight: 0, minWidth: 0, width: "100%", maxWidth: "100%" }}
           >
             {activeTab === "leaderboard" && (
-              <div className={isNarrow ? "h-full workspace-page--scroll" : "h-full min-h-0 overflow-hidden"}>
+              <div
+                className={isNarrow ? "h-full workspace-page--scroll" : "h-full min-h-0 overflow-hidden"}
+                style={{ position: "relative" }}
+              >
                 <div className={`workspace-page${isNarrow ? "" : " workspace-page--fill"}`}>
                   {isNarrow && (
                     <div style={{ marginBottom: SPACE[3], flexShrink: 0 }}>
@@ -3439,50 +3497,28 @@ export default function Home() {
                             maxWidth: "100%",
                           }}
                         >
-                          <div
-                            style={{
-                              display: "grid",
-                              gridTemplateColumns:
-                                isNarrow || !selectedPoint
-                                  ? "1fr"
-                                  : "minmax(0,1fr) minmax(260px,320px)",
-                              gap: SECTION_GAP,
-                              alignItems: "start",
-                            }}
-                          >
-                            <LeaderboardPanel
-                              points={graphData.points}
-                              tokens={t}
-                              t={tx}
-                              loading={graphLoading}
-                              showInlineFilters={false}
-                              sort={lbSort}
-                              onSortChange={setLbSort}
-                              vendorFilter={lbVendor}
-                              onVendorFilterChange={setLbVendor}
-                              accessFilter={lbAccess}
-                              onAccessFilterChange={setLbAccess}
-                              frontierFilter={lbFrontier}
-                              onFrontierFilterChange={setLbFrontier}
-                              query={lbQuery}
-                              onQueryChange={setLbQuery}
-                              todayBestName={graphData.todayBestName}
-                              selectedModelId={selectedPoint?.modelId}
-                              onSelect={(p) => setSelectedPoint(p)}
-                              compareIds={compareList.map((p) => p.modelId)}
-                              onToggleCompare={toggleCompare}
-                            />
-                            {selectedPoint && (
-                              <div
-                                style={{
-                                  borderLeft: isNarrow ? "none" : `1px solid ${divider}`,
-                                  paddingLeft: isNarrow ? 0 : 20,
-                                }}
-                              >
-                                {detailPanel}
-                              </div>
-                            )}
-                          </div>
+                          <LeaderboardPanel
+                            points={graphData.points}
+                            tokens={t}
+                            t={tx}
+                            loading={graphLoading}
+                            showInlineFilters={false}
+                            sort={lbSort}
+                            onSortChange={setLbSort}
+                            vendorFilter={lbVendor}
+                            onVendorFilterChange={setLbVendor}
+                            accessFilter={lbAccess}
+                            onAccessFilterChange={setLbAccess}
+                            frontierFilter={lbFrontier}
+                            onFrontierFilterChange={setLbFrontier}
+                            query={lbQuery}
+                            onQueryChange={setLbQuery}
+                            todayBestName={graphData.todayBestName}
+                            selectedModelId={selectedPoint?.modelId}
+                            onSelect={setSelectedPoint}
+                            compareIds={compareList.map((p) => p.modelId)}
+                            onToggleCompare={toggleCompare}
+                          />
                           {graphError && (
                             <div
                               style={{
@@ -3500,6 +3536,56 @@ export default function Home() {
                     </div>
                   </div>
                 </div>
+
+                <AnimatePresence>
+                  {selectedPoint && (
+                    <>
+                      <motion.button
+                        type="button"
+                        aria-label={tx("a11y.closeDetail")}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.18 }}
+                        onClick={() => setSelectedPoint(null)}
+                        style={{
+                          position: "absolute",
+                          inset: 0,
+                          border: "none",
+                          padding: 0,
+                          margin: 0,
+                          background: isDark ? "rgba(0,0,0,0.35)" : "rgba(15,15,15,0.18)",
+                          cursor: "pointer",
+                          zIndex: 30,
+                        }}
+                      />
+                      <motion.aside
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label={tx("home.panelDetail")}
+                        initial={{ x: "100%" }}
+                        animate={{ x: 0 }}
+                        exit={{ x: "100%" }}
+                        transition={{ duration: 0.28, ease }}
+                        style={{
+                          position: "absolute",
+                          top: 0,
+                          right: 0,
+                          bottom: 0,
+                          width: "min(400px, 92%)",
+                          background: panelBg,
+                          boxShadow: shadow,
+                          zIndex: 31,
+                          overflowY: "auto",
+                          padding: PANEL_PAD,
+                          borderRadius: "12px 0 0 12px",
+                        }}
+                      >
+                        {detailPanel}
+                      </motion.aside>
+                    </>
+                  )}
+                </AnimatePresence>
               </div>
             )}
 
