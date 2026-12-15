@@ -1,0 +1,547 @@
+/* Selection controls and comparison views share the original board's theme. */
+.op-board .op-hero {
+  background: linear-gradient(117deg, #15171b 5%, #282c31 50%, #121518);
+}
+.op-wave {
+  stroke: #d3e5f443;
+  stroke-width: 0.67;
+}
+.op-board .op-heading small {
+  letter-spacing: 0.15em;
+  font-weight: 500;
+}
+.op-board .op-pick {
+  transition:
+    border-color 0.16s,
+    transform 0.16s;
+}
+.op-board .op-pick:hover {
+  transform: translateY(-2px);
+}
+.op-board .op-pick[data-kind="best"] {
+  background: linear-gradient(125deg, #ffdd9920, #ffedcf08);
+  border-color: #ecc68542;
+}
+.op-board .op-pick[data-kind="value"] {
+  background: linear-gradient(125deg, #66dfbb23, #9effdf06);
+  border-color: #8debd038;
+}
+.op-board .op-brief button {
+  font-weight: 550;
+  border-color: #ffffff3b;
+  padding-inline: 14px;
+}
+.op-brief .op-saving {
+  font-style: normal;
+  color: #87e6c6;
+  font-weight: 550;
+  line-height: 1.3;
+}
+.op-tools,
+.op-tools button,
+.op-intent,
+.op-limits,
+.op-roster-line {
+  display: flex;
+  align-items: center;
+}
+.op-tools {
+  gap: 14px;
+  margin-top: 16px;
+  padding: 0 0 14px;
+  border-bottom: 1px solid var(--divider);
+  flex-wrap: wrap;
+}
+.op-tools button {
+  font-size: 13px;
+  gap: 6px;
+  flex: none;
+  justify-content: center;
+  white-space: nowrap;
+  min-height: 34px;
+}
+.op-intent {
+  gap: 3px;
+}
+.op-intent button {
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.op-intent button[aria-pressed="true"],
+.op-limits button[type="submit"] {
+  background: var(--fg);
+  color: var(--card);
+  border-color: transparent;
+}
+.op-board .op-intent button[aria-pressed="false"]:hover,
+.op-board .op-limit:hover,
+.op-board .op-png:hover {
+  background: var(--input-bg);
+}
+.op-board .op-limit {
+  border: 1px solid var(--input-border);
+  padding: 0 12px;
+  border-radius: 8px;
+}
+.op-limit:is([data-set="true"], [aria-expanded="true"]) {
+  color: var(--mint);
+  background: #2490770e;
+}
+.op-board .op-guide {
+  color: var(--muted);
+  font-size: 16px;
+  gap: 4px;
+}
+.op-guide span {
+  font-size: 12.5px;
+}
+.op-board .op-guide:hover,
+.op-board .op-guide[aria-expanded="true"] {
+  color: var(--mint);
+}
+.op-board .op-tools input:focus-visible,
+.op-roster select:focus-visible {
+  outline: 2px solid #108973;
+  outline-offset: 1px;
+}
+.op-limits,
+.op-method {
+  padding: 15px;
+  background: var(--surface-4);
+  border-radius: 11px;
+  margin-top: 10px;
+  gap: 12px;
+}
+.op-limits {
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+.op-limits label {
+  flex: 1;
+  display: grid;
+  gap: 5px;
+  min-width: 130px;
+  font-weight: 550;
+  font-size: 13px;
+}
+.op-limits input,
+.op-roster select {
+  border: 1px solid var(--input-border);
+  border-radius: 7px;
+  background: var(--card);
+  color: var(--fg);
+  font-size: 14px;
+  min-height: 35px;
+  min-width: 0;
+  padding: 0 10px;
+}
+.op-limits small,
+.op-method p,
+.op-sort-label,
+.op-compare-switch small,
+.op-roster small {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 400;
+  line-height: 1.6;
+}
+.op-limits small {
+  flex-basis: 100%;
+}
+.op-method {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  font-size: 13px;
+}
+.op-method p {
+  margin-top: 6px;
+}
+.op-sort-label {
+  margin-left: auto;
+  overflow-wrap: anywhere;
+}
+.op-board .op-ranking th.op-rank-name {
+  white-space: normal;
+  line-height: 1.25;
+  width: 10%;
+  min-width: 0;
+  font-size: 11px;
+}
+.op-board .op-ranking .op-place[data-rank="1"] {
+  background: #edb74e24;
+  color: var(--gold);
+}
+.op-board .op-ranking .op-place[data-rank="2"] {
+  background: #8898ac23;
+  color: #657487;
+}
+.op-board .op-ranking .op-place[data-rank="3"] {
+  background: #d88c5920;
+  color: #a45935;
+}
+[data-theme="dark"] .op-board .op-ranking .op-place[data-rank="2"] {
+  color: #c1cede;
+}
+[data-theme="dark"] .op-board .op-ranking .op-place[data-rank="3"] {
+  color: #f5ab80;
+}
+.op-board .op-head {
+  gap: 10px;
+}
+.op-board .op-ranking td {
+  transition: background-color 0.12s;
+}
+.op-ranking .op-score i i {
+  transition: width 0.36s ease-out;
+}
+.op-guide-x,
+.op-guide-y {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.55;
+}
+.op-guide-x {
+  border-left: 1px dashed var(--muted);
+  inset-block: 3%;
+}
+.op-guide-y {
+  border-top: 1px dashed var(--muted);
+  inset-inline: 2%;
+}
+.op-board .op-dialog .op-plot .op-line,
+.op-compare-switch {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.op-board .op-dialog .op-plot .op-actions {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.op-board .op-dialog .op-plot .op-line h3 {
+  overflow-wrap: anywhere;
+}
+.op-compare-switch {
+  margin: 12px 0;
+}
+.op-compare-switch small {
+  font-size: 11.5px;
+}
+.op-focus-metric .op-metric {
+  background: #1289690c;
+  border-left: 3px solid var(--mint);
+  font-weight: 650;
+}
+.op-focus-metric .op-metric > :first-child {
+  color: var(--mint);
+  font-weight: 600;
+}
+.op-radar {
+  border: 1px solid var(--input-border);
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 12px;
+}
+.op-radar-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  margin: 14px 0 8px;
+}
+.op-radar canvas {
+  width: 100%;
+  aspect-ratio: 420/322;
+  background: #fafbfc;
+  border-radius: 9px;
+}
+.op-roster {
+  min-width: 0;
+}
+.op-roster-line {
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 550;
+  margin: 10px 0;
+}
+.op-roster-line b {
+  color: white;
+  border-radius: 5px;
+  font-size: 11px;
+  flex: none;
+  text-align: center;
+  line-height: 21px;
+  width: 21px;
+}
+.op-roster-line span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.op-roster-line button {
+  margin-left: auto;
+  font-size: 17px;
+  padding: 0 5px;
+}
+.op-roster select {
+  font-size: 12px;
+  max-width: 100%;
+  width: 100%;
+  font-weight: 500;
+}
+.op-radar table {
+  font-size: 13px;
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+.op-radar :is(td, th) {
+  text-align: right;
+  border-bottom: 1px solid var(--divider);
+  padding: 7px 2px;
+}
+.op-radar :is(td, th):first-child {
+  text-align: left;
+  overflow-wrap: anywhere;
+  max-width: 110px;
+}
+.op-radar tr[data-focus="true"] {
+  font-weight: 650;
+  color: var(--mint);
+  background: #0987620a;
+}
+.op-dialog .op-png {
+  font-size: 12px;
+  border-radius: 7px;
+}
+@container board (max-width:870px) {
+  .op-tools {
+    gap: 7px;
+  }
+  .op-tools button {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .op-tools .op-guide span {
+    display: none;
+  }
+  .op-intent button,
+  .op-board .op-limit {
+    padding-inline: 9px;
+  }
+  .op-board .op-ranking th.op-rank-name {
+    font-size: 10px;
+  }
+  .op-board .op-sort-label {
+    font-size: 11px;
+  }
+  .op-board .op-head {
+    gap: 6px;
+  }
+}
+@container board (max-width:655px) {
+  .op-board .op-head {
+    margin-bottom: 7px;
+  }
+  .op-intent {
+    flex-basis: 100%;
+  }
+  .op-intent button {
+    flex: 1;
+  }
+  .op-tools {
+    padding-bottom: 9px;
+    margin-top: 11px;
+    gap: 7px;
+  }
+  .op-tools .op-search {
+    flex: 1;
+    min-width: 0;
+  }
+  .op-tools .op-search input {
+    flex: 1;
+    width: 0;
+  }
+  .op-method {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .op-tools .op-guide {
+    font-size: 17px;
+  }
+  .op-limits {
+    padding: 12px;
+    gap: 8px;
+  }
+  .op-limits label {
+    flex: 1 1 46%;
+    min-width: 0;
+    font-size: 11px;
+  }
+  .op-limits input {
+    width: 100%;
+  }
+  .op-board .op-ranking th.op-rank-name {
+    width: 10%;
+    font-size: 10px;
+  }
+  .op-board .op-brief button {
+    padding-inline: 8px;
+  }
+  .op-board .op-delta {
+    gap: 3px 6px;
+  }
+  .op-board .op-delta > span {
+    flex-basis: 100%;
+  }
+  .op-tools .op-limit {
+    padding-inline: 7px;
+  }
+  .op-board .op-hero {
+    padding-top: 12px;
+  }
+}
+@container board (max-width:365px) {
+  .op-intent button {
+    padding-inline: 3px;
+    font-size: 11.5px;
+  }
+  .op-intent button svg {
+    width: 12px;
+  }
+  .op-tools .op-limit {
+    font-size: 11.5px;
+  }
+  .op-board .op-ranking .op-place {
+    min-width: 19px;
+    height: 20px;
+    font-size: 11px;
+  }
+  .op-board .op-ranking .op-sort-label {
+    font-size: 10.5px;
+  }
+  .op-tools .op-guide {
+    min-width: 23px;
+  }
+}
+@media (max-width: 570px) {
+  .op-radar {
+    padding: 10px;
+  }
+  .op-radar-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .op-roster {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    column-gap: 8px;
+  }
+  .op-roster small,
+  .op-roster select {
+    grid-column: 1/-1;
+  }
+  .op-roster-line {
+    gap: 4px;
+    margin: 5px 0;
+  }
+  .op-radar table {
+    font-size: 11px;
+  }
+  .op-radar :is(td, th):first-child {
+    max-width: 60px;
+  }
+  .op-board .op-compare-switch {
+    justify-content: flex-start;
+  }
+  .op-board .op-dialog .op-png {
+    height: 28px;
+    font-size: 11px;
+    padding-inline: 8px;
+  }
+  .op-compare-switch small {
+    flex-basis: 100%;
+    font-size: 11px;
+  }
+  .op-board .op-dialog .op-plot .op-actions {
+    gap: 4px;
+  }
+  .op-board .op-dialog .op-plot .op-switch button {
+    padding-inline: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .op-board .op-pick:hover {
+    transform: none;
+  }
+}
+
+.op-short-label {
+  display: none;
+}
+.op-rank-name span {
+  display: block;
+  margin: auto;
+  text-wrap: balance;
+}
+.op-board .op-roster-line .op-highlight {
+  border: 0;
+  margin: 0;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 6px;
+  font-size: 12px;
+  min-width: 0;
+}
+.op-roster-line .op-highlight[aria-pressed="true"] {
+  background: var(--input-bg);
+  box-shadow: 0 0 0 1px var(--input-border);
+}
+.op-roster-line button[aria-label] {
+  min-width: 24px;
+  min-height: 27px;
+}
+@container board (max-width:980px) {
+  .op-intent button {
+    padding-inline: 8px;
+  }
+  .op-tools {
+    gap: 7px;
+  }
+  .op-tools .op-guide span {
+    display: none;
+  }
+}
+@container board (max-width:865px) {
+  .op-wide-label {
+    display: none;
+  }
+  .op-short-label {
+    display: inline;
+  }
+  .op-tools .op-intent button {
+    gap: 4px;
+  }
+}
+@container board (max-width:535px) {
+  .op-ranking .op-rank-name span:lang(zh) {
+    max-width: 2em;
+  }
+  .op-intent button {
+    padding-inline: 2px;
+  }
+  .op-board .op-brief button {
+    min-height: 34px;
+  }
+}
+@container board (max-width:330px) {
+  .op-tools .op-intent svg {
+    display: none;
+  }
+}

@@ -7,6 +7,7 @@ import { SF_TEXT } from "@/utils/tokens";
 export type TagOption = {
   id: string;
   label: string;
+  icon?: React.ReactNode;
 };
 
 export type TagFilterGroup = {
@@ -88,7 +89,7 @@ export default function TagFilterSidebar({
         {groups.map((g) => {
           const multi = Array.isArray(g.selectedIds);
           return (
-            <div key={g.id}>
+            <div key={g.id} data-filter={g.id}>
               <div
                 style={{
                   fontFamily: SF_TEXT,
@@ -135,6 +136,7 @@ export default function TagFilterSidebar({
                   return (
                     <button
                       key={opt.id}
+                      aria-pressed={active}
                       type="button"
                       className="workspace-pill workspace-focusable"
                       onClick={() =>
@@ -142,6 +144,7 @@ export default function TagFilterSidebar({
                       }
                       style={chipStyle(active, tokens)}
                     >
+                      {opt.icon}
                       {opt.label}
                     </button>
                   );

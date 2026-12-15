@@ -24,7 +24,9 @@ import {
   type TaskReport,
 } from "@/api/graphql";
 import { AUTH_BASE } from "@/components/auth/constants";
-import LeaderboardPanel, {
+import LeaderboardOverview from "@/components/leaderboard/LeaderboardOverview";
+import { scopeGroup } from "@/components/leaderboard/scopeGroup";
+import {
   AccessBadge,
   type LeaderboardSort,
 } from "@/components/leaderboard/LeaderboardPanel";
@@ -675,6 +677,7 @@ export default function Home() {
   const [lbVendor, setLbVendor] = useState("");
   const [lbAccess, setLbAccess] = useState("");
   const [lbFrontier, setLbFrontier] = useState("");
+  const [lbDimension, setLbDimension] = useState("");
   const [lbQuery, setLbQuery] = useState("");
   const [showTagSidebar, setShowTagSidebar] = useState(false);
   const [tagSidebarWidth, setTagSidebarWidth] = useState(TAG_SIDEBAR_DEFAULT);
@@ -982,8 +985,16 @@ export default function Home() {
     void loadGraph();
   }, [loadGraph]);
 
+  // The logarithmic axis requires positive costs. Keep unpriced models on the leaderboard.
+  const plotted = useMemo(
+    () => graphData.points.filter((p) =>
+      Number.isFinite(p.compositeScore) && Number.isFinite(p.costPerTask) && p.costPerTask > 0,
+    ),
+    [graphData.points],
+  );
   const geom = useMemo(() => {
-    const { points, frontier } = graphData;
+    const points = plotted;
+    const frontier = graphData.frontier.filter((f) => Number.isFinite(f.x) && f.x > 0 && Number.isFinite(f.y));
     const W = canvasSize.w;
     const H = canvasSize.h;
     const ML = 56;
@@ -997,7 +1008,7 @@ export default function Home() {
       return { W, H, ML, MR, MT, MB, plotW, plotH, xMin: 0, xMax: 1, yMin: 0, yMax: 100, logMin: 0, logMax: 1, xTicks: [] as number[], yTicks: [] as number[], toX: (_c: number) => 0, toY: (_s: number) => 0, seriesLines: [] as { pts: { x: number; y: number }[]; vendor: string }[], frontierPts: [] as { x: number; y: number }[] };
     }
 
-    const costs = points.map((p) => p.costPerTask).filter((cost) => cost > 0);
+    const costs = points.map((p) => p.costPerTask);
     const scores = points.map((p) => p.compositeScore);
     let cMin = Math.min(...costs);
     let cMax = Math.max(...costs);
@@ -1052,7 +1063,7 @@ export default function Home() {
       .map((f) => ({ x: toX(f.x), y: toY(f.y) }));
 
     return { W, H, ML, MR, MT, MB, plotW, plotH, xMin: cMin, xMax: cMax, yMin, yMax, logMin, logMax, xTicks, yTicks, toX, toY, seriesLines, frontierPts };
-  }, [graphData, canvasSize]);
+  }, [plotted, graphData.frontier, canvasSize]);
 
   const addToCompare = useCallback(
     (p: ScorePoint) => {
@@ -2027,7 +2038,7 @@ export default function Home() {
         </div>
       )}
       <div ref={observeCanvas} className="score-graph-stage__canvas">
-      {graphData.points.length === 0 && !graphLoading ? (
+      {plotted.length === 0 && !graphLoading ? (
         <EmptyState
           style={{ position: "absolute", inset: 0 }}
           icon={
@@ -2039,7 +2050,7 @@ export default function Home() {
             </svg>
           }
         >
-          {tx("home.emptyEvalData")}
+          {graphData.points.length ? tx("board.noAxis", { axis: tx("home.costPerTask") }) : tx("home.emptyEvalData")}
         </EmptyState>
       ) : (
         <svg
@@ -2250,7 +2261,7 @@ export default function Home() {
             </g>
           )}
 
-          {graphData.points.map((p, idx) => {
+          {plotted.map((p, idx) => {
             const cx = geom.toX(p.costPerTask);
             const cy = geom.toY(p.compositeScore);
             const isHovered = hoverPoint?.point.modelId === p.modelId;
@@ -2944,21 +2955,12 @@ export default function Home() {
   const leaderboardTagSidebar = (
     <TagFilterSidebar
       tokens={t}
-      title={tx("home.panelTags")}
+      title={tx("home.panelFilters")}
       groups={[
-        {
-          id: "sort",
-          title: tx("home.filterSort"),
-          showClearAll: false,
-          selected: lbSort,
-          onSelect: (id) => setLbSort((id || "score") as LeaderboardSort),
-          options: [
-            { id: "score", label: tx("home.sortByScore") },
-            { id: "value", label: tx("home.sortByValue") },
-            { id: "cost", label: tx("home.sortByCost") },
-            { id: "latency", label: tx("home.sortByLatency") },
-          ],
-        },
+        scopeGroup(graphData.points, tx, lbDimension, (id) => {
+          setLbDimension(id);
+          setLbSort("score");
+        }),
         {
           id: "vendor",
           title: tx("home.filterVendor"),
@@ -2980,7 +2982,7 @@ export default function Home() {
         },
         {
           id: "frontier",
-          title: tx("home.filterFrontier"),
+          title: tx("board.globalFront"),
           clearAllLabel: tx("home.all"),
           selected: lbFrontier,
           onSelect: setLbFrontier,
@@ -3225,7 +3227,7 @@ export default function Home() {
                 </svg>
               </button>
             )}
-            <img src="/favicon.ico" alt="logo" style={{ width: 22, height: 22 }} />
+            <img src="/openprobe.png" alt="logo" style={{ width: 22, height: 22 }} />
             <span style={{ fontFamily: SF_DISPLAY, fontSize: "17px", fontWeight: 600, color: fg, letterSpacing: "-0.374px", whiteSpace: "nowrap" }}>{tx("home.brand")}</span>
           </div>
 
@@ -3335,7 +3337,7 @@ export default function Home() {
           >
             <div className="nav-mobile-overlay__header">
               <div className="flex items-center gap-2.5">
-                <img src="/favicon.ico" alt="" style={{ width: 22, height: 22 }} />
+                <img src="/openprobe.png" alt="" style={{ width: 22, height: 22 }} />
                 <span style={{ fontFamily: SF_DISPLAY, fontSize: "17px", fontWeight: 600, letterSpacing: "-0.374px" }}>{tx("home.brand")}</span>
               </div>
               <button
@@ -3425,7 +3427,7 @@ export default function Home() {
                       >
                         <Card
                           bg={panelBg}
-                          shadow={shadow}
+                          shadow="var(--op-board-shadow)"
                           noPadding
                           style={{ height: isNarrow ? undefined : "100%", minHeight: 0, flex: 1 }}
                         >
@@ -3462,7 +3464,7 @@ export default function Home() {
                     >
                       <Card
                         bg={panelBg}
-                        shadow={shadow}
+                        shadow="var(--op-board-shadow)"
                         noPadding
                         style={{
                           height: isNarrow ? undefined : "100%",
@@ -3476,7 +3478,7 @@ export default function Home() {
                       >
                         <div
                           style={{
-                            padding: PANEL_PAD,
+                            padding: isNarrow ? 12 : PANEL_PAD,
                             height: isNarrow ? undefined : "100%",
                             boxSizing: "border-box",
                             overflow: "auto",
@@ -3485,7 +3487,11 @@ export default function Home() {
                             maxWidth: "100%",
                           }}
                         >
-                          <LeaderboardPanel
+                          <LeaderboardOverview
+                            dimension={lbDimension}
+                            onDimension={setLbDimension}
+                            loadFailed={!!graphError}
+                            onOpenCompare={() => setShowCompare(true)}
                             points={graphData.points}
                             tokens={t}
                             t={tx}

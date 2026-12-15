@@ -10,7 +10,9 @@ import { LocaleToggle } from "@/components/LocaleToggle";
 import { TOGGLE_ICON_BOX, toggleButtonClass } from "@/components/toggleStyles";
 import { LoadingDots } from "@/components/ui/LoadingDots";
 import { evalGraphqlApi, PAGE_SIZE, type DatasetItem, type ScorePoint } from "@/api/graphql";
-import LeaderboardPanel, {
+import LeaderboardOverview from "@/components/leaderboard/LeaderboardOverview";
+import { scopeGroup } from "@/components/leaderboard/scopeGroup";
+import {
   type LeaderboardSort,
 } from "@/components/leaderboard/LeaderboardPanel";
 import { CapabilityRadar } from "@/components/leaderboard/CapabilityRadar";
@@ -141,6 +143,7 @@ export default function Dashboard() {
   const [lbVendor, setLbVendor] = useState("");
   const [lbAccess, setLbAccess] = useState("");
   const [lbFrontier, setLbFrontier] = useState("");
+  const [lbDimension, setLbDimension] = useState("");
   const [lbQuery, setLbQuery] = useState("");
   const [isNarrow, setIsNarrow] = useState(false);
   const [showTagSidebar, setShowTagSidebar] = useState(false);
@@ -238,8 +241,16 @@ export default function Dashboard() {
     };
   }, []);
 
+  // The logarithmic axis requires positive costs. Keep unpriced models on the leaderboard.
+  const plotted = useMemo(
+    () => graphData.points.filter((p) =>
+      Number.isFinite(p.compositeScore) && Number.isFinite(p.costPerTask) && p.costPerTask > 0,
+    ),
+    [graphData.points],
+  );
   const geom = useMemo(() => {
-    const { points, frontier } = graphData;
+    const points = plotted;
+    const frontier = graphData.frontier.filter((f) => Number.isFinite(f.x) && f.x > 0 && Number.isFinite(f.y));
     const W = canvasSize.w;
     const H = canvasSize.h;
     const ML = 64;
@@ -272,7 +283,7 @@ export default function Dashboard() {
       };
     }
 
-    const costs = points.map((p) => p.costPerTask).filter((cost) => cost > 0);
+    const costs = points.map((p) => p.costPerTask);
     const scores = points.map((p) => p.compositeScore);
     let cMin = Math.min(...costs);
     let cMax = Math.max(...costs);
@@ -350,7 +361,7 @@ export default function Dashboard() {
       seriesLines,
       frontierPts,
     };
-  }, [graphData, canvasSize]);
+  }, [plotted, graphData.frontier, canvasSize]);
 
   const updatedLabel = updatedAt
     ? updatedAt.toLocaleTimeString(undefined, {
@@ -368,21 +379,12 @@ export default function Dashboard() {
   const leaderboardTagSidebar = (
     <TagFilterSidebar
       tokens={tokens}
-      title={tx("home.panelTags")}
+      title={tx("home.panelFilters")}
       groups={[
-        {
-          id: "sort",
-          title: tx("home.filterSort"),
-          showClearAll: false,
-          selected: lbSort,
-          onSelect: (id) => setLbSort((id || "score") as LeaderboardSort),
-          options: [
-            { id: "score", label: tx("home.sortByScore") },
-            { id: "value", label: tx("home.sortByValue") },
-            { id: "cost", label: tx("home.sortByCost") },
-            { id: "latency", label: tx("home.sortByLatency") },
-          ],
-        },
+        scopeGroup(graphData.points, tx, lbDimension, (id) => {
+          setLbDimension(id);
+          setLbSort("score");
+        }),
         {
           id: "vendor",
           title: tx("home.filterVendor"),
@@ -404,7 +406,7 @@ export default function Dashboard() {
         },
         {
           id: "frontier",
-          title: tx("home.filterFrontier"),
+          title: tx("board.globalFront"),
           clearAllLabel: tx("home.all"),
           selected: lbFrontier,
           onSelect: setLbFrontier,
@@ -494,7 +496,7 @@ export default function Dashboard() {
   return (
     <div className="workspace-shell" style={{ background: bg, color: fg }}>
       <nav
-        className="nav-glass flex items-center justify-between shrink-0 z-50 sticky top-0"
+        className="op-public-nav nav-glass flex items-center justify-between shrink-0 z-50 sticky top-0"
         style={{
           height: "var(--workspace-nav-h)",
           minHeight: "var(--workspace-nav-h)",
@@ -507,7 +509,7 @@ export default function Dashboard() {
         }}
       >
         <div className="flex items-center gap-2.5 min-w-0">
-          <img src="/favicon.ico" alt="" style={{ width: 22, height: 22 }} />
+          <img src="/openprobe.png" alt="" style={{ width: 22, height: 22 }} />
           <div className="min-w-0">
             <div
               style={{
@@ -612,6 +614,8 @@ export default function Dashboard() {
               flex: 1,
               minHeight: 0,
               display: isNarrow ? "grid" : "flex",
+              overflowY: isNarrow ? "auto" : undefined,
+              gridAutoRows: isNarrow ? "max-content" : undefined,
               gridTemplateColumns: isNarrow ? "1fr" : undefined,
               gap: isNarrow ? 16 : 0,
               alignItems: "stretch",
@@ -652,7 +656,7 @@ export default function Dashboard() {
                   flexShrink: 0,
                   background: panelBg,
                   borderRadius: 12,
-                  boxShadow: cardShadow,
+                  boxShadow: "var(--op-board-shadow)",
                   padding: 20,
                   overflow: "auto",
                   minHeight: 0,
@@ -674,12 +678,15 @@ export default function Dashboard() {
                 minWidth: 0,
                 background: panelBg,
                 borderRadius: 12,
-                boxShadow: cardShadow,
-                padding: 24,
-                overflow: "auto",
+                boxShadow: "var(--op-board-shadow)",
+                padding: isNarrow ? 12 : 20,
+                overflow: isNarrow ? "visible" : "auto",
               }}
             >
-              <LeaderboardPanel
+              <LeaderboardOverview
+                dimension={lbDimension}
+                onDimension={setLbDimension}
+                loadFailed={!!graphError}
                 points={graphData.points}
                 tokens={tokens}
                 t={tx}
@@ -902,7 +909,7 @@ export default function Dashboard() {
               >
                 <LoadingDots color="bg-current" />
               </div>
-            ) : graphData.points.length === 0 ? (
+            ) : plotted.length === 0 ? (
               <div className="workspace-empty" style={{ height: "100%", minHeight: "360px" }}>
                 <div className="workspace-empty-icon" aria-hidden>
                   <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
@@ -912,7 +919,7 @@ export default function Dashboard() {
                     <path d="M8 15l3.2-5.5M14 9.5l3.2 2" />
                   </svg>
                 </div>
-                {tx("home.emptyEvalData")}
+                {graphData.points.length ? tx("board.noAxis", { axis: tx("home.costPerTask") }) : tx("home.emptyEvalData")}
               </div>
             ) : (
               <svg width={geom.W} height={geom.H} style={{ display: "block" }}>
@@ -1129,7 +1136,7 @@ export default function Dashboard() {
                   </g>
                 )}
 
-                {graphData.points.map((p, idx) => {
+                {plotted.map((p, idx) => {
                   const cx = geom.toX(p.costPerTask);
                   const cy = geom.toY(p.compositeScore);
                   const isHovered = hoverPoint?.point.modelId === p.modelId;
