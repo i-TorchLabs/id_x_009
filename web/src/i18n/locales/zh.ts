@@ -157,6 +157,10 @@ const zh: MessageTree = {
     explain: "得分按所选能力域展示，成本与时延按整项任务计算。",
   },
   board: {
+    frontierAbout: "什么是平台前沿？",
+    frontierHelp: "按平台原榜的前沿标记筛选。分布图会按当前范围、得分和所选的成本或时延重新计算前沿。",
+    moreVendors: "全部 {n} 家",
+    lessVendors: "收起",
     versus: "右侧模型相对左侧",
     scope: "评测范围",
     domain: "能力域",

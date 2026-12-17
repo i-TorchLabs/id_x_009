@@ -157,6 +157,10 @@ const en: MessageTree = {
     explain: "Scores follow the selected domain. Cost and latency describe the full task.",
   },
   board: {
+    frontierAbout: "About the platform frontier",
+    frontierHelp: "Filters by the original platform frontier. The chart draws a separate frontier for the current selection and metric.",
+    moreVendors: "All {n}",
+    lessVendors: "Less",
     versus: "Right vs left",
     scope: "Scope",
     domain: "Domain",

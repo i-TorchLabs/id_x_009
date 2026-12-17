@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import BoardFilterGroup from "./BoardFilterGroup";
 import type { DesignTokens } from "@/utils/tokens";
 import { SF_TEXT } from "@/utils/tokens";
 
@@ -88,6 +89,9 @@ export default function TagFilterSidebar({
       >
         {groups.map((g) => {
           const multi = Array.isArray(g.selectedIds);
+          if (!multi && ["vendor", "access", "frontier"].includes(g.id)) {
+            return <BoardFilterGroup key={g.id} group={g} tokens={tokens} />;
+          }
           return (
             <div key={g.id} data-filter={g.id}>
               <div
