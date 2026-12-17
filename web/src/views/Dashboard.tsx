@@ -29,15 +29,12 @@ import { getTokens, SF_DISPLAY, SF_TEXT, SF_MONO } from "@/utils/tokens";
 import { vendorBrandColor } from "@/utils/vendorLogos";
 import { accessI18nKey, ACCESS_TYPES, domainI18nKey } from "@/utils/domainLabels";
 import {
-  DATASET_TAG_DIMS,
-  DATASET_TAG_DIM_I18N,
-  DATASET_TAG_OPTIONS,
   datasetMatchesTags,
   emptyDatasetTagSelection,
   resolveDatasetTags,
-  toggleTagInDim,
-  type DatasetTagDim,
 } from "@/utils/datasetTaxonomy";
+import { FilterSplit, FilterToggle, useFilterPanel } from "@/components/filters/FilterSplit";
+import { DatasetHeader, DatasetTagPicker, DatasetEmpty } from "@/components/datasets/DatasetTags";
 
 const ease = [0.25, 0.4, 0.25, 1] as [number, number, number, number];
 const REFRESH_MS = 60_000;
@@ -146,9 +143,6 @@ export default function Dashboard() {
   const [lbDimension, setLbDimension] = useState("");
   const [lbQuery, setLbQuery] = useState("");
   const [isNarrow, setIsNarrow] = useState(false);
-  const [showTagSidebar, setShowTagSidebar] = useState(false);
-  const TAG_SIDEBAR_WIDTH = 240;
-
   const [datasets, setDatasets] = useState<DatasetItem[]>([]);
   const [datasetsLoading, setDatasetsLoading] = useState(false);
   const [datasetsError, setDatasetsError] = useState("");
@@ -376,10 +370,19 @@ export default function Dashboard() {
     [graphData.points],
   );
 
+  const boardPanel = useFilterPanel("leaderboard", [lbDimension, lbVendor, lbAccess, lbFrontier].filter(Boolean).length);
+  const datasetPanel = useFilterPanel("datasets", Object.values(datasetTagSel).flat().length);
+  function resetBoardSidebar() {
+    if (lbDimension) setLbSort("score");
+    setLbDimension("");
+    setLbVendor("");
+    setLbAccess("");
+    setLbFrontier("");
+  }
+
   const leaderboardTagSidebar = (
     <TagFilterSidebar
       tokens={tokens}
-      title={tx("home.panelFilters")}
       groups={[
         scopeGroup(graphData.points, tx, lbDimension, (id) => {
           setLbDimension(id);
@@ -450,47 +453,7 @@ export default function Dashboard() {
   }, [datasets, datasetQuery, datasetTagSel, datasetSort]);
 
   const datasetsTagSidebar = (
-    <TagFilterSidebar
-      tokens={tokens}
-      title={tx("home.panelTags")}
-      groups={DATASET_TAG_DIMS.map((dim: DatasetTagDim) => ({
-        id: dim,
-        title: tx(DATASET_TAG_DIM_I18N[dim]),
-        clearAllLabel: tx("home.all"),
-        selectedIds: datasetTagSel[dim],
-        onToggle: (id: string) =>
-          setDatasetTagSel((prev) => toggleTagInDim(prev, dim, id)),
-        onClearAll: () =>
-          setDatasetTagSel((prev) => ({ ...prev, [dim]: [] })),
-        options: DATASET_TAG_OPTIONS[dim].map((opt) => ({
-          id: opt.id,
-          label: tx(opt.i18nKey),
-        })),
-      }))}
-      footer={
-        <button
-          type="button"
-          className="workspace-pill workspace-focusable"
-          onClick={() => setDatasetTagSel(emptyDatasetTagSelection())}
-          style={{
-            fontFamily: SF_TEXT,
-            fontSize: 14,
-            fontWeight: 500,
-            letterSpacing: "-0.22px",
-            color: fg,
-            background: "transparent",
-            border: `1px solid ${accent}`,
-            borderRadius: 980,
-            padding: "7px 16px",
-            minHeight: 36,
-            cursor: "pointer",
-            width: "100%",
-          }}
-        >
-          {tx("home.dsTag.reset")}
-        </button>
-      }
-    />
+    <DatasetTagPicker selected={datasetTagSel} onChange={setDatasetTagSel} />
   );
 
   return (
@@ -538,6 +501,8 @@ export default function Dashboard() {
               {tx("dashboard.subtitle")}
             </div>
           </div>
+          {view === "leaderboard" && <FilterToggle panel={boardPanel} />}
+          {view === "datasets" && <FilterToggle panel={datasetPanel} />}
         </div>
         <div className="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0">
           <div className="flex items-center gap-1 min-w-0 overflow-x-auto" style={{ scrollbarWidth: "none" }}>
@@ -609,80 +574,8 @@ export default function Dashboard() {
         style={{ display: "flex", flexDirection: "column" }}
       >
         {view === "leaderboard" ? (
-          <div
-            style={{
-              flex: 1,
-              minHeight: 0,
-              display: isNarrow ? "grid" : "flex",
-              overflowY: isNarrow ? "auto" : undefined,
-              gridAutoRows: isNarrow ? "max-content" : undefined,
-              gridTemplateColumns: isNarrow ? "1fr" : undefined,
-              gap: isNarrow ? 16 : 0,
-              alignItems: "stretch",
-              position: "relative",
-            }}
-          >
-            {isNarrow && (
-              <button
-                type="button"
-                className="workspace-pill workspace-focusable"
-                onClick={() => setShowTagSidebar((v) => !v)}
-                style={{
-                  fontFamily: SF_TEXT,
-                  fontSize: 13,
-                  fontWeight: 500,
-                  color: fg,
-                  background: "transparent",
-                  border: `1px solid ${tokens.accent}`,
-                  borderRadius: 980,
-                  padding: "5px 12px",
-                  minHeight: 30,
-                  cursor: "pointer",
-                  justifySelf: "start",
-                }}
-              >
-                {showTagSidebar ? tx("home.collapseFilter") : tx("home.expandFilter")}
-              </button>
-            )}
-            {(!isNarrow || showTagSidebar) && (
-              <motion.div
-                key="lb-tags"
-                className="card workspace-panel"
-                initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.45, ease }}
-                style={{
-                  width: isNarrow ? "100%" : TAG_SIDEBAR_WIDTH,
-                  flexShrink: 0,
-                  background: panelBg,
-                  borderRadius: 12,
-                  boxShadow: "var(--op-board-shadow)",
-                  padding: 20,
-                  overflow: "auto",
-                  minHeight: 0,
-                }}
-              >
-                {leaderboardTagSidebar}
-              </motion.div>
-            )}
-            {!isNarrow && <div style={{ width: 16, flexShrink: 0 }} aria-hidden />}
-            <motion.div
-              key="lb"
-              className="card workspace-panel"
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.45, ease }}
-              style={{
-                flex: 1,
-                minHeight: 0,
-                minWidth: 0,
-                background: panelBg,
-                borderRadius: 12,
-                boxShadow: "var(--op-board-shadow)",
-                padding: isNarrow ? 12 : 20,
-                overflow: isNarrow ? "visible" : "auto",
-              }}
-            >
+          <div style={{ position: "relative", flex: 1, minHeight: 0, minWidth: 0 }}>
+            <FilterSplit panel={boardPanel} sidebar={leaderboardTagSidebar} reset={resetBoardSidebar}>
               <LeaderboardOverview
                 dimension={lbDimension}
                 onDimension={setLbDimension}
@@ -712,7 +605,7 @@ export default function Dashboard() {
                   {graphError}
                 </div>
               )}
-            </motion.div>
+            </FilterSplit>
 
             <AnimatePresence>
               {selectedPoint && (
@@ -1399,486 +1292,399 @@ export default function Dashboard() {
           </AnimatePresence>
         </motion.div>
         ) : (
-          <div
-            style={{
-              flex: 1,
-              minHeight: 0,
-              display: isNarrow ? "grid" : "flex",
-              gridTemplateColumns: isNarrow ? "1fr" : undefined,
-              gap: isNarrow ? 16 : 0,
-              alignItems: "stretch",
-            }}
-          >
-            {isNarrow && (
-              <button
-                type="button"
-                className="workspace-pill workspace-focusable"
-                onClick={() => setShowTagSidebar((v) => !v)}
+          <FilterSplit panel={datasetPanel} sidebar={datasetsTagSidebar}
+            reset={() => setDatasetTagSel(emptyDatasetTagSelection())}>
+            <DatasetHeader />
+
+            <div
+              className="flex flex-wrap items-center gap-3"
+              style={{ marginBottom: 16 }}
+            >
+              <input
+                type="search"
+                value={datasetQuery}
+                onChange={(e) => setDatasetQuery(e.target.value)}
+                placeholder={tx("home.datasetsSearchPlaceholder")}
+                className="workspace-input workspace-focusable"
                 style={{
                   fontFamily: SF_TEXT,
-                  fontSize: 13,
-                  fontWeight: 500,
+                  fontSize: 14,
                   color: fg,
-                  background: "transparent",
-                  border: `1px solid ${accent}`,
-                  borderRadius: 980,
-                  padding: "5px 12px",
-                  minHeight: 30,
-                  cursor: "pointer",
-                  justifySelf: "start",
-                }}
-              >
-                {showTagSidebar ? tx("home.collapseFilter") : tx("home.expandFilter")}
-              </button>
-            )}
-            {(!isNarrow || showTagSidebar) && (
-              <motion.div
-                key="ds-tags"
-                className="card workspace-panel"
-                initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.45, ease }}
-                style={{
-                  width: isNarrow ? "100%" : TAG_SIDEBAR_WIDTH,
-                  flexShrink: 0,
-                  background: panelBg,
+                  background: inputBg,
+                  border: `1px solid ${inputBorder}`,
                   borderRadius: 12,
-                  boxShadow: cardShadow,
-                  padding: 20,
-                  overflow: "auto",
-                  minHeight: 0,
+                  padding: "8px 12px",
+                  minHeight: 36,
+                  minWidth: 200,
+                  flex: "1 1 220px",
+                  outline: "none",
+                }}
+              />
+              <span role="status" style={{ fontFamily: SF_TEXT, fontSize: 13, color: fg3 }}>
+                {!datasetsLoading && !datasetsError && tx(
+                  datasetsTotal > PAGE_SIZE ? "home.dsTag.pageCount" : "home.datasetsResultCount",
+                  { n: filteredDatasets.length },
+                )}
+              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                {(
+                  [
+                    ["name", tx("home.datasetsSortName")],
+                    ["samples", tx("home.datasetsSortSamples")],
+                    ["domain", tx("home.datasetsSortDomain")],
+                  ] as const
+                ).map(([key, label]) => {
+                  const active = datasetSort === key;
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      className="workspace-pill workspace-focusable"
+                      onClick={() => setDatasetSort(key)}
+                      style={{
+                        fontFamily: SF_TEXT,
+                        fontSize: 12,
+                        fontWeight: active ? 600 : 400,
+                        color: active ? accentFg : fg2,
+                        background: active ? accent : badgeBg,
+                        border: "none",
+                        borderRadius: 980,
+                        padding: "5px 12px",
+                        minHeight: 28,
+                        cursor: "pointer",
+                      }}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {datasetsError && (
+              <div style={{ fontFamily: SF_TEXT, fontSize: 14, color: error, marginBottom: 12 }}>
+                {datasetsError}
+              </div>
+            )}
+
+            {filteredDatasets.length === 0 ? (
+              !datasetsLoading && !datasetsError && (
+                <DatasetEmpty
+                  filtered={Object.values(datasetTagSel).some(ids => ids.length > 0)}
+                  query={datasetQuery}
+                  clearQuery={() => setDatasetQuery("")}
+                />
+              )
+            ) : (
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 320px), 1fr))",
+                  gap: 16,
+                  alignItems: "stretch",
                 }}
               >
-                {datasetsTagSidebar}
-              </motion.div>
+                {filteredDatasets.map((d, idx) => (
+                  <motion.div
+                    key={d.id}
+                    initial={{ opacity: 0, scale: 0.97 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{
+                      duration: 0.45,
+                      delay: Math.min(idx * 0.04, 0.24),
+                      ease,
+                    }}
+                    style={{ height: "100%", display: "flex" }}
+                  >
+                    <DatasetCard
+                      dataset={d}
+                      tokens={tokens}
+                      t={tx}
+                      onClick={() => {
+                        setDatasetDetail(d);
+                        void (async () => {
+                          try {
+                            const r = await evalGraphqlApi.recordDatasetView(d.id);
+                            const next = r.recordDatasetView;
+                            if (!next?.success) return;
+                            const viewCount =
+                              next.viewCount ?? (d.viewCount ?? 0) + 1;
+                            setDatasets((prev) =>
+                              prev.map((item) =>
+                                item.id === d.id ? { ...item, viewCount } : item,
+                              ),
+                            );
+                            setDatasetDetail((prev) =>
+                              prev && prev.id === d.id
+                                ? { ...prev, viewCount }
+                                : prev,
+                            );
+                          } catch {
+                            /* ignore */
+                          }
+                        })();
+                      }}
+                    />
+                  </motion.div>
+                ))}
+              </div>
             )}
-            {!isNarrow && <div style={{ width: 16, flexShrink: 0 }} aria-hidden />}
-            <motion.div
-              key="ds"
-              className="card workspace-panel"
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.45, ease }}
-              style={{
-                flex: 1,
-                minHeight: 0,
-                minWidth: 0,
-                background: panelBg,
-                borderRadius: 12,
-                boxShadow: cardShadow,
-                padding: 24,
-                overflow: "auto",
-              }}
-            >
-              <div style={{ marginBottom: 16 }}>
-                <div
-                  style={{
-                    fontFamily: SF_DISPLAY,
-                    fontSize: 21,
-                    fontWeight: 600,
-                    color: fg,
-                    letterSpacing: "0.23px",
-                    lineHeight: 1.19,
-                  }}
-                >
-                  {tx("home.tabDatasets")}
-                </div>
-                <div
-                  style={{
-                    fontFamily: SF_TEXT,
-                    fontSize: 13,
-                    color: fg3,
-                    marginTop: 4,
-                    letterSpacing: "-0.16px",
-                  }}
-                >
-                  {tx("home.datasetsCaption")}
-                </div>
-              </div>
 
+            {datasetsLoading && datasets.length === 0 && (
+              <div style={{ display: "flex", justifyContent: "center", padding: 24 }}>
+                <LoadingDots color="bg-current" />
+              </div>
+            )}
+
+            {datasetsTotal > PAGE_SIZE && (
               <div
-                className="flex flex-wrap items-center gap-3"
-                style={{ marginBottom: 16 }}
+                className="flex items-center justify-between flex-wrap gap-3"
+                style={{ marginTop: 16 }}
               >
-                <input
-                  type="search"
-                  value={datasetQuery}
-                  onChange={(e) => setDatasetQuery(e.target.value)}
-                  placeholder={tx("home.datasetsSearchPlaceholder")}
-                  className="workspace-input workspace-focusable"
-                  style={{
-                    fontFamily: SF_TEXT,
-                    fontSize: 14,
-                    color: fg,
-                    background: inputBg,
-                    border: `1px solid ${inputBorder}`,
-                    borderRadius: 12,
-                    padding: "8px 12px",
-                    minHeight: 36,
-                    minWidth: 200,
-                    flex: "1 1 220px",
-                    outline: "none",
-                  }}
-                />
                 <span style={{ fontFamily: SF_TEXT, fontSize: 13, color: fg3 }}>
-                  {tx("home.datasetsResultCount", { n: filteredDatasets.length })}
-                </span>
-                <div className="flex flex-wrap items-center gap-2">
-                  {(
-                    [
-                      ["name", tx("home.datasetsSortName")],
-                      ["samples", tx("home.datasetsSortSamples")],
-                      ["domain", tx("home.datasetsSortDomain")],
-                    ] as const
-                  ).map(([key, label]) => {
-                    const active = datasetSort === key;
-                    return (
-                      <button
-                        key={key}
-                        type="button"
-                        className="workspace-pill workspace-focusable"
-                        onClick={() => setDatasetSort(key)}
-                        style={{
-                          fontFamily: SF_TEXT,
-                          fontSize: 12,
-                          fontWeight: active ? 600 : 400,
-                          color: active ? accentFg : fg2,
-                          background: active ? accent : badgeBg,
-                          border: "none",
-                          borderRadius: 980,
-                          padding: "5px 12px",
-                          minHeight: 28,
-                          cursor: "pointer",
-                        }}
-                      >
-                        {label}
-                      </button>
-                    );
+                  {tx("home.pageSummary", {
+                    total: datasetsTotal,
+                    page: datasetsPage,
+                    size: PAGE_SIZE,
                   })}
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    className="workspace-pill workspace-focusable"
+                    disabled={datasetsPage <= 1}
+                    onClick={() => setDatasetsPage((p) => Math.max(1, p - 1))}
+                    style={{
+                      fontFamily: SF_TEXT,
+                      fontSize: 13,
+                      color: fg,
+                      background: badgeBg,
+                      border: "none",
+                      borderRadius: 980,
+                      padding: "5px 12px",
+                      minHeight: 30,
+                      cursor: datasetsPage <= 1 ? "default" : "pointer",
+                      opacity: datasetsPage <= 1 ? 0.5 : 1,
+                    }}
+                  >
+                    {tx("home.pagePrev")}
+                  </button>
+                  <span style={{ fontFamily: SF_MONO, fontSize: 12, color: fg }}>
+                    {datasetsPage} / {Math.max(1, Math.ceil(datasetsTotal / PAGE_SIZE))}
+                  </span>
+                  <button
+                    type="button"
+                    className="workspace-pill workspace-focusable"
+                    disabled={datasetsPage >= Math.ceil(datasetsTotal / PAGE_SIZE)}
+                    onClick={() =>
+                      setDatasetsPage((p) =>
+                        Math.min(Math.ceil(datasetsTotal / PAGE_SIZE), p + 1),
+                      )
+                    }
+                    style={{
+                      fontFamily: SF_TEXT,
+                      fontSize: 13,
+                      color: fg,
+                      background: badgeBg,
+                      border: "none",
+                      borderRadius: 980,
+                      padding: "5px 12px",
+                      minHeight: 30,
+                      cursor:
+                        datasetsPage >= Math.ceil(datasetsTotal / PAGE_SIZE)
+                          ? "default"
+                          : "pointer",
+                      opacity:
+                        datasetsPage >= Math.ceil(datasetsTotal / PAGE_SIZE) ? 0.5 : 1,
+                    }}
+                  >
+                    {tx("home.pageNext")}
+                  </button>
                 </div>
               </div>
+            )}
 
-              {datasetsError && (
-                <div style={{ fontFamily: SF_TEXT, fontSize: 14, color: error, marginBottom: 12 }}>
-                  {datasetsError}
-                </div>
-              )}
-
-              {filteredDatasets.length === 0 && !datasetsLoading ? (
-                <div className="workspace-empty">{tx("home.noDatasets")}</div>
-              ) : (
+            {datasetDetail && (
+              <div
+                role="dialog"
+                aria-modal="true"
+                onClick={() => setDatasetDetail(null)}
+                style={{
+                  position: "fixed",
+                  inset: 0,
+                  zIndex: 80,
+                  background: "rgba(0,0,0,0.36)",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  padding: 20,
+                }}
+              >
                 <div
+                  onClick={(e) => e.stopPropagation()}
                   style={{
-                    display: "grid",
-                    gridTemplateColumns: isNarrow
-                      ? "1fr"
-                      : "repeat(auto-fill, minmax(min(100%, 320px), 1fr))",
-                    gap: 16,
-                    alignItems: "stretch",
-                  }}
-                >
-                  {filteredDatasets.map((d, idx) => (
-                    <motion.div
-                      key={d.id}
-                      initial={{ opacity: 0, scale: 0.97 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{
-                        duration: 0.45,
-                        delay: Math.min(idx * 0.04, 0.24),
-                        ease,
-                      }}
-                      style={{ height: "100%", display: "flex" }}
-                    >
-                      <DatasetCard
-                        dataset={d}
-                        tokens={tokens}
-                        t={tx}
-                        onClick={() => {
-                          setDatasetDetail(d);
-                          void (async () => {
-                            try {
-                              const r = await evalGraphqlApi.recordDatasetView(d.id);
-                              const next = r.recordDatasetView;
-                              if (!next?.success) return;
-                              const viewCount =
-                                next.viewCount ?? (d.viewCount ?? 0) + 1;
-                              setDatasets((prev) =>
-                                prev.map((item) =>
-                                  item.id === d.id ? { ...item, viewCount } : item,
-                                ),
-                              );
-                              setDatasetDetail((prev) =>
-                                prev && prev.id === d.id
-                                  ? { ...prev, viewCount }
-                                  : prev,
-                              );
-                            } catch {
-                              /* ignore */
-                            }
-                          })();
-                        }}
-                      />
-                    </motion.div>
-                  ))}
-                </div>
-              )}
-
-              {datasetsLoading && datasets.length === 0 && (
-                <div style={{ display: "flex", justifyContent: "center", padding: 24 }}>
-                  <LoadingDots color="bg-current" />
-                </div>
-              )}
-
-              {datasetsTotal > PAGE_SIZE && (
-                <div
-                  className="flex items-center justify-between flex-wrap gap-3"
-                  style={{ marginTop: 16 }}
-                >
-                  <span style={{ fontFamily: SF_TEXT, fontSize: 13, color: fg3 }}>
-                    {tx("home.pageSummary", {
-                      total: datasetsTotal,
-                      page: datasetsPage,
-                      size: PAGE_SIZE,
-                    })}
-                  </span>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      className="workspace-pill workspace-focusable"
-                      disabled={datasetsPage <= 1}
-                      onClick={() => setDatasetsPage((p) => Math.max(1, p - 1))}
-                      style={{
-                        fontFamily: SF_TEXT,
-                        fontSize: 13,
-                        color: fg,
-                        background: badgeBg,
-                        border: "none",
-                        borderRadius: 980,
-                        padding: "5px 12px",
-                        minHeight: 30,
-                        cursor: datasetsPage <= 1 ? "default" : "pointer",
-                        opacity: datasetsPage <= 1 ? 0.5 : 1,
-                      }}
-                    >
-                      {tx("home.pagePrev")}
-                    </button>
-                    <span style={{ fontFamily: SF_MONO, fontSize: 12, color: fg }}>
-                      {datasetsPage} / {Math.max(1, Math.ceil(datasetsTotal / PAGE_SIZE))}
-                    </span>
-                    <button
-                      type="button"
-                      className="workspace-pill workspace-focusable"
-                      disabled={datasetsPage >= Math.ceil(datasetsTotal / PAGE_SIZE)}
-                      onClick={() =>
-                        setDatasetsPage((p) =>
-                          Math.min(Math.ceil(datasetsTotal / PAGE_SIZE), p + 1),
-                        )
-                      }
-                      style={{
-                        fontFamily: SF_TEXT,
-                        fontSize: 13,
-                        color: fg,
-                        background: badgeBg,
-                        border: "none",
-                        borderRadius: 980,
-                        padding: "5px 12px",
-                        minHeight: 30,
-                        cursor:
-                          datasetsPage >= Math.ceil(datasetsTotal / PAGE_SIZE)
-                            ? "default"
-                            : "pointer",
-                        opacity:
-                          datasetsPage >= Math.ceil(datasetsTotal / PAGE_SIZE) ? 0.5 : 1,
-                      }}
-                    >
-                      {tx("home.pageNext")}
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {datasetDetail && (
-                <div
-                  role="dialog"
-                  aria-modal="true"
-                  onClick={() => setDatasetDetail(null)}
-                  style={{
-                    position: "fixed",
-                    inset: 0,
-                    zIndex: 80,
-                    background: "rgba(0,0,0,0.36)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    padding: 20,
+                    width: "min(520px, 100%)",
+                    background: card,
+                    borderRadius: 12,
+                    boxShadow: cardShadow,
+                    padding: "16px 20px 18px",
                   }}
                 >
                   <div
-                    onClick={(e) => e.stopPropagation()}
                     style={{
-                      width: "min(520px, 100%)",
-                      background: card,
-                      borderRadius: 12,
-                      boxShadow: cardShadow,
-                      padding: "16px 20px 18px",
+                      fontFamily: SF_DISPLAY,
+                      fontSize: 21,
+                      fontWeight: 600,
+                      color: fg,
+                      letterSpacing: "0.23px",
+                      marginBottom: 12,
                     }}
                   >
-                    <div
-                      style={{
-                        fontFamily: SF_DISPLAY,
-                        fontSize: 21,
-                        fontWeight: 600,
-                        color: fg,
-                        letterSpacing: "0.23px",
-                        marginBottom: 12,
-                      }}
-                    >
-                      {datasetDetail.name}
-                    </div>
-                    <div
-                      className="flex items-start justify-between gap-2"
-                      style={{ marginBottom: 12 }}
-                    >
-                      <div className="flex flex-wrap gap-1.5" style={{ flex: 1 }}>
-                        <span
-                          style={{
-                            fontFamily: SF_MONO,
-                            fontSize: 12,
-                            fontWeight: 600,
-                            color: fg2,
-                            background: badgeBg,
-                            borderRadius: 980,
-                            padding: "4px 10px",
-                          }}
-                        >
-                          v{datasetDetail.version}
-                        </span>
-                        <span
-                          style={{
-                            fontFamily: SF_TEXT,
-                            fontSize: 12,
-                            fontWeight: 600,
-                            color: fg2,
-                            background: badgeBg,
-                            borderRadius: 980,
-                            padding: "4px 10px",
-                          }}
-                        >
-                          {tx(domainI18nKey(datasetDetail.domain)) ===
-                          tx("home.domain.unknown")
-                            ? datasetDetail.domain
-                            : tx(domainI18nKey(datasetDetail.domain))}
-                        </span>
-                      </div>
-                      {datasetDetail.isNew && (
-                        <span
-                          style={{
-                            fontFamily: SF_TEXT,
-                            fontSize: 12,
-                            fontWeight: 600,
-                            color: accentFg,
-                            background: accent,
-                            borderRadius: 980,
-                            padding: "4px 10px",
-                          }}
-                        >
-                          {tx("home.datasetNewBadge")}
-                        </span>
-                      )}
-                    </div>
-                    <div style={{ fontFamily: SF_MONO, fontSize: 12, color: fg3, marginBottom: 10 }}>
-                      {datasetDetail.snapshot}
-                    </div>
-                    <div
-                      style={{
-                        fontFamily: SF_TEXT,
-                        fontSize: 14,
-                        color: fg2,
-                        letterSpacing: "-0.22px",
-                        lineHeight: 1.5,
-                        marginBottom: 14,
-                      }}
-                    >
-                      {datasetDetail.description}
-                    </div>
-                    <div
-                      style={{
-                        display: "grid",
-                        gridTemplateColumns: "1fr 1fr 1fr",
-                        gap: 8,
-                        alignItems: "center",
-                        fontFamily: SF_TEXT,
-                        fontSize: 13,
-                        color: fg3,
-                        marginBottom: 16,
-                      }}
-                    >
-                      <span>
-                        {tx("home.samples", {
-                          count: formatCount(datasetDetail.sampleCount),
-                        })}
-                      </span>
-                      <span className="inline-flex items-center justify-center gap-1.5">
-                        <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                          <path d="M2.5 12s3.5-7 9.5-7 9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" />
-                          <circle cx="12" cy="12" r="3" />
-                        </svg>
-                        {formatCount(datasetDetail.viewCount ?? 0)}
-                      </span>
-                      <span className="inline-flex items-center justify-end gap-1.5">
-                        <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                          <circle cx="12" cy="12" r="9" />
-                          <path d="M12 7v5l3 2" />
-                        </svg>
-                        {formatDatasetDate(
-                          datasetDetail.updatedAt || datasetDetail.createdAt,
-                        )}
-                      </span>
-                    </div>
-                    <div className="flex justify-end gap-2">
-                      <button
-                        type="button"
-                        className="workspace-pill workspace-focusable"
-                        onClick={() => setDatasetDetail(null)}
+                    {datasetDetail.name}
+                  </div>
+                  <div
+                    className="flex items-start justify-between gap-2"
+                    style={{ marginBottom: 12 }}
+                  >
+                    <div className="flex flex-wrap gap-1.5" style={{ flex: 1 }}>
+                      <span
                         style={{
-                          fontFamily: SF_TEXT,
-                          fontSize: 13,
-                          color: fg,
+                          fontFamily: SF_MONO,
+                          fontSize: 12,
+                          fontWeight: 600,
+                          color: fg2,
                           background: badgeBg,
-                          border: "none",
                           borderRadius: 980,
-                          padding: "7px 16px",
-                          minHeight: 34,
-                          cursor: "pointer",
+                          padding: "4px 10px",
                         }}
                       >
-                        {tx("common.close")}
-                      </button>
-                      <Link
-                        href={`${AUTH_BASE}/login`}
-                        className="workspace-pill workspace-focusable"
+                        v{datasetDetail.version}
+                      </span>
+                      <span
                         style={{
                           fontFamily: SF_TEXT,
-                          fontSize: 13,
+                          fontSize: 12,
+                          fontWeight: 600,
+                          color: fg2,
+                          background: badgeBg,
+                          borderRadius: 980,
+                          padding: "4px 10px",
+                        }}
+                      >
+                        {tx(domainI18nKey(datasetDetail.domain)) ===
+                        tx("home.domain.unknown")
+                          ? datasetDetail.domain
+                          : tx(domainI18nKey(datasetDetail.domain))}
+                      </span>
+                    </div>
+                    {datasetDetail.isNew && (
+                      <span
+                        style={{
+                          fontFamily: SF_TEXT,
+                          fontSize: 12,
                           fontWeight: 600,
                           color: accentFg,
                           background: accent,
-                          border: "none",
                           borderRadius: 980,
-                          padding: "7px 16px",
-                          minHeight: 34,
-                          display: "inline-flex",
-                          alignItems: "center",
+                          padding: "4px 10px",
                         }}
                       >
-                        {tx("dashboard.loginCta")}
-                      </Link>
-                    </div>
+                        {tx("home.datasetNewBadge")}
+                      </span>
+                    )}
+                  </div>
+                  <div style={{ fontFamily: SF_MONO, fontSize: 12, color: fg3, marginBottom: 10 }}>
+                    {datasetDetail.snapshot}
+                  </div>
+                  <div
+                    style={{
+                      fontFamily: SF_TEXT,
+                      fontSize: 14,
+                      color: fg2,
+                      letterSpacing: "-0.22px",
+                      lineHeight: 1.5,
+                      marginBottom: 14,
+                    }}
+                  >
+                    {datasetDetail.description}
+                  </div>
+                  <div
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns: "1fr 1fr 1fr",
+                      gap: 8,
+                      alignItems: "center",
+                      fontFamily: SF_TEXT,
+                      fontSize: 13,
+                      color: fg3,
+                      marginBottom: 16,
+                    }}
+                  >
+                    <span>
+                      {tx("home.samples", {
+                        count: formatCount(datasetDetail.sampleCount),
+                      })}
+                    </span>
+                    <span className="inline-flex items-center justify-center gap-1.5">
+                      <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        <path d="M2.5 12s3.5-7 9.5-7 9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                      {formatCount(datasetDetail.viewCount ?? 0)}
+                    </span>
+                    <span className="inline-flex items-center justify-end gap-1.5">
+                      <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7v5l3 2" />
+                      </svg>
+                      {formatDatasetDate(
+                        datasetDetail.updatedAt || datasetDetail.createdAt,
+                      )}
+                    </span>
+                  </div>
+                  <div className="flex justify-end gap-2">
+                    <button
+                      type="button"
+                      className="workspace-pill workspace-focusable"
+                      onClick={() => setDatasetDetail(null)}
+                      style={{
+                        fontFamily: SF_TEXT,
+                        fontSize: 13,
+                        color: fg,
+                        background: badgeBg,
+                        border: "none",
+                        borderRadius: 980,
+                        padding: "7px 16px",
+                        minHeight: 34,
+                        cursor: "pointer",
+                      }}
+                    >
+                      {tx("common.close")}
+                    </button>
+                    <Link
+                      href={`${AUTH_BASE}/login`}
+                      className="workspace-pill workspace-focusable"
+                      style={{
+                        fontFamily: SF_TEXT,
+                        fontSize: 13,
+                        fontWeight: 600,
+                        color: accentFg,
+                        background: accent,
+                        border: "none",
+                        borderRadius: 980,
+                        padding: "7px 16px",
+                        minHeight: 34,
+                        display: "inline-flex",
+                        alignItems: "center",
+                      }}
+                    >
+                      {tx("dashboard.loginCta")}
+                    </Link>
                   </div>
                 </div>
-              )}
-            </motion.div>
-          </div>
+              </div>
+            )}
+          </FilterSplit>
         )}
       </main>
     </div>

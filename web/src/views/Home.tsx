@@ -43,15 +43,12 @@ import { getTokens, SF_DISPLAY, SF_TEXT, SF_MONO } from "@/utils/tokens";
 import { vendorBrandColor } from "@/utils/vendorLogos";
 import { accessI18nKey, domainI18nKey } from "@/utils/domainLabels";
 import {
-  DATASET_TAG_DIMS,
-  DATASET_TAG_DIM_I18N,
-  DATASET_TAG_OPTIONS,
   datasetMatchesTags,
   emptyDatasetTagSelection,
   resolveDatasetTags,
-  toggleTagInDim,
-  type DatasetTagDim,
 } from "@/utils/datasetTaxonomy";
+import { FilterSplit, FilterToggle, useFilterPanel } from "@/components/filters/FilterSplit";
+import { DatasetHeader, DatasetTagPicker, DatasetEmpty } from "@/components/datasets/DatasetTags";
 
 
 const ease = [0.25, 0.4, 0.25, 1] as [number, number, number, number];
@@ -250,11 +247,6 @@ const GRAPH_LEFT_MAX = 360;
 const GRAPH_RIGHT_MIN = 220;
 const GRAPH_RIGHT_MAX = 440;
 const GRAPH_WIDTHS_KEY = "id009-graph-panel-widths";
-const TAG_SIDEBAR_DEFAULT = 240;
-const TAG_SIDEBAR_MIN = 176;
-const TAG_SIDEBAR_MAX = 360;
-const TAG_SIDEBAR_WIDTH_KEY = "id009-tag-sidebar-width";
-
 const Card = ({
   children,
   className = "",
@@ -679,10 +671,6 @@ export default function Home() {
   const [lbFrontier, setLbFrontier] = useState("");
   const [lbDimension, setLbDimension] = useState("");
   const [lbQuery, setLbQuery] = useState("");
-  const [showTagSidebar, setShowTagSidebar] = useState(false);
-  const [tagSidebarWidth, setTagSidebarWidth] = useState(TAG_SIDEBAR_DEFAULT);
-  const tagSidebarWidthRef = useRef(TAG_SIDEBAR_DEFAULT);
-  const tagSidebarDragRef = useRef<{ startX: number; startWidth: number } | null>(null);
 
   const tabs = useMemo(
     () => [
@@ -732,28 +720,13 @@ export default function Home() {
         graphWidthsRef.current.right = right;
       }
     } catch {}
-    try {
-      const raw = localStorage.getItem(TAG_SIDEBAR_WIDTH_KEY);
-      if (!raw) return;
-      const n = Number(raw);
-      if (!Number.isFinite(n)) return;
-      const w = Math.min(TAG_SIDEBAR_MAX, Math.max(TAG_SIDEBAR_MIN, n));
-      setTagSidebarWidth(w);
-      tagSidebarWidthRef.current = w;
-    } catch {}
   }, []);
 
   useEffect(() => {
     const clampSidebarsToViewport = (vw: number) => {
       // 侧栏宽度相对视口封顶，避免中等宽度桌面被固定 px 撑出横向滚动
-      const maxTag = Math.min(TAG_SIDEBAR_MAX, Math.max(TAG_SIDEBAR_MIN, Math.floor(vw * 0.26)));
       const maxLeft = Math.min(GRAPH_LEFT_MAX, Math.max(GRAPH_LEFT_MIN, Math.floor(vw * 0.26)));
       const maxRight = Math.min(GRAPH_RIGHT_MAX, Math.max(GRAPH_RIGHT_MIN, Math.floor(vw * 0.3)));
-      setTagSidebarWidth((w) => {
-        const next = Math.min(w, maxTag);
-        tagSidebarWidthRef.current = next;
-        return next;
-      });
       setGraphLeftWidth((w) => {
         const next = Math.min(w, maxLeft);
         graphWidthsRef.current.left = next;
@@ -810,15 +783,6 @@ export default function Home() {
         }
         return;
       }
-      const tagDrag = tagSidebarDragRef.current;
-      if (tagDrag) {
-        const next = Math.min(
-          TAG_SIDEBAR_MAX,
-          Math.max(TAG_SIDEBAR_MIN, tagDrag.startWidth + (e.clientX - tagDrag.startX)),
-        );
-        tagSidebarWidthRef.current = next;
-        setTagSidebarWidth(next);
-      }
     };
     const onUp = () => {
       if (graphDragRef.current) {
@@ -836,14 +800,6 @@ export default function Home() {
         } catch {}
         return;
       }
-      if (tagSidebarDragRef.current) {
-        tagSidebarDragRef.current = null;
-        document.body.style.cursor = "";
-        document.body.style.userSelect = "";
-        try {
-          localStorage.setItem(TAG_SIDEBAR_WIDTH_KEY, String(tagSidebarWidthRef.current));
-        } catch {}
-      }
     };
     window.addEventListener("mousemove", onMove);
     window.addEventListener("mouseup", onUp);
@@ -859,16 +815,6 @@ export default function Home() {
       side,
       startX: e.clientX,
       startWidth: side === "left" ? graphWidthsRef.current.left : graphWidthsRef.current.right,
-    };
-    document.body.style.cursor = "col-resize";
-    document.body.style.userSelect = "none";
-  }, []);
-
-  const beginTagSidebarResize = useCallback((e: React.MouseEvent) => {
-    e.preventDefault();
-    tagSidebarDragRef.current = {
-      startX: e.clientX,
-      startWidth: tagSidebarWidthRef.current,
     };
     document.body.style.cursor = "col-resize";
     document.body.style.userSelect = "none";
@@ -2952,10 +2898,19 @@ export default function Home() {
     [graphData.points],
   );
 
+  const boardPanel = useFilterPanel("leaderboard", [lbDimension, lbVendor, lbAccess, lbFrontier].filter(Boolean).length);
+  const datasetPanel = useFilterPanel("datasets", Object.values(datasetTagSel).flat().length);
+  function resetBoardSidebar() {
+    if (lbDimension) setLbSort("score");
+    setLbDimension("");
+    setLbVendor("");
+    setLbAccess("");
+    setLbFrontier("");
+  }
+
   const leaderboardTagSidebar = (
     <TagFilterSidebar
       tokens={t}
-      title={tx("home.panelFilters")}
       groups={[
         scopeGroup(graphData.points, tx, lbDimension, (id) => {
           setLbDimension(id);
@@ -2996,54 +2951,12 @@ export default function Home() {
   );
 
   const datasetsTagSidebar = (
-    <TagFilterSidebar
-      tokens={t}
-      title={tx("home.panelTags")}
-      groups={DATASET_TAG_DIMS.map((dim: DatasetTagDim) => ({
-        id: dim,
-        title: tx(DATASET_TAG_DIM_I18N[dim]),
-        clearAllLabel: tx("home.all"),
-        selectedIds: datasetTagSel[dim],
-        onToggle: (id: string) =>
-          setDatasetTagSel((prev) => toggleTagInDim(prev, dim, id)),
-        onClearAll: () =>
-          setDatasetTagSel((prev) => ({ ...prev, [dim]: [] })),
-        options: DATASET_TAG_OPTIONS[dim].map((opt) => ({
-          id: opt.id,
-          label: tx(opt.i18nKey),
-        })),
-      }))}
-      footer={
-        <button
-          type="button"
-          className="workspace-pill workspace-focusable"
-          onClick={() => setDatasetTagSel(emptyDatasetTagSelection())}
-          style={{
-            fontFamily: SF_TEXT,
-            fontSize: 13,
-            fontWeight: 500,
-            color: fg,
-            background: "transparent",
-            border: `1px solid ${accent}`,
-            borderRadius: 980,
-            padding: "7px 16px",
-            minHeight: 34,
-            cursor: "pointer",
-            width: "100%",
-          }}
-        >
-          {tx("home.dsTag.reset")}
-        </button>
-      }
-    />
+    <DatasetTagPicker selected={datasetTagSel} onChange={setDatasetTagSel} />
   );
 
   const datasetsPanel = (
     <div>
-      <div className="workspace-panel-header">
-        <div className="workspace-panel-title">{tx("home.tabDatasets")}</div>
-        <div className="workspace-panel-caption">{tx("home.datasetsCaption")}</div>
-      </div>
+      <DatasetHeader />
 
       <div
         style={{
@@ -3062,8 +2975,11 @@ export default function Home() {
           placeholder={tx("home.datasetsSearchPlaceholder")}
           style={{ ...inputBaseStyle(fg, inputBg, inputBorder), maxWidth: 360, flex: "1 1 220px" }}
         />
-        <span className="workspace-panel-caption" style={{ marginTop: 0 }}>
-          {tx("home.datasetsResultCount", { n: filteredDatasets.length })}
+        <span className="workspace-panel-caption" role="status" style={{ marginTop: 0 }}>
+          {!datasetsLoading && !datasetsError && tx(
+            datasetsTotal > PAGE_SIZE ? "home.dsTag.pageCount" : "home.datasetsResultCount",
+            { n: filteredDatasets.length },
+          )}
         </span>
       </div>
 
@@ -3104,25 +3020,19 @@ export default function Home() {
       {datasetsError && (
         <div style={{ fontFamily: SF_TEXT, fontSize: "14px", color: error, marginBottom: "12px" }}>{datasetsError}</div>
       )}
-      {filteredDatasets.length === 0 && !datasetsLoading ? (
-        <EmptyState
-          icon={
-            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
-              <ellipse cx="12" cy="6" rx="7" ry="2.5" />
-              <path d="M5 6v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6" />
-              <path d="M5 12v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6" />
-            </svg>
-          }
-        >
-          {tx("home.noDatasets")}
-        </EmptyState>
+      {filteredDatasets.length === 0 ? (
+        !datasetsLoading && !datasetsError && (
+          <DatasetEmpty
+            filtered={Object.values(datasetTagSel).some(ids => ids.length > 0)}
+            query={datasetQuery}
+            clearQuery={() => setDatasetQuery("")}
+          />
+        )
       ) : (
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: isNarrow
-              ? "1fr"
-              : "repeat(auto-fill, minmax(min(100%, 320px), 1fr))",
+            gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 320px), 1fr))",
             gap: GRID_GAP,
             alignItems: "stretch",
           }}
@@ -3229,6 +3139,8 @@ export default function Home() {
             )}
             <img src="/openprobe.png" alt="logo" style={{ width: 22, height: 22 }} />
             <span style={{ fontFamily: SF_DISPLAY, fontSize: "17px", fontWeight: 600, color: fg, letterSpacing: "-0.374px", whiteSpace: "nowrap" }}>{tx("home.brand")}</span>
+            {activeTab === "leaderboard" && <FilterToggle panel={boardPanel} />}
+            {activeTab === "datasets" && <FilterToggle panel={datasetPanel} />}
           </div>
 
           {!isNarrow && (
@@ -3391,146 +3303,47 @@ export default function Home() {
             style={{ height: "100%", minHeight: 0, minWidth: 0, width: "100%", maxWidth: "100%" }}
           >
             {activeTab === "leaderboard" && (
-              <div
-                className={isNarrow ? "h-full workspace-page--scroll" : "h-full min-h-0 overflow-hidden"}
-                style={{ position: "relative" }}
-              >
-                <div className={`workspace-page${isNarrow ? "" : " workspace-page--fill"}`}>
-                  {isNarrow && (
-                    <div style={{ marginBottom: SPACE[3], flexShrink: 0 }}>
-                      <PillButton
-                        small
-                        fg={fg}
-                        fg3={fg3}
-                        accent={accent}
-                        accentFg={accentFg}
-                        divider={divider}
-                        onClick={() => setShowTagSidebar((v) => !v)}
-                      >
-                        {showTagSidebar ? tx("home.collapseFilter") : tx("home.expandFilter")}
-                      </PillButton>
-                    </div>
-                  )}
-                  <div
-                    className={isNarrow ? "workspace-split workspace-split--stack" : "workspace-split"}
-                  >
-                    {(!isNarrow || showTagSidebar) && (
-                      <div
-                        style={{
-                          width: isNarrow ? "100%" : tagSidebarWidth,
-                          flexShrink: 0,
-                          minWidth: 0,
-                          height: isNarrow ? undefined : "100%",
-                          display: "flex",
-                          flexDirection: "column",
-                        }}
-                      >
-                        <Card
-                          bg={panelBg}
-                          shadow="var(--op-board-shadow)"
-                          noPadding
-                          style={{ height: isNarrow ? undefined : "100%", minHeight: 0, flex: 1 }}
-                        >
-                          <div
-                            style={{
-                              padding: PANEL_PAD,
-                              height: isNarrow ? undefined : "100%",
-                              boxSizing: "border-box",
-                              display: "flex",
-                              flexDirection: "column",
-                            }}
-                          >
-                            {leaderboardTagSidebar}
-                          </div>
-                        </Card>
-                      </div>
-                    )}
-
-                    {!isNarrow && (
-                      <ColResizeHandle
-                        divider={divider}
-                        accent={accent}
-                        label={tx("home.resizeFilter")}
-                        onMouseDown={beginTagSidebarResize}
-                      />
-                    )}
-
+              <div className="workspace-page workspace-page--fill" style={{ position: "relative" }}>
+                <FilterSplit panel={boardPanel} sidebar={leaderboardTagSidebar} reset={resetBoardSidebar}>
+                  <LeaderboardOverview
+                    dimension={lbDimension}
+                    onDimension={setLbDimension}
+                    loadFailed={!!graphError}
+                    onOpenCompare={() => setShowCompare(true)}
+                    points={graphData.points}
+                    tokens={t}
+                    t={tx}
+                    loading={graphLoading}
+                    showInlineFilters={false}
+                    sort={lbSort}
+                    onSortChange={setLbSort}
+                    vendorFilter={lbVendor}
+                    onVendorFilterChange={setLbVendor}
+                    accessFilter={lbAccess}
+                    onAccessFilterChange={setLbAccess}
+                    frontierFilter={lbFrontier}
+                    onFrontierFilterChange={setLbFrontier}
+                    query={lbQuery}
+                    onQueryChange={setLbQuery}
+                    todayBestName={graphData.todayBestName}
+                    selectedModelId={selectedPoint?.modelId}
+                    onSelect={setSelectedPoint}
+                    compareIds={compareList.map((p) => p.modelId)}
+                    onToggleCompare={toggleCompare}
+                  />
+                  {graphError && (
                     <div
-                      className="workspace-split__pane workspace-split__pane--grow"
                       style={{
-                        width: isNarrow ? "100%" : undefined,
-                        height: isNarrow ? undefined : "100%",
+                        fontFamily: SF_TEXT,
+                        fontSize: 13,
+                        color: error,
+                        marginTop: 12,
                       }}
                     >
-                      <Card
-                        bg={panelBg}
-                        shadow="var(--op-board-shadow)"
-                        noPadding
-                        style={{
-                          height: isNarrow ? undefined : "100%",
-                          minHeight: 0,
-                          flex: 1,
-                          display: "flex",
-                          flexDirection: "column",
-                          minWidth: 0,
-                          maxWidth: "100%",
-                        }}
-                      >
-                        <div
-                          style={{
-                            padding: isNarrow ? 12 : PANEL_PAD,
-                            height: isNarrow ? undefined : "100%",
-                            boxSizing: "border-box",
-                            overflow: "auto",
-                            minHeight: 0,
-                            minWidth: 0,
-                            maxWidth: "100%",
-                          }}
-                        >
-                          <LeaderboardOverview
-                            dimension={lbDimension}
-                            onDimension={setLbDimension}
-                            loadFailed={!!graphError}
-                            onOpenCompare={() => setShowCompare(true)}
-                            points={graphData.points}
-                            tokens={t}
-                            t={tx}
-                            loading={graphLoading}
-                            showInlineFilters={false}
-                            sort={lbSort}
-                            onSortChange={setLbSort}
-                            vendorFilter={lbVendor}
-                            onVendorFilterChange={setLbVendor}
-                            accessFilter={lbAccess}
-                            onAccessFilterChange={setLbAccess}
-                            frontierFilter={lbFrontier}
-                            onFrontierFilterChange={setLbFrontier}
-                            query={lbQuery}
-                            onQueryChange={setLbQuery}
-                            todayBestName={graphData.todayBestName}
-                            selectedModelId={selectedPoint?.modelId}
-                            onSelect={setSelectedPoint}
-                            compareIds={compareList.map((p) => p.modelId)}
-                            onToggleCompare={toggleCompare}
-                          />
-                          {graphError && (
-                            <div
-                              style={{
-                                fontFamily: SF_TEXT,
-                                fontSize: 13,
-                                color: error,
-                                marginTop: 12,
-                              }}
-                            >
-                              {graphError}
-                            </div>
-                          )}
-                        </div>
-                      </Card>
+                      {graphError}
                     </div>
-                  </div>
-                </div>
-
+                  )}
+                </FilterSplit>
                 <AnimatePresence>
                   {selectedPoint && (
                     <>
@@ -3778,103 +3591,11 @@ export default function Home() {
             )}
 
             {activeTab === "datasets" && (
-              <div className={isNarrow ? "h-full workspace-page--scroll" : "h-full min-h-0 overflow-hidden"}>
-                <div className={`workspace-page${isNarrow ? "" : " workspace-page--fill"}`}>
-                  {isNarrow && (
-                    <div style={{ marginBottom: SPACE[3], flexShrink: 0 }}>
-                      <PillButton
-                        small
-                        fg={fg}
-                        fg3={fg3}
-                        accent={accent}
-                        accentFg={accentFg}
-                        divider={divider}
-                        onClick={() => setShowTagSidebar((v) => !v)}
-                      >
-                        {showTagSidebar ? tx("home.collapseFilter") : tx("home.expandFilter")}
-                      </PillButton>
-                    </div>
-                  )}
-                  <div className={isNarrow ? "workspace-split workspace-split--stack" : "workspace-split"}>
-                    {(!isNarrow || showTagSidebar) && (
-                      <div
-                        style={{
-                          width: isNarrow ? "100%" : tagSidebarWidth,
-                          flexShrink: 0,
-                          minWidth: 0,
-                          height: isNarrow ? undefined : "100%",
-                          display: "flex",
-                          flexDirection: "column",
-                        }}
-                      >
-                        <Card
-                          bg={panelBg}
-                          shadow={shadow}
-                          noPadding
-                          style={{ height: isNarrow ? undefined : "100%", minHeight: 0, flex: 1 }}
-                        >
-                          <div
-                            style={{
-                              padding: PANEL_PAD,
-                              height: isNarrow ? undefined : "100%",
-                              boxSizing: "border-box",
-                              display: "flex",
-                              flexDirection: "column",
-                            }}
-                          >
-                            {datasetsTagSidebar}
-                          </div>
-                        </Card>
-                      </div>
-                    )}
-
-                    {!isNarrow && (
-                      <ColResizeHandle
-                        divider={divider}
-                        accent={accent}
-                        label={tx("home.resizeFilter")}
-                        onMouseDown={beginTagSidebarResize}
-                      />
-                    )}
-
-                    <div
-                      className="workspace-split__pane workspace-split__pane--grow"
-                      style={{
-                        width: isNarrow ? "100%" : undefined,
-                        height: isNarrow ? undefined : "100%",
-                      }}
-                    >
-                      <Card
-                        bg={panelBg}
-                        shadow={shadow}
-                        noPadding
-                        style={{
-                          height: isNarrow ? undefined : "100%",
-                          minHeight: 0,
-                          flex: 1,
-                          display: "flex",
-                          flexDirection: "column",
-                          minWidth: 0,
-                          maxWidth: "100%",
-                        }}
-                      >
-                        <div
-                          style={{
-                            padding: PANEL_PAD,
-                            height: isNarrow ? undefined : "100%",
-                            boxSizing: "border-box",
-                            overflow: "auto",
-                            minHeight: 0,
-                            minWidth: 0,
-                            maxWidth: "100%",
-                          }}
-                        >
-                          {datasetsPanel}
-                        </div>
-                      </Card>
-                    </div>
-                  </div>
-                </div>
+              <div className="workspace-page workspace-page--fill">
+                <FilterSplit panel={datasetPanel} sidebar={datasetsTagSidebar}
+                  reset={() => setDatasetTagSel(emptyDatasetTagSelection())}>
+                  {datasetsPanel}
+                </FilterSplit>
               </div>
             )}
           </motion.div>

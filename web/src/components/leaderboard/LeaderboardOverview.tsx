@@ -192,12 +192,6 @@ export default function LeaderboardOverview(props: BoardProps) {
           {t("board.failed")}
         </p>
       )}
-      {(dimension || !!conditions.length) && (
-        <div className="op-line op-filters">
-          <b>{filters}</b>
-          <button onClick={reset}>{t("board.reset")} ×</button>
-        </div>
-      )}
       {best && (
         <section className="op-hero">
           <Ribbon />

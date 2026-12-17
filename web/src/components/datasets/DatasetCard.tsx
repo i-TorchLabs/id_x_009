@@ -117,7 +117,7 @@ export default function DatasetCard({
   onClick,
   asDiv = false,
 }: DatasetCardProps) {
-  const { fg, fg2, fg3, badgeBg, card, surface1, shadow, isDark } = tokens;
+  const { fg, fg2, fg3, badgeBg, card, surface1, isDark } = tokens;
   const panelBg = isDark ? surface1 : card;
   const newColor = isDark ? "#f87171" : "#dc2626";
 
@@ -221,7 +221,7 @@ export default function DatasetCard({
     <div
       style={{
         background: panelBg,
-        boxShadow: shadow,
+        boxShadow: "var(--op-board-shadow)",
         borderRadius: 12,
         height: "100%",
         display: "flex",

@@ -29,7 +29,6 @@ export type TagFilterGroup = {
 
 export interface TagFilterSidebarProps {
   tokens: DesignTokens;
-  title: string;
   groups: TagFilterGroup[];
   footer?: React.ReactNode;
 }
@@ -58,7 +57,6 @@ function chipStyle(
 
 export default function TagFilterSidebar({
   tokens,
-  title,
   groups,
   footer,
 }: TagFilterSidebarProps) {
@@ -69,14 +67,10 @@ export default function TagFilterSidebar({
       style={{
         display: "flex",
         flexDirection: "column",
-        height: "100%",
+        flex: 1,
         minHeight: 0,
       }}
     >
-      <div className="workspace-panel-header" style={{ marginBottom: 16, flexShrink: 0 }}>
-        <div className="workspace-panel-title">{title}</div>
-      </div>
-
       <div
         style={{
           flex: 1,

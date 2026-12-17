@@ -90,16 +90,6 @@
   color: var(--error);
   margin-bottom: 12px;
 }
-.op-filters {
-  padding: 0 2px 14px;
-  font-size: 13px;
-  color: var(--fg-2);
-  overflow-wrap: anywhere;
-}
-.op-filters button {
-  flex: none;
-  color: var(--muted);
-}
 .op-board .op-empty {
   display: flex;
   gap: 12px;
@@ -1176,14 +1166,18 @@
     font-size: 11px;
   }
 }
-@media (max-width: 1023px) {
-  [data-filter="dimension"] button {
-    flex: 1 0 27%;
+@container filters (min-width: 280px) {
+  .op-panel-drawer [data-filter="dimension"] button {
+    flex: 1 0 45%;
     justify-content: center;
     gap: 6px;
     padding: 6px !important;
+    min-height: 40px !important;
   }
-  [data-filter="dimension"] button svg {
+  .op-panel-drawer [data-filter="dimension"]:lang(zh) button {
+    flex-basis: 29%;
+  }
+  .op-panel-drawer [data-filter="dimension"] button svg {
     width: 14px;
   }
 }
