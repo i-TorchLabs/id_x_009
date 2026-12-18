@@ -21,6 +21,8 @@ id_x_009-db       (127.0.0.1:5432, docker.io/pgvector/pgvector:pg18)
 
 ## 快速开始
 
+已部署的标准 Podman 站点可在仓库根目录执行 `./ops/up.sh --web-only` 发布已提交的前端。维护者也可一次性启用 master 定时检查。参见[前端发布与回退](web-release.md)。
+
 ```bash
 cd x_models/id_x_009/ops
 cp .env.example .env       # 设置 POSTGRES_PASSWORD（及可选 ID009_LLM_*）

@@ -10,12 +10,27 @@
 #
 # 用法：
 #   bash up.sh            # 首次构建镜像并启动（幂等，已存在则跳过）
-#   bash up.sh --build    # 强制重建 service / web 镜像后启动
+#   bash up.sh --build    # 强制重建镜像，运行中的标准 Web 会执行受检切换
+#   bash up.sh --web-only # 只发布当前提交的前端，不加载 .env
+#   bash up.sh --web-status | --web-rollback | --install-web-timer
 # ====================================================================
 set -euo pipefail
 cd "$(dirname "$0")"
 
 PROJECT_NAME="id_x_009"
+
+# Handle these before reading .env, building service, or touching the rest of the pod.
+case "${1:-}" in
+  --web-only) action=publish ;;
+  --web-status) action=status ;;
+  --web-rollback) action=rollback ;;
+  --install-web-timer) exec bash ./install_web_timer.sh "${POD_PORT:-8009}" ;;
+  ""|--build) action="" ;;
+  *) echo "未知参数 $1" >&2; exit 2 ;;
+esac
+if [ -n "$action" ]; then
+  exec python3 -I ./web_release.py "$action" --port "${POD_PORT:-8009}"
+fi
 
 # ============================================
 # 0. 前置检查与配置加载
@@ -88,11 +103,17 @@ if [ "${1:-}" = "--build" ] \
    || ! podman image exists "${WEB_IMAGE}"; then
   echo "[up] 构建 service 镜像..."
   podman build --format docker -t "${SERVICE_IMAGE}" -f Dockerfile.service ../../../
-  echo "[up] 构建 web 镜像..."
-  podman build --format docker -t "${WEB_IMAGE}" -f ../web/Dockerfile \
-    --build-arg NEXT_PUBLIC_BASE_URL="" \
-    --build-arg NEXT_PUBLIC_SUB_VERSION="/b/id_x_009/graphql" \
-    ../web
+  if [ "${1:-}" = "--build" ] && podman container exists "${PROJECT_NAME}-web"; then
+    # Rebuilding a tag alone leaves a running container on its previous image.
+    echo "[up] 检查并重新发布 Web 前端..."
+    python3 -I ./web_release.py rebuild --port "${POD_PORT}"
+  else
+    echo "[up] 构建 web 镜像..."
+    podman build --format docker -t "${WEB_IMAGE}" -f ../web/Dockerfile \
+      --build-arg NEXT_PUBLIC_BASE_URL="" \
+      --build-arg NEXT_PUBLIC_SUB_VERSION="/b/id_x_009/graphql" \
+      ../web
+  fi
 fi
 
 # ============================================
@@ -237,7 +258,7 @@ if ! podman container exists "${PROJECT_NAME}-web"; then
     "${WEB_IMAGE}"
   echo "[up] ${PROJECT_NAME}-web 已启动（TZ=${TZ_VALUE}）"
 else
-  echo "[up] ${PROJECT_NAME}-web 已存在，跳过"
+  echo "[up] ${PROJECT_NAME}-web 已存在，保留当前实例"
 fi
 
 # -- haproxy --

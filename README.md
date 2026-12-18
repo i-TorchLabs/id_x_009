@@ -271,6 +271,8 @@ cp .env.example .env
 
 ### 9.3 运行 (Run)
 
+已部署的标准 Podman 站点可在仓库根目录执行 `./ops/up.sh --web-only` 发布已提交的前端。维护者也可一次性启用 master 定时检查。参见[前端发布与回退](docs/web-release.md)。
+
 ```bash
 # 一键启动（镜像不存在时自动构建；已存在则幂等跳过）
 ./up.sh
