@@ -6,6 +6,7 @@ import secrets
 import threading
 import time
 from collections import defaultdict, deque
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Deque, Dict, List, Optional, Tuple
@@ -15,7 +16,7 @@ from zoneinfo import ZoneInfo
 import bcrypt
 
 from sqlalchemy import delete, func, select
-from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.orm import selectinload
 
 from utils.log_util import get_request_id, logger
@@ -1183,6 +1184,45 @@ async def _run_task_with_own_engine(task_id: int) -> None:
         await engine.dispose()
 
 
+_PAUSE_POLL_SECONDS = 1.0
+
+
+class _TaskStopped(Exception):
+    """Task was deleted or another state transition ended this run."""
+
+
+async def _lock_running_task(session: AsyncSession, task_id: int) -> None:
+    """Return with the row locked for one transition, never sleep with a lock.
+
+    Read the status column directly: another worker can pause/resume the task
+    while the runner's ORM instance still says Running.
+    """
+    stmt = select(EvalTask.status).where(EvalTask.id == task_id).with_for_update()
+    while True:
+        status = await session.scalar(stmt)
+        if status == "Running":
+            return
+        if status != "Paused":
+            raise _TaskStopped()
+        await session.commit()
+        await asyncio.sleep(_PAUSE_POLL_SECONDS)
+
+
+class _TaskClient:
+    """Both scoring paths call chat once per attempt, including retries."""
+
+    def __init__(self, client: OpenAICompatibleLLMClient, session: AsyncSession, task_id: int):
+        self.client = client
+        self.session = session
+        self.task_id = task_id
+
+    async def chat(self, **kwargs):
+        # Admit just this attempt. Never hold a transaction during model I/O.
+        await _lock_running_task(self.session, self.task_id)
+        await self.session.commit()
+        return await self.client.chat(**kwargs)
+
+
 async def _run_task(maker: async_sessionmaker, task_id: int) -> None:
     mode = os.getenv("ID009_EVAL_MODE", "real").strip().lower() or "real"
     tag = _eval_tag(task_id=task_id)
@@ -1190,10 +1230,10 @@ async def _run_task(maker: async_sessionmaker, task_id: int) -> None:
     if mode != "real":
         async with maker() as session:
             result = await session.execute(
-                select(EvalTask).where(EvalTask.id == task_id)
+                select(EvalTask).where(EvalTask.id == task_id).with_for_update()
             )
             task = result.scalar_one_or_none()
-            if task is not None:
+            if task is not None and task.status == "Pending":
                 task.status = "Failed"
                 task.error = (
                     f"虚拟/模拟评测已禁用（ID009_EVAL_MODE={mode!r}）。"
@@ -1209,6 +1249,9 @@ async def _run_task(maker: async_sessionmaker, task_id: int) -> None:
 
     try:
         await _run_real_task(maker, task_id)
+    except _TaskStopped:
+        logger.info(f"{tag} 任务已移除或终止，执行器退出")
+        return
     except Exception as exc:
         error_type = _classify_eval_error(exc)
         logger.error(
@@ -1216,10 +1259,12 @@ async def _run_task(maker: async_sessionmaker, task_id: int) -> None:
             exc_info=True,
         )
         async with maker() as session:
-            result = await session.execute(
-                select(EvalTask).where(EvalTask.id == task_id)
-            )
-            task = result.scalar_one_or_none()
+            # An in-flight call can fail after the user clicked pause.
+            try:
+                await _lock_running_task(session, task_id)
+            except _TaskStopped:
+                return
+            task = await session.get(EvalTask, task_id)
             if task is not None:
                 task.status = "Failed"
                 task.error = str(exc)
@@ -1470,7 +1515,7 @@ async def _run_domain_eval(
     async with OpenAICompatibleLLMClient(llm_config) as client:
         logger.info(f"{tag} LLM 客户端已就绪 | 开始能力域评测循环")
         evaluations = await evaluate_samples(
-            client,
+            _TaskClient(client, session, task.id),
             model=api_model,
             samples=samples,
             temperature=0.0,
@@ -1478,6 +1523,8 @@ async def _run_domain_eval(
             on_sample_done=_on_domain_sample,
         )
 
+    # Serialize publication against a pause/delete after the last sample.
+    await _lock_running_task(session, task.id)
     logger.info(f"{tag} 样本评测结束 | total={len(evaluations)} → 聚合域分与成本")
     skipped = 0
     for item in evaluations:
@@ -1617,13 +1664,14 @@ async def _run_financebench_eval(
     async with OpenAICompatibleLLMClient(llm_config) as client:
         logger.info(f"{tag} LLM 客户端已就绪 | 开始 FinanceBench 评测循环")
         sample_results = await evaluate_financebench_samples(
-            client,
+            _TaskClient(client, session, task.id),
             model=api_model,
             samples=finance_samples,
             temperature=temperature,
             on_sample_done=_on_fb_sample,
         )
 
+    await _lock_running_task(session, task.id)
     logger.info(
         f"{tag} 样本评测结束 | total={len(sample_results)} "
         f"pass={pass_count} fail={fail_count} unparseable={unparseable_count} "
@@ -1713,28 +1761,33 @@ async def _run_real_task(maker: async_sessionmaker, task_id: int) -> None:
             select(EvalTask)
             .options(selectinload(EvalTask.model))
             .where(EvalTask.id == task_id)
+            .with_for_update()
         )
         task = result.scalar_one_or_none()
         if task is None:
             logger.warning(f"{_eval_tag(task_id=task_id)} 任务不存在，跳过执行")
             return
-        if task.status in {"Failed", "Done"}:
+        # Multiple workers can receive the same Pending task. Only one owns it.
+        if task.status != "Pending":
             logger.info(
                 f"{_eval_tag(task.task_uid, task_id)} 跳过执行 | "
-                f"当前状态={task.status}（已终态）"
+                f"当前状态={task.status}（不在待执行队列）"
             )
             return
-
-        tag = _eval_tag(task.task_uid, task_id)
-        display_name = task.model.name if task.model is not None else "?"
-        api_model = _api_model_name(task.model) or display_name
-        llm_config = _llm_config_for_model(task.model)
-        evaluation_format = os.getenv("ID009_EVAL_FORMAT", "financebench").strip().lower()
-        dataset_ids = _parse_task_dataset_ids(task.dataset_ids)
 
         task.status = "Running"
         task.progress = max(task.progress or 0, 1)
         await session.commit()
+
+        tag = _eval_tag(task.task_uid, task_id)
+        display_name = task.model.name if task.model is not None else "?"
+        api_model = _api_model_name(task.model) or display_name
+        # SDK-internal retries bypass the pause check. Keep the existing
+        # application-level sample retries, which all go through _TaskClient.
+        llm_config = replace(_llm_config_for_model(task.model), max_retries=0)
+        evaluation_format = os.getenv("ID009_EVAL_FORMAT", "financebench").strip().lower()
+        dataset_ids = _parse_task_dataset_ids(task.dataset_ids)
+
         logger.info(
             f"{tag} 进入 Running | model={display_name} api_model={api_model} "
             f"base_url={llm_config.base_url} format={evaluation_format} "
@@ -1742,12 +1795,7 @@ async def _run_real_task(maker: async_sessionmaker, task_id: int) -> None:
         )
 
         async def _bump_progress(index: int, total: int) -> int:
-            # 用户可能在运行中删除任务；中止后续写入，避免 FK/幽灵更新
-            alive = await session.execute(
-                select(EvalTask.id).where(EvalTask.id == task_id)
-            )
-            if alive.scalar_one_or_none() is None:
-                raise RuntimeError("任务已删除，评测已中止")
+            await _lock_running_task(session, task_id)
             pct = _progress_pct(index, total)
             task.progress = pct
             await session.commit()
@@ -1880,7 +1928,7 @@ async def view_pause_task(task_uid: str) -> TaskActionResultType:
     try:
         async with get_session()() as session:
             result = await session.execute(
-                select(EvalTask).where(EvalTask.task_uid == task_uid)
+                select(EvalTask).where(EvalTask.task_uid == task_uid).with_for_update()
             )
             task = result.scalar_one_or_none()
             if task is None:
@@ -1910,7 +1958,7 @@ async def view_resume_task(task_uid: str) -> TaskActionResultType:
     try:
         async with get_session()() as session:
             result = await session.execute(
-                select(EvalTask).where(EvalTask.task_uid == task_uid)
+                select(EvalTask).where(EvalTask.task_uid == task_uid).with_for_update()
             )
             task = result.scalar_one_or_none()
             if task is None:
@@ -1963,7 +2011,7 @@ async def view_delete_task(task_uid: str) -> TaskActionResultType:
     try:
         async with get_session()() as session:
             result = await session.execute(
-                select(EvalTask).where(EvalTask.task_uid == task_uid)
+                select(EvalTask).where(EvalTask.task_uid == task_uid).with_for_update()
             )
             task = result.scalar_one_or_none()
             if task is None:
